@@ -103,11 +103,15 @@ const DuelLesson = (() => {
         return [returning?'驶回待命区':'抵近 '+lesson.firing_point+' 点',ship.name+'还需 '+(route?.eta??1)+' 个航段。结束回合推进航行；'+(returning?'抵达后才进入待命区保护。':'抵达后用雷达搜索烟中的陪练舰。'),locate,command('endPlain')];
       }
       case 'radar': return ['发动消耗品 · 监视雷达',selected===cruiser.uid?
-        '得梅因的 10 km 雷达能扫本区全部四个敌方舰位。看右侧「照射舰位」，再点「监视雷达」穿透烟幕。':'右上角「未定位敌舰」表示有敌舰在场。点选得梅因，先看雷达能扫到哪些舰位。',
+        '先看「照射舰位」。烟团只标记已观测的烟区，敌舰可能已经驶离。点「监视雷达」扫描本区四个敌方舰位，找到基林。':'右上角「未定位敌舰」显示尚未确认位置的敌舰。点选得梅因，用 10 km 雷达搜索当前战区。',
         locate,selected===cruiser.uid?'#rightRail [data-ability="radar"]':own(cruiser.uid)];
-      case 'shoot': return ['向基林开火',selected===cruiser.uid?'在右侧选 AP 或 HE，再指向基林。先看含机动规避的命中率，再看命中伤害与还击预估。点击基林开火。':
-        '雷达已穿透烟幕，基林的位置已与友舰共享。点选得梅因，再点基林完成炮击。',locate,
-        selected===cruiser.uid?'#enemyRow [data-uid="'+CSS.escape(target.uid)+'"]':own(cruiser.uid)];
+      case 'shoot': {
+        if(selected!==cruiser.uid)return ['向基林开火','雷达已点亮基林。点选得梅因，比较两种炮弹打在同一舰位的效果。',locate,own(cruiser.uid)];
+        const rounds=view.attack_previews?.[cruiser.uid]?.[target.uid]?.shells;
+        const damage=Number.isFinite(rounds?.AP?.damage)&&Number.isFinite(rounds?.HE?.damage)?
+          '本次预估直伤为 AP '+rounds.AP.damage+' 点、HE '+rounds.HE.damage+' 点。':'';
+        return ['选弹练习 · 向基林开火','依次选 AP、HE，每次悬停基林，比较「命中后跳弹」与点火提示。'+damage+'选好后点击基林开火。',locate,foe(target.uid)];
+      }
       case 'contacts': return ['雷达点亮后，谁能开火','打开海图辨认红色基林与绿色友舰。看舰艏朝哪一边；白框只记住最后观测的位置和朝向。友舰共享点亮，开火仍需自己的射程和装填。','打开海图','#chartHud'];
       case 'map_control': return ['首占 '+lesson.point+' 点 · 读海图','打开海图，核对首占加分、占领进度和跳分间隔，再比较留下守点与派另一艘舰转点的收益。','打开海图','#chartHud'];
       case 'sail': {

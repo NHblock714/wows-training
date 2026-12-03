@@ -2303,44 +2303,6 @@
         "selected": true
       }
     ],
-    "4284462352": [
-      {
-        "key": "PXAB210_Midway_modern",
-        "index": "PXAB210",
-        "type": "Bomber",
-        "type_label": "鱼雷机",
-        "name": "BTD Destroyer",
-        "module": "PXUB800_TB",
-        "component": "A_TorpedoBomber",
-        "module_depth": 0,
-        "slots": [],
-        "selected": true
-      },
-      {
-        "key": "PXAD210_Midway_modern",
-        "index": "PXAD210",
-        "type": "Dive",
-        "type_label": "轰炸机",
-        "name": "BTD Destroyer",
-        "module": "PXUD800_DB",
-        "component": "A_DiveBomber",
-        "module_depth": 0,
-        "slots": [],
-        "selected": true
-      },
-      {
-        "key": "PXAF310_Midway_modern",
-        "index": "PXAF310",
-        "type": "Fighter",
-        "type_label": "攻击机",
-        "name": "F8F Bearcat",
-        "module": "PXUI800_F",
-        "component": "A_Fighter",
-        "module_depth": 0,
-        "slots": [],
-        "selected": true
-      }
-    ],
     "3330258640": [
       {
         "key": "PJAB211_SHINANO",

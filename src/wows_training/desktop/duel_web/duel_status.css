@@ -108,10 +108,13 @@
 }
 .slot.empty .slot-smoke {bottom:18%}
 .slot .berth-smoke-cloud {
-  position:absolute;inset:30% 1% 13%;pointer-events:none;
+  position:absolute;z-index:2;inset:27% 7% 14%;pointer-events:none;
   background:url(sea-smoke.webp) center bottom/100% 100% no-repeat;
   opacity:.78;animation:sea-fog-drift 6.5s ease-in-out infinite alternate;
 }
+.slot:has(.ship-fx-fog) .berth-smoke-cloud {display:none}
+.slot .berth-smoke-cloud[data-last-seen] {opacity:.55;animation-duration:8s}
+.slot .slot-smoke[data-last-seen] {border-style:dashed}
 #world.quiet .berth-smoke-cloud {animation:none}
 @media(prefers-reduced-motion:reduce){.slot .berth-smoke-cloud{animation:none}}
 .slot-smoke i {
@@ -131,6 +134,8 @@
 .map-smoke:not([data-smoke-kind="smoke"]) {width:4px;height:4px;border-style:solid}
 .map-plate.large .map-smoke[data-smoke-kind="fuel_smoke"]::after {content:"燃"}
 .map-plate.large .map-smoke[data-smoke-kind="creeping_smoke"]::after {content:"徐"}
+.map-plate .map-smoke[data-last-seen] {width:8px;height:8px;border-style:dashed;background:rgba(194,211,197,.35)}
+.map-plate.large .map-smoke[data-last-seen]::after {content:"烟迹"}
 .smoke-chart-summary {display:block;color:#355146;font:650 11px/1.4 var(--duel-body);text-align:center}
 .chart-smoke-list h3 {margin:6px 0 3px;color:#304a3e;font-size:14px}
 .chart-smoke-list ul {padding:0;margin:0;list-style:none}

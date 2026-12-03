@@ -52,8 +52,8 @@ class DuelShellTests(unittest.TestCase):
     def test_shell_selection_distinguishes_light_and_heavy_sap_and_overpenetration(self):
         for name, shell, modifier, effect in (
             ('estuary', 'SAP', 1, 'sap_penetration'),
-            ('ship_4179572464', 'SAP', -1, 'sap_overpen'),
-            ('dawn', 'AP', -1, 'ap_overpen'),
+            ('ship_4179572464', 'SAP', -5, 'sap_overpen'),
+            ('dawn', 'AP', -4, 'ap_overpen'),
         ):
             game, blue, red = battlefield((name,), ('tide',))
             shooter, target = blue[name], red['tide']

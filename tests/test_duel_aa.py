@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from collections import Counter
 
 from test_duel_equipment import battlefield, ability
@@ -13,7 +14,7 @@ class HullAATests(unittest.TestCase):
     def test_all_hulls_have_verified_zero_unknown_or_positive_rating(self):
         self.assertEqual(set(RATINGS), {h['ship_id'] for h in HULLS.values()})
         self.assertEqual(Counter('unknown' if r['aa'] is None else 'active' if r['aa'] else 'none'
-                                for r in RATINGS.values()), dict(unknown=3, active=245, none=25))
+                                for r in RATINGS.values()), dict(active=212, none=19))
         self.assertEqual(HULLS[self.essex]['aa'], 4)
         self.assertEqual(HULLS['tide']['aa'], 2)
 
@@ -73,10 +74,11 @@ class HullAATests(unittest.TestCase):
         self.assertEqual([e['readiness_loss'] for e in game.view(0)['events'] if e['type']=='aa_fire'],[0,1])
 
     def test_unknown_and_confirmed_zero_hulls_do_not_supply_flak(self):
-        for grade in (None,0):
-            target_key=next(key for key, stats in HULLS.items() if stats['aa'] == grade)
+        target_key = next(key for key, stats in HULLS.items() if stats['aa'] == 0)
+        for grade in (None, 0):
             game, ours, theirs = battlefield((self.essex,), (target_key,))
             source=ours[self.essex]
             key=button(source,'PAAB931','squadron')
-            ability(game,source,key,theirs[target_key])
+            with patch.dict(RATINGS[theirs[target_key].spec.ship_id], {'aa': grade}):
+                ability(game,source,key,theirs[target_key])
             self.assertFalse(any(e['type']=='aa_fire' for e in game.view(0)['events']))

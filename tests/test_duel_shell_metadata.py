@@ -55,7 +55,8 @@ class DuelShellMetadataTests(unittest.TestCase):
         kurfurst = SHELL_PROFILES['4179572528']
         self.assertEqual((kurfurst['artillery_unit'], kurfurst['gun_caliber']), ('PGUA914_B10_ART_STOCK', 406))
         self.assertEqual(SHELL_PROFILES['4074158064']['status'], 'not_fitted')
-        self.assertEqual(SHELL_PROFILES['4189009168']['status'], 'unavailable')
+        self.assertNotIn('4189009168', SHELL_PROFILES)  # Dedicated event hull.
+
 
 
 if __name__ == '__main__':

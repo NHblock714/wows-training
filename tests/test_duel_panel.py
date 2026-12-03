@@ -202,6 +202,13 @@ class DuelPanelTests(unittest.TestCase):
                 click('[data-lesson-chart-read]')
                 wait_step('shoot')
                 click('#allyRow .lesson-focus')
+                self.assertTrue(self.js("""(() => {
+                    const rounds = view.attack_previews[view.lesson.cruiser][view.lesson.target].shells;
+                    return byId('lessonText').textContent.includes('AP '+rounds.AP.damage+' 点、HE '+rounds.HE.damage+' 点');
+                })()"""))
+                click('#rightRail [data-shell-pick="HE"]')
+                self.assertTrue(self.js("view.lesson.step==='shoot' && document.querySelector('[data-shell-pick=HE]').getAttribute('aria-pressed')==='true'"))
+                click('#rightRail [data-shell-pick="AP"]')
                 click('#enemyRow .lesson-focus')
                 wait_step('set_trap')
                 click('#hand .lesson-focus')
@@ -329,6 +336,7 @@ class DuelPanelTests(unittest.TestCase):
                 self.js("document.querySelector('[data-manual-jump=\"4\"]').click(); true")
                 self.assertEqual(self.js("byId('manualChapter').textContent"), '主炮弹种')
                 self.assertTrue(self.js("['AP','HE','SAP'].every(shell=>byId('manualSpread').textContent.includes(shell))"))
+                self.assertTrue(self.js("['劳里亚','米诺陶','114 mm','101 mm'].every(term=>activeDialog().querySelector('.manual-example').textContent.includes(term))"))
                 self.js("document.querySelector('[data-manual-jump=\"5\"]').click(); true")
                 self.assertEqual(self.js("byId('manualChapter').textContent"), '隐蔽与先制')
                 self.assertTrue(self.js("byId('manualSpread').textContent.includes('雷达')"))
@@ -1016,6 +1024,9 @@ class DuelPanelTests(unittest.TestCase):
                     applicableTarget('vermont').shell==='SAP' &&
                     byId('actionReadout').textContent.includes(armorZones[sap.armor_zone]) &&
                     byId('actionReadout').textContent.includes(shellEffects[sap.effect]) &&
+                    byId('actionReadout').textContent.includes('起跳 '+sap.ricochet_start_deg+'°／必跳 '+sap.ricochet_always_deg+'°') &&
+                    byId('actionReadout').textContent.includes('命中后跳弹 '+DuelTorpedoes.percent(sap.ricochet_chance)) &&
+                    byId('actionReadout').textContent.includes('穿深 '+sap.penetration_mm+' mm') &&
                     qUid('vermont').classList.contains('aim-current') && !document.querySelector('#combatForecast,.combat-forecast')
                 """))
                 self.assertTrue(self.js("""
@@ -1064,6 +1075,13 @@ class DuelPanelTests(unittest.TestCase):
                 game.apply(1, {'type':'pass'})
                 self.assertEqual((enemy.board[1].hp, enemy.board[1].burn_turns),
                                  (expected['target_hp'], int(expected['can_ignite'])))
+                self.panel.publish()
+                self.wait_for(lambda: self.js(f'view.revision==={game.revision}'))
+                self.js("byId('logButton').click();true")
+                self.wait_for(lambda: self.js("!!activeDialog()?.querySelector('.event-log')"))
+                log = self.js("activeDialog().querySelector('.event-log').textContent")
+                self.assertIn('HE 免跳弹', log)
+                self.assertIn(f"穿深 {expected['penetration_mm']:g} mm", log)
             finally:
                 self.release_window()
 
@@ -1686,6 +1704,54 @@ class DuelPanelTests(unittest.TestCase):
                     {position}.querySelector('[data-uid="{relief.uid}"]') &&
                     {position}.querySelector('.slot-smoke') && cardByUid('{relief.uid}').smoke_cover.screened
                 """))
+            finally:
+                self.release_window()
+
+    def test_known_enemy_smoke_stays_visible_without_identifying_the_ship(self):
+        from test_duel_equipment import ability, next_side
+        from test_duel_sectors import berth, game
+        from wows_training.duel_engine import TRAINING_SHIPS
+
+        table = game(tuple(dict.fromkeys(('tide', 'estuary', 'reef', *TRAINING_SHIPS)))[:10])
+        fixed = berth(table, 1, 'tide', 'A', 0)
+        mobile = berth(table, 1, 'estuary', 'A', 1)
+        berth(table, 0, 'reef', 'A', 0)
+        berth(table, 0, 'tide', 'A', 1)
+        next_side(table)
+        with tempfile.TemporaryDirectory() as directory, patch.object(DuelPanel, '_schedule_bot'):
+            self.win = MainWindow(directory)
+            self.panel = self.win.duel_panel
+            self.win.show()
+            try:
+                self.win.show_page(DUEL_PAGE)
+                self.wait_for(lambda: self.panel.web and self.js('!!window.DuelUI'))
+                self.panel.solo = table
+                self.panel.publish()
+                self.wait_for(lambda: self.js('view?.sector_battle && !modal && !overlayClosing'))
+                self.js("DuelSectors.choose('A');true")
+                self.assertTrue(self.js(f"!!qUid('{fixed.uid}') && !!qUid('{mobile.uid}')"))
+                ability(table, fixed, 'smoke', fixed)
+                ability(table, mobile, 'fuel_smoke')
+                self.panel.publish()
+                self.wait_for(lambda: self.js(f'view.revision==={table.revision}'))
+                self.assertFalse(self.js(f"!!qUid('{fixed.uid}') || !!qUid('{mobile.uid}')"))
+                fixed_slot = "byId('enemyRow').querySelector('[data-slot=\"0\"]')"
+                last_slot = "byId('enemyRow').querySelector('[data-slot=\"1\"]')"
+                mobile_map = "byId('chartHud').querySelector('.map-smoke[data-last-seen]')"
+                self.assertTrue(self.js(f"{fixed_slot}.classList.contains('empty') && "
+                                        f"!!{fixed_slot}.querySelector('.berth-smoke-cloud')"))
+                self.assertIn('末次观测', self.js(f"{last_slot}.querySelector('.slot-smoke').textContent"))
+                map_pos = self.js(f"[{mobile_map}.style.left,{mobile_map}.style.top]")
+                table.apply(1, dict(type='reposition', card=mobile.uid, lane=2))
+                self.panel.publish()
+                self.wait_for(lambda: self.js(f'view.revision==={table.revision}'))
+                self.assertEqual(self.js(f"[{mobile_map}.style.left,{mobile_map}.style.top]"), map_pos)
+                self.assertTrue(self.js(f"!!{last_slot}.querySelector('.berth-smoke-cloud[data-last-seen]')"))
+                self.assertFalse(self.js("!!byId('enemyRow').querySelector('[data-slot=\"2\"] .slot-smoke')"))
+                self.js("DuelSectors.choose('B');true")
+                self.assertFalse(self.js("!!byId('enemyRow').querySelector('.berth-smoke-cloud')"))
+                self.js("DuelSectors.choose('A');true")
+                self.assertTrue(self.js(f"!!{fixed_slot}.querySelector('.berth-smoke-cloud')"))
             finally:
                 self.release_window()
 
@@ -2339,6 +2405,38 @@ class DuelPanelTests(unittest.TestCase):
                 ship.equipment.radar_locked = False
                 self.panel.publish()
                 self.wait_for(lambda: self.js("!qUid('effect-probe')?.querySelector('.ship-fx')"))
+            finally:
+                self.release_window()
+
+    def test_retired_hull_does_not_reset_saved_account_deck_or_preferences(self):
+        with tempfile.TemporaryDirectory() as directory:
+            retired = 'ship_4189009168'  # Avenger, present in the earlier card catalog.
+            self.assertNotIn(retired, CATALOG)
+            kept = ['citadel', 'cape', 'dawn', 'wake', 'reef']
+            pref = dict(lineup=[retired, *kept], achievements=['watch'], mapped_account=['asia', '100'],
+                        featured_ships={'asia:100':retired, 'eu:200':'cape'},
+                        audio={'muted':True, 'master':.4, 'sfx':.2})
+            (Path(directory) / 'duel-deck.json').write_text(json.dumps(pref), encoding='utf8')
+            self.win = MainWindow(directory)
+            try:
+                panel = self.win.duel_panel
+                self.assertEqual(panel.mapped_account, ('asia', '100'))
+                self.assertTrue(panel.get_audio()['muted'])
+                self.assertEqual(panel.honors, ('watch',))
+                self.assertEqual(panel.featured_ships, {'eu:200':'cape'})
+                profile = example_profile()
+                profile['ships'].append(dict(profile['ships'][0], ship_id='4189009168'))
+                panel.selected_fleet = 'paper-9'
+                panel.fleet = snapshot_loadout(profile)
+                self.assertNotIn(retired, panel.fleet)
+                self.assertEqual(panel._require_mapped_lineup(), (*kept, 'tide'))
+                self.assertEqual(panel._featured_ship(), '')
+                with self.assertRaises(ValueError):
+                    panel._set_deck(pref['lineup'], [])
+                panel._set_deck(list(panel._require_mapped_lineup()), [])
+                saved = json.loads(panel.pref_path.read_text(encoding='utf8'))
+                self.assertNotIn(retired, saved['lineup'])
+                self.assertEqual(saved['mapped_account'], ['asia', '100'])
             finally:
                 self.release_window()
 

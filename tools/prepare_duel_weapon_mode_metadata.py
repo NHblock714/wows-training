@@ -5,7 +5,7 @@ from pathlib import Path
 
 from extract_resources import PinnedResources
 from extract_ship_catalog import fields, load_gameparams
-from prepare_duel_armor_metadata import projectile
+from prepare_duel_armor_metadata import projectile, spotter_range_factor
 from prepare_duel_combat_metadata import number
 from prepare_duel_shell_metadata import ROOT, ROSTER, SHELL_ORDER, SHELL_TYPES, VERSION, write
 
@@ -40,9 +40,11 @@ def read_mode(ship, params, baseline):
               for kind in SHELL_ORDER if kind in stock_types.values()}
     rounds = {}
     ammo_pool = mode.get('secondaryAmmoPool', {})
+    scout_factor = spotter_range_factor(ship, params)
     for ammo_id in alt:
         kind = SHELL_TYPES[fields(params[ammo_id])['ammoType']]
-        shot = projectile(ammo_id, params, kind, new_range, ap_krupp_multiplier=mods.get('artilleryKruppMultiplier', 1))
+        shot = projectile(ammo_id, params, kind, new_range, ap_krupp_multiplier=mods.get('artilleryKruppMultiplier', 1),
+                          scout_range_factor=scout_factor)
         base_damage = (number(fields(params[normal[kind]]).get('alphaDamage'), 1) if kind in normal else None)
         shot['alpha_factor'] = round(shot['alpha_damage'] / base_damage, 5) if base_damage else 1
         if kind == 'HE' and kind in normal:

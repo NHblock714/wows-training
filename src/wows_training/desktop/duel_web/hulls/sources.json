@@ -1,7 +1,7 @@
 {
-  "build": "13533378",
+  "build": "13699633",
   "index": "gui.idx",
-  "index_sha256": "9d45d369286c5ef1d35c54c811a308405842a578c4db18073fe8cf9e5ae1f5ca",
+  "index_sha256": "c33efcd812085b24b67f3b49ef6cd3a7aac3574f82227ff0775e626b106f1d72",
   "source": "WoWS client model preview, CRC32 verified",
   "hulls": {
     "ship_4279220208": {
@@ -404,6 +404,26 @@
       "sha256": "fc366a6a199ea36a13435382baa491fef4c62cdccc94171c6f86eeaac668f310",
       "webp_sha256": "fe501764b41ba40e9b42cb71f397c8de297df9b80022f575dd07edb1a1229014"
     },
+    "ship_3298768880": {
+      "ship_id": "3298768880",
+      "name": "新泽西·战铸",
+      "path": "gui/ship_previews/medium/PASB950.png",
+      "art_status": "render",
+      "ship_index": "PASB950",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        76,
+        418,
+        250
+      ],
+      "crc32": "4cfc945c",
+      "sha256": "debd97df73717c14cb17d0433434525ea01bca38a23d86747be15f93c5b1a83f",
+      "webp_sha256": "a409028e66af436ecd0cceb804262cbd5541b79fc52553cc8c6e1b8746751567"
+    },
     "ship_3256825840": {
       "ship_id": "3256825840",
       "name": "犹他",
@@ -763,6 +783,26 @@
       "crc32": "c19992ef",
       "sha256": "59adf32f78cb21a3743608555828bf79c37a925416c79cf8cfa270204ebe7ce4",
       "webp_sha256": "30d603646fb1bf576ad8fa29a89c36999c2687119bce973e479052746852ad0d"
+    },
+    "ship_3340646384": {
+      "ship_id": "3340646384",
+      "name": "金色萨默斯",
+      "path": "gui/ship_previews/medium/PASD910.png",
+      "art_status": "render",
+      "ship_index": "PASD910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        26,
+        364,
+        243
+      ],
+      "crc32": "1d4a6dbf",
+      "sha256": "5cbc9b1c5759e3e9148768b59a5585a1c79ab750e5c0fc4d576cb749de09a9b8",
+      "webp_sha256": "223d4c071afa55a5370b742cef08d428e1f978d2d7d4f3ae607373167bfa2a8f"
     },
     "ship_4179015664": {
       "ship_id": "4179015664",
@@ -2904,6 +2944,26 @@
       "sha256": "cc8927fdecebe2c8c73755b46de376b7e33075e70eb4e60ccb17139eb3aaf6bd",
       "webp_sha256": "a8aa32edc961d3a185189904d1ae28a855ef84ea158d79ef4378a434aa52c8de"
     },
+    "ship_3340711632": {
+      "ship_id": "3340711632",
+      "name": "金色远笠",
+      "path": "gui/ship_previews/medium/PJSB910.png",
+      "art_status": "render",
+      "ship_index": "PJSB910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        55,
+        418,
+        246
+      ],
+      "crc32": "798a82f0",
+      "sha256": "003802614bbbcf7a9c109eaf9fe42d13c69cd05ca68e7185f6b1db89e1885d5e",
+      "webp_sha256": "bdbe44ad40605206aeda5ed0f550ab2cf6a000011ad32665aaac7eb23a7cd539"
+    },
     "ship_3330225872": {
       "ship_id": "3330225872",
       "name": "金色安艺",
@@ -3367,22 +3427,42 @@
     "ship_3539940816": {
       "ship_id": "3539940816",
       "name": "故土",
-      "path": "gui/ship_previews/PRSB720.png",
+      "path": "gui/ship_previews/medium/PRSB720.png",
       "art_status": "render",
       "ship_index": "PRSB720",
       "size": [
-        214,
-        126
+        435,
+        256
       ],
       "rgba_crop": [
-        1,
-        45,
-        209,
-        120
+        18,
+        103,
+        418,
+        247
       ],
-      "crc32": "4ac72c38",
-      "sha256": "ca8e027670d9d6d5733be59060d693c15e6226093c4b1df717cbe7ca63dc775a",
-      "webp_sha256": "4919ff8d0a682a2401727e691996a0167dbe8c282b24d025186cd2fe486c471a"
+      "crc32": "f61f78fc",
+      "sha256": "b71507e9b300fa1308ff65129ddb96f2d8e60e31f1c02e6dd70b2b246598057d",
+      "webp_sha256": "ac2510e4f4b32a3003ebeb331ac53649eb5f429bc26489f26a30ad01e12342ec"
+    },
+    "ship_3340711376": {
+      "ship_id": "3340711376",
+      "name": "金色故土",
+      "path": "gui/ship_previews/medium/PRSB910.png",
+      "art_status": "render",
+      "ship_index": "PRSB910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        100,
+        418,
+        246
+      ],
+      "crc32": "7d94f1a2",
+      "sha256": "28874a1b12f359a91a51e5c053a056e27da56822cb75cd598e6eefb37a9490ef",
+      "webp_sha256": "1ac089bbb6960e47fdf3581dab54db2048af5310ed558063cf65ee9701ca93ef"
     },
     "ship_4179539408": {
       "ship_id": "4179539408",
@@ -3783,6 +3863,26 @@
       "crc32": "122f32e6",
       "sha256": "53448f6fbb37ad6b021d879376fbfc5ffbcc6d1ce5c9b4beacf7095b3290b324",
       "webp_sha256": "acd64215f2d7b2f3ca3674e7937016668d242cc798bed4c9fd7d33c5082248ee"
+    },
+    "ship_3550426544": {
+      "ship_id": "3550426544",
+      "name": "荣光",
+      "path": "gui/ship_previews/PSSB710.png",
+      "art_status": "render",
+      "ship_index": "PSSB710",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        1,
+        25,
+        208,
+        120
+      ],
+      "crc32": "57b303ef",
+      "sha256": "207fc0f5ed8b1de63a55bf5b3949e797a0de4173ec192d94d5efa31e73a316c8",
+      "webp_sha256": "83154103e77e48e6730d1581db0d43ece902f11985f80710b4576ef7d6082dde"
     },
     "burst": {
       "ship_id": "4179539376",
@@ -4343,846 +4443,6 @@
       "crc32": "0c4c2bef",
       "sha256": "ddedd133d42f7cd406fc85ce8658dac2a03f833d570b72c38a5009f36cc8b155",
       "webp_sha256": "5ee52954ff0063bdd7ecb8f2ab328e29b9ada35381ac030a144d487a6f0506ea"
-    },
-    "ship_4284462352": {
-      "ship_id": "4284462352",
-      "name": "Legacy",
-      "path": "gui/ship_previews/PXSA010.png",
-      "art_status": "render",
-      "ship_index": "PXSA010",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        7,
-        37,
-        204,
-        123
-      ],
-      "crc32": "a5dee8ef",
-      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
-      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
-    },
-    "ship_4290721040": {
-      "ship_id": "4290721040",
-      "name": "马格努-S",
-      "path": "gui/ship_previews/medium/PXSB004.png",
-      "art_status": "render",
-      "ship_index": "PXSB004",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        14,
-        36,
-        419,
-        224
-      ],
-      "crc32": "ca64dc31",
-      "sha256": "08dd458042f42102081f6f3e1760f2bae623c63260833456bd3c693d7cf29356",
-      "webp_sha256": "a83b98d9fd7e8b32e4ef3c0f1d03b57d18639fb6216baf9b54c22b5b08ec9e84"
-    },
-    "ship_4285478160": {
-      "ship_id": "4285478160",
-      "name": "蝎尾",
-      "path": "gui/ship_previews/medium/PXSB009.png",
-      "art_status": "render",
-      "ship_index": "PXSB009",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        14,
-        65,
-        424,
-        256
-      ],
-      "crc32": "76134b3c",
-      "sha256": "985d0fd7e9c9a825b93d0e1882eecb6532bc3f4917db11175c5f55c84ad05ba6",
-      "webp_sha256": "b2a359ac50f884055ee39c3454d826363451e37a7d5f1362921c7b12419c6f50"
-    },
-    "ship_4283381008": {
-      "ship_id": "4283381008",
-      "name": "鳄龙",
-      "path": "gui/ship_previews/medium/PXSB011.png",
-      "art_status": "render",
-      "ship_index": "PXSB011",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        15,
-        99,
-        418,
-        256
-      ],
-      "crc32": "0a1bbf8b",
-      "sha256": "58fabedc40a0b2f3e9d890a79ea069f7884aa74cc15d61433402cb3039a670ba",
-      "webp_sha256": "9c5cde9f46ff0516ff00e0b0c8a04c1d34840193013aa1ec5a9c51981dbe3ec6"
-    },
-    "ship_4279186704": {
-      "ship_id": "4279186704",
-      "name": "龙虾眼",
-      "path": "gui/ship_previews/medium/PXSB015.png",
-      "art_status": "render",
-      "ship_index": "PXSB015",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        7,
-        19,
-        417,
-        256
-      ],
-      "crc32": "d5a88a16",
-      "sha256": "dab0d7bbfa0bd6beeec189497af9e30f6119c7d625a390c61c3b993f79a761e5",
-      "webp_sha256": "971ca26b0f56e15a55509103b8714ae69e295e5558fc850d3638b5e3530a7e17"
-    },
-    "ship_4278138128": {
-      "ship_id": "4278138128",
-      "name": "Assimilator-1",
-      "path": "gui/ship_previews/medium/PXSB016.png",
-      "art_status": "render",
-      "ship_index": "PXSB016",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        14,
-        40,
-        418,
-        256
-      ],
-      "crc32": "9cf5b358",
-      "sha256": "62e7df825eb79f02cf9623ab9d83dcde83a98ebd9eafcdf83b537087aa50ac85",
-      "webp_sha256": "8bbb1750546f0e31861aaf8f7a5dc080e656356f63ee7e7b0247ec6bad0dca4e"
-    },
-    "ship_4277089552": {
-      "ship_id": "4277089552",
-      "name": "Disruptor-1",
-      "path": "gui/ship_previews/medium/PXSB017.png",
-      "art_status": "render",
-      "ship_index": "PXSB017",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        14,
-        40,
-        418,
-        256
-      ],
-      "crc32": "9cf5b358",
-      "sha256": "62e7df825eb79f02cf9623ab9d83dcde83a98ebd9eafcdf83b537087aa50ac85",
-      "webp_sha256": "8bbb1750546f0e31861aaf8f7a5dc080e656356f63ee7e7b0247ec6bad0dca4e"
-    },
-    "ship_4272895248": {
-      "ship_id": "4272895248",
-      "name": "Obsession",
-      "path": "gui/ship_previews/PXSB021.png",
-      "art_status": "render",
-      "ship_index": "PXSB021",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        0,
-        35,
-        212,
-        125
-      ],
-      "crc32": "dcd716d7",
-      "sha256": "ec53f9511a0aab2587f7883ee7687193c1c2a4f7ce2b38e6d886996a52b59fc5",
-      "webp_sha256": "c7f85a04c4b0f9033a139e30067fa377e94245072019aeb4f82d551aa12876d9"
-    },
-    "ship_4270798096": {
-      "ship_id": "4270798096",
-      "name": "Wrath",
-      "path": "gui/ship_previews/PXSB023.png",
-      "art_status": "render",
-      "ship_index": "PXSB023",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        4,
-        10,
-        210,
-        124
-      ],
-      "crc32": "4191e0c2",
-      "sha256": "436bbce8061bfe68fa0a79413322b43127a8196eaa343218f8810098040d42ea",
-      "webp_sha256": "aac63b9d5a5a23558c068def739844a54596a87681e2aa74c7cbeebf07066130"
-    },
-    "ship_4237243664": {
-      "ship_id": "4237243664",
-      "name": "Futurismo M",
-      "path": "gui/ship_previews/PXSB055.png",
-      "art_status": "render",
-      "ship_index": "PXSB055",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        7,
-        37,
-        204,
-        123
-      ],
-      "crc32": "a5dee8ef",
-      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
-      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
-    },
-    "ship_4236195088": {
-      "ship_id": "4236195088",
-      "name": "Futurismo",
-      "path": "gui/ship_previews/PXSB056.png",
-      "art_status": "render",
-      "ship_index": "PXSB056",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        7,
-        37,
-        204,
-        123
-      ],
-      "crc32": "a5dee8ef",
-      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
-      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
-    },
-    "ship_4189009168": {
-      "ship_id": "4189009168",
-      "name": "Avenger",
-      "path": "gui/ship_previews/medium/PXSB101.png",
-      "art_status": "render",
-      "ship_index": "PXSB101",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        19,
-        42,
-        415,
-        249
-      ],
-      "crc32": "c0d88535",
-      "sha256": "5a610ad61cebf0bf1a5c1b41a17cc444ee4052c44a73e2213e8ef198bede44df",
-      "webp_sha256": "27d11a6e2a15ca7ad1c1d2e91c1b606c75008d5058b295cfcaa370bd8198ccec"
-    },
-    "ship_3766433040": {
-      "ship_id": "3766433040",
-      "name": "特战鸭",
-      "path": "gui/ship_previews/medium/PXSB504.png",
-      "art_status": "render",
-      "ship_index": "PXSB504",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        92,
-        23,
-        314,
-        249
-      ],
-      "crc32": "acf1e08e",
-      "sha256": "45aa66f00f56e11087af7e2834f7ea2d0b009c1d308874e8aa9a5243c464c760",
-      "webp_sha256": "a7e4d4482ef2daa7501f213bbac2837699ea6fd1353abf774480c5f415094508"
-    },
-    "ship_4291736848": {
-      "ship_id": "4291736848",
-      "name": "苏亚托扎",
-      "path": "gui/ship_previews/medium/PXSC003.png",
-      "art_status": "render",
-      "ship_index": "PXSC003",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        53,
-        75,
-        386,
-        248
-      ],
-      "crc32": "27341bdb",
-      "sha256": "3d4d7b55ed6a6ccfa6ff5deaf35ac3fa579b8b2c386126073227709e72eb9c14",
-      "webp_sha256": "744035b6b39ee97190a8fda14218725ccf7f52a730e95821ca982437e34f42b1"
-    },
-    "ship_4283348240": {
-      "ship_id": "4283348240",
-      "name": "章鱼怪",
-      "path": "gui/ship_previews/medium/PXSC011.png",
-      "art_status": "render",
-      "ship_index": "PXSC011",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        17,
-        58,
-        419,
-        256
-      ],
-      "crc32": "9dfd5e5d",
-      "sha256": "614cba9351c2763cb7aab33e1d97b9d323983e3ea7d2f8dbc89dd0f480996b85",
-      "webp_sha256": "8ecfa45226b3986810faafa13b03864c818ca9f8c84aae4866f223aeb68a7e33"
-    },
-    "ship_4281251088": {
-      "ship_id": "4281251088",
-      "name": "化石",
-      "path": "gui/ship_previews/medium/PXSC013.png",
-      "art_status": "render",
-      "ship_index": "PXSC013",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        49,
-        54,
-        407,
-        256
-      ],
-      "crc32": "88a8f60c",
-      "sha256": "6237d2c0b041a0991d0edebb56bc5132bf7705ccfb3d57282dcd9b16ef128cc8",
-      "webp_sha256": "109c986f12af0aed563d6a5f2666a1749694fe630927022de0019a0f1c5c0232"
-    },
-    "ship_4278105360": {
-      "ship_id": "4278105360",
-      "name": "刺脊",
-      "path": "gui/ship_previews/medium/PXSC016.png",
-      "art_status": "render",
-      "ship_index": "PXSC016",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        36,
-        86,
-        400,
-        256
-      ],
-      "crc32": "f5d39113",
-      "sha256": "bbcd1cdbc87a8065ed4301d96cd0b5a3d6ee561ed3bb95eb3272938dbab4861e",
-      "webp_sha256": "8e2227065c6178a9ef6b78d79c007baa2e8e447cb933203959c1db4d1966c852"
-    },
-    "ship_4271813904": {
-      "ship_id": "4271813904",
-      "name": "Compulsion",
-      "path": "gui/ship_previews/PXSC022.png",
-      "art_status": "render",
-      "ship_index": "PXSC022",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        10,
-        34,
-        199,
-        123
-      ],
-      "crc32": "5975317c",
-      "sha256": "2c67382d1e57cd575d2309f339023126c5e85444b33cbc05638731213e95b92a",
-      "webp_sha256": "299171107e78b1232119f44d398725b86d4c0810bcdaa59c12e4ccafa021b112"
-    },
-    "ship_4240356624": {
-      "ship_id": "4240356624",
-      "name": "Condor M",
-      "path": "gui/ship_previews/PXSC052.png",
-      "art_status": "render",
-      "ship_index": "PXSC052",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        7,
-        37,
-        204,
-        123
-      ],
-      "crc32": "a5dee8ef",
-      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
-      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
-    },
-    "ship_4235113744": {
-      "ship_id": "4235113744",
-      "name": "Condor",
-      "path": "gui/ship_previews/PXSC057.png",
-      "art_status": "render",
-      "ship_index": "PXSC057",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        7,
-        37,
-        204,
-        123
-      ],
-      "crc32": "a5dee8ef",
-      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
-      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
-    },
-    "ship_4168004880": {
-      "ship_id": "4168004880",
-      "name": "Assimilator-2",
-      "path": "gui/ship_previews/medium/PXSC121.png",
-      "art_status": "render",
-      "ship_index": "PXSC121",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        50,
-        54,
-        399,
-        249
-      ],
-      "crc32": "e8019621",
-      "sha256": "4bc069840f279a1544a54be51ace6ec6586cb188899fcffb149c4f424fbe42c9",
-      "webp_sha256": "45ab32021ccb404ff6ad84637c17b3ffaf0bef1f0efc5cfe296041825930eda7"
-    },
-    "ship_4166956304": {
-      "ship_id": "4166956304",
-      "name": "Disruptor-2",
-      "path": "gui/ship_previews/medium/PXSC122.png",
-      "art_status": "render",
-      "ship_index": "PXSC122",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        50,
-        54,
-        399,
-        249
-      ],
-      "crc32": "e8019621",
-      "sha256": "4bc069840f279a1544a54be51ace6ec6586cb188899fcffb149c4f424fbe42c9",
-      "webp_sha256": "45ab32021ccb404ff6ad84637c17b3ffaf0bef1f0efc5cfe296041825930eda7"
-    },
-    "ship_4165907728": {
-      "ship_id": "4165907728",
-      "name": "Intrepid",
-      "path": "gui/ship_previews/medium/PXSC123.png",
-      "art_status": "render",
-      "ship_index": "PXSC123",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        49,
-        46,
-        383,
-        249
-      ],
-      "crc32": "1f3f35d0",
-      "sha256": "84cc21cee4531ffe4d010825b5ab9c77db98e15c5062eb936e11911d726d5318",
-      "webp_sha256": "eab3e1d9cd9eaf63628de3111687c36006b619fd03c70787faf41c2ccc3241f0"
-    },
-    "ship_3769546000": {
-      "ship_id": "3769546000",
-      "name": "警探鸭",
-      "path": "gui/ship_previews/medium/PXSC501.png",
-      "art_status": "render",
-      "ship_index": "PXSC501",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        92,
-        27,
-        314,
-        249
-      ],
-      "crc32": "5a0ab32c",
-      "sha256": "fe60dc99088514fa41fd9d44ddadecc40cb0d20b14dc1758f016d99df1355c56",
-      "webp_sha256": "a640e000114af62acedf43021d7ec569ceb7263816334a278869f92fcc093b53"
-    },
-    "ship_4291704080": {
-      "ship_id": "4291704080",
-      "name": "浦岛",
-      "path": "gui/ship_previews/medium/PXSD003.png",
-      "art_status": "render",
-      "ship_index": "PXSD003",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        68,
-        34,
-        374,
-        243
-      ],
-      "crc32": "d558d85a",
-      "sha256": "4834d49a34c8673be2e7ce99a8b8d09f2d60620f42cf1b3f0cf06151efc45326",
-      "webp_sha256": "af8da155d62b5054b84e53aab12c6535c4a0462d355f09176b32afdb45e8c43c"
-    },
-    "ship_4274926864": {
-      "ship_id": "4274926864",
-      "name": "鬼魅",
-      "path": "gui/ship_previews/medium/PXSD019.png",
-      "art_status": "render",
-      "ship_index": "PXSD019",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        73,
-        52,
-        362,
-        242
-      ],
-      "crc32": "8c8e276a",
-      "sha256": "2296ba595e84795016124cec5f5b0a07c73717592eb6caec88b6ccb792a74e5b",
-      "webp_sha256": "f7693fde49d902d5b170acfe43bab0bd7b04e816099372a25989393be07c5b25"
-    },
-    "ship_4273878288": {
-      "ship_id": "4273878288",
-      "name": "海镰",
-      "path": "gui/ship_previews/medium/PXSD020.png",
-      "art_status": "render",
-      "ship_index": "PXSD020",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        72,
-        79,
-        363,
-        237
-      ],
-      "crc32": "8e83c263",
-      "sha256": "9fb81592d6d904e8879cc76cdb7ce4a8fb0b7700a54d17693829d85bcae864fc",
-      "webp_sha256": "b68920fc8c6f9215978c41dafddcef2d3c890d52b2041330b75edfc2bae65eb7"
-    },
-    "ship_4272829712": {
-      "ship_id": "4272829712",
-      "name": "轰鸣",
-      "path": "gui/ship_previews/medium/PXSD021.png",
-      "art_status": "render",
-      "ship_index": "PXSD021",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        72,
-        100,
-        363,
-        238
-      ],
-      "crc32": "7edcbbc7",
-      "sha256": "0c292d2be25dc9f1f791b80347c1b55923fe82fa5b25cd2d214d7f6e4779f7b6",
-      "webp_sha256": "5e4070c2986a9d589789740117b694acfe929c8266dae19c9af9eb930e97cafc"
-    },
-    "ship_4271781136": {
-      "ship_id": "4271781136",
-      "name": "垂钓者",
-      "path": "gui/ship_previews/medium/PXSD022.png",
-      "art_status": "render",
-      "ship_index": "PXSD022",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        69,
-        103,
-        375,
-        242
-      ],
-      "crc32": "e6d0951a",
-      "sha256": "ecfe93961de9e09e0e6f5b121d15e2fc17648835188c90db84f47eb49661095a",
-      "webp_sha256": "79165b7401ce0073ada6a457d5299a3181cd2c57c3121a7bb22fd8a4adde0d25"
-    },
-    "ship_4269683984": {
-      "ship_id": "4269683984",
-      "name": "突变的夫斯克",
-      "path": "gui/ship_previews/medium/PXSD024.png",
-      "art_status": "render",
-      "ship_index": "PXSD024",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        71,
-        67,
-        374,
-        241
-      ],
-      "crc32": "f2742aad",
-      "sha256": "8542cd09d7e2fdff99219c8726adeb3698a87d4cc964d0830eb1cfa1eb02fbed",
-      "webp_sha256": "b5a75c60d7361c94698de3341a2fe1ad4b8cd61edc3b9556c0bf9e07da2972ea"
-    },
-    "ship_4268635408": {
-      "ship_id": "4268635408",
-      "name": "牙刃",
-      "path": "gui/ship_previews/medium/PXSD025.png",
-      "art_status": "render",
-      "ship_index": "PXSD025",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        63,
-        6,
-        376,
-        236
-      ],
-      "crc32": "5769ebee",
-      "sha256": "2405831746d6815936b1d303db56e3d06e9d2eeb0240d64fe41140bcba1a4079",
-      "webp_sha256": "de8a539e7ebf539ef304aa05acc32842b8895a67fcb5cada725d42911d341cd0"
-    },
-    "ship_4267586832": {
-      "ship_id": "4267586832",
-      "name": "Fever",
-      "path": "gui/ship_previews/PXSD026.png",
-      "art_status": "render",
-      "ship_index": "PXSD026",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        14,
-        6,
-        192,
-        122
-      ],
-      "crc32": "20e705fc",
-      "sha256": "a28d9423188ac52ccb573696e961c3146cd4fd24d0155e547a893634c0ce64b5",
-      "webp_sha256": "02bd8f7ea749ae8f60a72c5430c7302839aaf83078bde86793b7ebd55c97398c"
-    },
-    "ship_4262343952": {
-      "ship_id": "4262343952",
-      "name": "Assimilator-3",
-      "path": "gui/ship_previews/medium/PXSD031.png",
-      "art_status": "render",
-      "ship_index": "PXSD031",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        71,
-        41,
-        367,
-        247
-      ],
-      "crc32": "4a05cfe1",
-      "sha256": "de25c7b733684ce54604e119d376e0bfa672c76d4bb56d8ab8cae4c067fa79ce",
-      "webp_sha256": "80ccecef44d143b592b09ad3a7aee2543d4433892b7de2429a57bde6f09424cd"
-    },
-    "ship_4261295376": {
-      "ship_id": "4261295376",
-      "name": "Disruptor-3",
-      "path": "gui/ship_previews/medium/PXSD032.png",
-      "art_status": "render",
-      "ship_index": "PXSD032",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        71,
-        41,
-        367,
-        247
-      ],
-      "crc32": "4a05cfe1",
-      "sha256": "de25c7b733684ce54604e119d376e0bfa672c76d4bb56d8ab8cae4c067fa79ce",
-      "webp_sha256": "80ccecef44d143b592b09ad3a7aee2543d4433892b7de2429a57bde6f09424cd"
-    },
-    "ship_4256052496": {
-      "ship_id": "4256052496",
-      "name": "Premonition",
-      "path": "gui/ship_icons/PXSD037.png",
-      "art_status": "silhouette",
-      "ship_index": "PXSD037",
-      "size": [
-        122,
-        22
-      ],
-      "rgba_crop": [
-        0,
-        0,
-        96,
-        22
-      ],
-      "crc32": "889fa8b9",
-      "sha256": "d5b83e3f4d7336a7012df25ffcc0f667d96596e224ae0bb6bfe00831dcf397d2",
-      "webp_sha256": "e01e611b14aa6d052f5850b681883871a3561e7c0f8966f6062d76593030034a"
-    },
-    "ship_4249761040": {
-      "ship_id": "4249761040",
-      "name": "Northwind M",
-      "path": "gui/ship_previews/PXSD043.png",
-      "art_status": "render",
-      "ship_index": "PXSD043",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        7,
-        37,
-        204,
-        123
-      ],
-      "crc32": "a5dee8ef",
-      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
-      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
-    },
-    "ship_4236129552": {
-      "ship_id": "4236129552",
-      "name": "Northwind",
-      "path": "gui/ship_previews/PXSD056.png",
-      "art_status": "render",
-      "ship_index": "PXSD056",
-      "size": [
-        214,
-        126
-      ],
-      "rgba_crop": [
-        7,
-        37,
-        204,
-        123
-      ],
-      "crc32": "a5dee8ef",
-      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
-      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
-    },
-    "ship_4187895056": {
-      "ship_id": "4187895056",
-      "name": "Whirlwind",
-      "path": "gui/ship_previews/medium/PXSD102.png",
-      "art_status": "render",
-      "ship_index": "PXSD102",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        75,
-        86,
-        360,
-        234
-      ],
-      "crc32": "170cfc82",
-      "sha256": "69923c948db94c204d31ce5c6ab083f13de3bac078800f2dc3a1a8ac39d20082",
-      "webp_sha256": "c6e1040670c2aab81023c5404b17548f3486b30f4322e14420b62079d5a77c55"
-    },
-    "ship_4186846480": {
-      "ship_id": "4186846480",
-      "name": "Hector",
-      "path": "gui/ship_previews/medium/PXSD103.png",
-      "art_status": "render",
-      "ship_index": "PXSD103",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        73,
-        49,
-        364,
-        232
-      ],
-      "crc32": "b29203cd",
-      "sha256": "e7700026b179a35377499e8c3a11205b4590b7d9975a79835e918531db5285c9",
-      "webp_sha256": "38a7013a7540501f007e9c1fefd4239714a2b0d13637a0e6e80224842abb5cae"
-    },
-    "ship_3768464656": {
-      "ship_id": "3768464656",
-      "name": "蒙面鸭",
-      "path": "gui/ship_previews/medium/PXSD502.png",
-      "art_status": "render",
-      "ship_index": "PXSD502",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        92,
-        19,
-        323,
-        249
-      ],
-      "crc32": "1b06d562",
-      "sha256": "3d661cb886328c074d03403e6a4f2fe803b2b18a9e9264971ad517f98cdcb915",
-      "webp_sha256": "981088f54523b0c7ddffb8819658fce692dae7a9f9fd591bbb971d8a07c92d98"
-    },
-    "ship_4077303056": {
-      "ship_id": "4077303056",
-      "name": "海狮",
-      "path": "gui/ship_previews/medium/PXSS207.png",
-      "art_status": "render",
-      "ship_index": "PXSS207",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        40,
-        34,
-        380,
-        248
-      ],
-      "crc32": "67492a07",
-      "sha256": "137ac924e04590f5482adb340f8525609f73885db6d9cef6820ff66dec0fff16",
-      "webp_sha256": "5399da38ce2c6403394300addde2f82989c5ead9a2aadcb3bd413d4138d31973"
-    },
-    "ship_3762730256": {
-      "ship_id": "3762730256",
-      "name": "虎鲸",
-      "path": "gui/ship_previews/medium/PXSS507.png",
-      "art_status": "render",
-      "ship_index": "PXSS507",
-      "size": [
-        435,
-        256
-      ],
-      "rgba_crop": [
-        47,
-        64,
-        380,
-        248
-      ],
-      "crc32": "1c67925b",
-      "sha256": "a176b10273c95faf7f6250f77bd5cb2139b8c55f05a77d150a2e7ea961dd433f",
-      "webp_sha256": "723e791aaee9e24b00afcb9f7e30df2f449d3ca2faf79aeb779a0f23306dbd8a"
     },
     "ship_3550426320": {
       "ship_id": "3550426320",

@@ -13,7 +13,7 @@ from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
 from ..duel_achievements import card_key
 from ..duel_card_rating import TEST_SHIP_IDS
-from ..duel_engine import (ACHIEVEMENT_KEYS, CATALOG, DEFAULT_ACHIEVEMENTS, DEFAULT_SHIPS, DuelGame,
+from ..duel_engine import (ACHIEVEMENT_KEYS, CATALOG, DEFAULT_ACHIEVEMENTS, DEFAULT_SHIPS, SHIP_KEYS, DuelGame,
                            catalog, validate_match_roster, validate_roster)
 from ..duel_match import DEFAULT_MATCH, MAX_HONOR_COUNT, MAX_SHIP_COUNT, command_limits, match_config
 from ..duel_opponents import DEFAULT_DIFFICULTY, DIFFICULTIES, EXERCISE_FLEETS
@@ -182,7 +182,15 @@ class DuelPanel(QWidget):
                 if isinstance(pref, dict):
                     if pref.get('difficulty') in DIFFICULTIES:
                         self.difficulty = pref['difficulty']
-                    self._set_deck(pref['lineup'], pref['achievements'], persist=False)
+                    lineup = pref.get('lineup')
+                    if isinstance(lineup, list) and len(DEFAULT_SHIPS) <= len(lineup) <= MAX_SHIP_COUNT:
+                        # Keep the saved ordering and deck size through catalog retirements.
+                        # _mapped_lineup fills from the selected account before the player sees it.
+                        kept = (key for key in lineup if isinstance(key, str) and key in SHIP_KEYS)
+                        self.lineup = tuple(dict.fromkeys((*kept, *DEFAULT_SHIPS, *SHIP_KEYS)))[:len(lineup)]
+                    honors = pref.get('achievements')
+                    if isinstance(honors, list) and len(honors) <= MAX_HONOR_COUNT:
+                        self.honors = tuple(dict.fromkeys(key for key in honors if isinstance(key, str) and key in ACHIEVEMENT_KEYS))
                     if 'audio' in pref:
                         self.audio = self._audio_settings(pref['audio'])
                     account = pref.get('mapped_account')
@@ -198,17 +206,16 @@ class DuelPanel(QWidget):
         except (OSError, ValueError, TypeError, KeyError):
             pass
 
-    def _set_deck(self, lineup, achievements, *, persist=True):
+    def _set_deck(self, lineup, achievements):
         if not isinstance(lineup, list) or not isinstance(achievements, list):
             raise ValueError('请选择有效的舰船和成就编成')
         validate_roster(lineup, achievements)
-        if persist:
-            self._require_mapped_lineup()
-            if any(key not in self.fleet for key in lineup):
-                raise ValueError('只能编入当前映射账号有战绩的战舰')
-            if any(key not in self.earned_titles for key in achievements):
-                raise ValueError('只能编入当前映射账号已解锁的成就牌')
-            self._save_preferences(lineup, achievements, self.audio)
+        self._require_mapped_lineup()
+        if any(key not in self.fleet for key in lineup):
+            raise ValueError('只能编入当前映射账号有战绩的战舰')
+        if any(key not in self.earned_titles for key in achievements):
+            raise ValueError('只能编入当前映射账号已解锁的成就牌')
+        self._save_preferences(lineup, achievements, self.audio)
         self.lineup, self.honors = tuple(lineup), tuple(achievements)
 
     def _mapped_lineup(self):

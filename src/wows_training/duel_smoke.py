@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .duel_match import TURN_TIME_SECONDS
+from .duel_sensors import radar_berth
 from .duel_torpedoes import occupied_lanes
 from .duel_shells import reveals_firing_ship_in_smoke
 
@@ -22,7 +23,7 @@ def profile(ship_id, kind):
     return _metadata().get(str(ship_id), {}).get(kind)
 
 
-@dataclass
+@dataclass(eq=False)
 class Cloud:
     kind: str
     seat: int
@@ -36,10 +37,23 @@ class Cloud:
     station: tuple | None = None
     hold_first_tick: bool = False
 
+    def public_position(self):
+        result = {}
+        if self.position is not None:
+            result.update(u=round(self.position[0], 4), v=round(self.position[1], 4))
+        if self.station is not None:
+            result['sector'], result['lane'] = self.station
+        elif self.lane is not None:
+            result['lane'] = self.lane
+        return result
+
 
 class SmokeScreens:
     def __init__(self):
         self.clouds = []
+        # Each fleet has one opposing audience. Only smoke positions already seen by that
+        # audience are remembered here, independently of ship identity and actual movement.
+        self._sightings = {}
 
     @staticmethod
     def _location(game, seat, ship):
@@ -66,25 +80,29 @@ class SmokeScreens:
             self.emit_station(game, seat, ship, data['duration_s'], data['radius_km'])
             return
         lane, position = self._location(game, seat, ship)
-        self.clouds.append(Cloud(kind, seat, data['duration_s'], data['radius_km'],
-                                 ship.uid, lane, position))
-        self.synchronize(game)
+        self._emit(game, ship, Cloud(kind, seat, data['duration_s'], data['radius_km'],
+                                     ship.uid, lane, position))
 
     def emit_station(self, game, seat, ship, duration_s, radius_km, *, hold_first_tick=False):
         lane, position = self._location(game, seat, ship)
-        station = None
+        self._emit(game, ship, Cloud('smoke', seat, duration_s, radius_km, None, lane, position,
+                                     hold_first_tick=hold_first_tick))
+
+    def _emit(self, game, ship, cloud):
         chart = game.conquest
         if chart and chart.sectors:
-            route = chart.passages[seat].get(ship.uid)
-            if not route or route.arrived:
-                station = ship.sector, ship.lane
-            elif (route.u, route.v) == chart.sectors.slot_position(seat, route.origin_sector, route.origin_lane):
-                station = route.origin_sector, route.origin_lane
-        self.clouds.append(Cloud('smoke', seat, duration_s, radius_km, None, lane, position,
-                                 station=station, hold_first_tick=hold_first_tick))
+            cloud.station = radar_berth(chart, cloud.seat, ship)
+        # Capture the sighting before applying the smoke that breaks visual contact.
+        if game._card_spotted(cloud.seat, ship):
+            self._sightings[cloud] = cloud.public_position()
+        self.clouds.append(cloud)
         self.synchronize(game)
+        self.observe(game)
 
     def leave_board(self, ship):
+        for cloud, position in self._sightings.items():
+            if cloud.carrier == ship.uid:
+                position['last_seen'] = True
         self.clouds[:] = [c for c in self.clouds if c.carrier != ship.uid]
         ship.equipment.smoke_cover = None
         ship.equipment.smoke_revealed = ship.equipment.gun_smoke_bloom = False
@@ -103,7 +121,10 @@ class SmokeScreens:
         self.clouds[:] = [c for c in self.clouds if not c.carrier or c.carrier in by_uid]
         for cloud in self.clouds:
             if cloud.carrier:
-                cloud.lane, cloud.position = self._location(game, cloud.seat, by_uid[cloud.carrier])
+                ship = by_uid[cloud.carrier]
+                cloud.lane, cloud.position = self._location(game, cloud.seat, ship)
+                if game.conquest and game.conquest.sectors:
+                    cloud.station = radar_berth(game.conquest, cloud.seat, ship)
         for side, ship in units:
             gear = ship.equipment
             gear.smoke_cover = None
@@ -121,41 +142,34 @@ class SmokeScreens:
                 gear.gun_smoke_bloom = True
 
     def advance(self, game):
-        for cloud in self.clouds:
+        # A last contact fades on its original clock even if the hidden carrier has
+        # withdrawn or sunk. Early removal would disclose an unseen ship's action.
+        for cloud in set(self.clouds).union(self._sightings):
             if cloud.hold_first_tick:
                 # A timed screen covers the opponent's response even if committed by End Turn.
                 cloud.hold_first_tick = False
             else:
                 cloud.remaining_s -= TURN_TIME_SECONDS
         self.clouds[:] = [cloud for cloud in self.clouds if cloud.remaining_s > 0]
+        self._sightings = {cloud: row for cloud, row in self._sightings.items() if cloud.remaining_s > 0}
         for player in game._players:
             for ship in player.board:
                 ship.equipment.smoke_revealed = False
                 ship.equipment.gun_smoke_bloom = False
 
-    def view(self, game, seat):
-        rows = []
+    def observe(self, game):
         for cloud in self.clouds:
-            # Enemy smoke at an unidentified course must never publish that course.
-            visible = seat == cloud.seat
-            if not visible:
-                for side, player in enumerate(game._players):
-                    for ship in player.board:
-                        lane, pos = self._location(game, side, ship)
-                        if not self._contains(game, cloud, side, ship, lane, pos):
-                            continue
-                        if side == seat or (not game.conquest or game.conquest.spotted(side, ship, game._players)):
-                            visible = True
-                            break
-                    if visible:
-                        break
-            if visible:
-                row = dict(kind=cloud.kind, seat=cloud.seat, radius_km=cloud.radius_km, remaining_s=cloud.remaining_s)
-                if cloud.position is None:
-                    row['lane'] = cloud.lane
-                else:
-                    row.update(u=round(cloud.position[0], 4), v=round(cloud.position[1], 4))
-                if cloud.station is not None:
-                    row['sector'], row['lane'] = cloud.station
-                rows.append(row)
-        return rows
+            if not cloud.carrier and cloud in self._sightings:
+                continue
+            if any((side != cloud.seat or game._card_spotted(side, ship))
+                   and self._contains(game, cloud, side, ship, *self._location(game, side, ship))
+                   for side, player in enumerate(game._players) for ship in player.board):
+                self._sightings[cloud] = cloud.public_position()
+            elif cloud in self._sightings:
+                self._sightings[cloud]['last_seen'] = True
+
+    def view(self, game, seat):
+        known = [(c, c.public_position()) for c in self.clouds if c.seat == seat]
+        known.extend((c, pos) for c, pos in self._sightings.items() if c.seat != seat)
+        return [dict(kind=c.kind, seat=c.seat, radius_km=c.radius_km, remaining_s=c.remaining_s, **pos)
+                for c, pos in known]

@@ -4,7 +4,9 @@ from pathlib import Path
 import unittest
 
 from wows_training.duel_armor_metadata import ARMOR_PROFILES
+from wows_training.duel_combat_metadata import COMBAT_PROFILES
 from wows_training.duel_shell_metadata import SHELL_PROFILES
+from wows_training.duel_weapon_modes import WEAPON_MODE_PROFILES
 
 
 PACKAGE = Path(__file__).resolve().parents[1] / 'src/wows_training'
@@ -33,7 +35,7 @@ class DuelArmorMetadataTests(unittest.TestCase):
                         bands = ammo['penetration_by_band_mm']
                         self.assertGreaterEqual(bands['near'], bands['mid'])
                         self.assertGreaterEqual(bands['mid'], bands['far'])
-                for zone in ('bow', 'midsection', 'side', 'citadel'):
+                for zone in ('bow', 'midsection', 'superstructure', 'side', 'citadel'):
                     plate = row['plates'].get(zone)
                     self.assertEqual(row[f'{zone}_mm'], plate['mm'] if plate else None)
                     if plate:
@@ -47,7 +49,7 @@ class DuelArmorMetadataTests(unittest.TestCase):
             ('4276041424', (32, 32, 410, 410)),  # Yamato
             ('4179572720', (32, 51, 406, 406)),  # Vermont
             ('4179539696', (25, 30, 40, 165)),  # Venezia
-            ('4189009168', (None, None, None, None)),  # Avenger
+            ('4274960368', (27, 27, 152, 152)),  # Buffalo named GameParams plates
         ):
             with self.subTest(ship=ship_id):
                 row = ARMOR_PROFILES[ship_id]
@@ -60,6 +62,47 @@ class DuelArmorMetadataTests(unittest.TestCase):
         self.assertEqual((bungo['midsection']['material'], bungo['midsection']['layer'], bungo['midsection']['mm']),
                          ('Cas_Belt', 1, 32))
         self.assertEqual((bungo['side']['material'], bungo['side']['layer'], bungo['side']['mm']), ('Cas_Belt', 2, 343))
+        self.assertEqual(ARMOR_PROFILES['4276041424']['plates']['superstructure']['mm'], 19)
+        self.assertEqual(ARMOR_PROFILES['4274960368']['superstructure_mm'], 16)
+        self.assertEqual(ARMOR_PROFILES['4274960368']['zone_status']['bow'], 'gameparams_named_section')
+        for row in ARMOR_PROFILES.values():
+            for zone in ('bow', 'midsection', 'side'):
+                self.assertIsNotNone(row[zone+'_mm'], (row['ship_index'], zone))
+            for zone, status in row['zone_status'].items():
+                if row[zone+'_mm'] is None:
+                    self.assertIn(status, ('not_applicable', 'no_native_compartment'))
+                else:
+                    self.assertEqual(status, row['plates'][zone]['basis'])
+        self.assertEqual(ARMOR_PROFILES['3247355344']['zone_status']['citadel'], 'no_native_compartment')
+        catalog = json.loads((PACKAGE / 'duel_hull_metadata.json').read_bytes())
+        for hull in catalog.values():
+            if hull['ship_class'] in ('DD', 'SS'):
+                armor = ARMOR_PROFILES[hull['ship_id']]
+                self.assertIsNone(armor['citadel_mm'], hull['name'])
+                self.assertNotIn('citadel', armor['plates'], hull['name'])
+        minotaur = ARMOR_PROFILES[catalog['PBSC110']['ship_id']]
+        self.assertEqual((minotaur['citadel_mm'], minotaur['plates']['citadel']['material']), (101, 'Cit_Belt'))
+
+    def test_stock_and_mode_ap_curves_cover_their_own_range_and_legacy_bands(self):
+        projectiles = [(ammo, COMBAT_PROFILES[ship_id]['main_range_km'])
+                       for ship_id, row in ARMOR_PROFILES.items() if (ammo := row['ammo'].get('AP'))]
+        for mode in WEAPON_MODE_PROFILES.values():
+            projectiles.extend((ammo, mode['range_km']) for ammo in mode['alternate_ammo'].get('AP', ()))
+        for ammo, fitted_range in projectiles:
+            with self.subTest(ammo=ammo['id'], fitted_range=fitted_range):
+                curve = dict(ammo['penetration_curve_mm'])
+                ranges = list(curve)
+                self.assertEqual(ranges[0], 0)
+                self.assertIn(round(fitted_range, 5), curve)
+                self.assertEqual(len(curve), len(ammo['penetration_curve_mm']))
+                self.assertTrue(all(value > 0 for value in curve.values()))
+                self.assertTrue(all(0 < far - near <= 2.50001 for near, far in zip(ranges, ranges[1:])))
+                for band, km in ammo['penetration_range_km'].items():
+                    self.assertEqual(curve[round(km, 5)], ammo['penetration_by_band_mm'][band])
+        bungo = next(row for row in ARMOR_PROFILES.values() if row['ship_index'] == 'PJSB210')
+        bungo_range = next(row['main_range_km'] for row in COMBAT_PROFILES.values() if row['ship_index'] == 'PJSB210')
+        bungo_curve = dict(bungo['ammo']['AP']['penetration_curve_mm'])
+        self.assertLess(bungo_curve[round(bungo_range * 1.1, 5)], bungo_curve[bungo_range])
 
     def test_native_ricochet_and_fuse_and_explicit_ap_distance_model(self):
         harugumo = ARMOR_PROFILES['4074649296']['ammo']

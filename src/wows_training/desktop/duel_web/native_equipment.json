@@ -148,34 +148,6 @@
         ]
       }
     ],
-    "4271813904": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY113_CrashCrewPremium",
-            "variant": "Bermuda_Bots",
-            "type": "crashCrew",
-            "title": "PCY009_CrashCrewPremium",
-            "seconds": 1.0,
-            "charges": 3
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY014_RegenCrew",
-            "variant": "Bermuda_Kronshtadt",
-            "type": "regenCrew",
-            "title": "PCY010_RegenCrewPremium",
-            "seconds": 25.0,
-            "charges": 2
-          }
-        ]
-      }
-    ],
     "4179506928": [
       {
         "slot": 0,
@@ -321,60 +293,6 @@
             "title": "",
             "seconds": 28.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "4269683984": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY316_CrashCrew_PVP",
-            "variant": "H2019",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY329_Immortal_H2019",
-            "variant": "H2019",
-            "type": "trigger1",
-            "title": "",
-            "seconds": 120.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY328_TurnAround_H2019",
-            "variant": "H2019",
-            "type": "torpedoReloader",
-            "title": "",
-            "seconds": 1.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 3,
-        "choices": [
-          {
-            "id": "PXY330_SpeedBooster_H2019",
-            "variant": "H2019",
-            "type": "speedBoosters",
-            "title": "",
-            "seconds": 30.0,
-            "charges": 0
           }
         ]
       }
@@ -558,21 +476,6 @@
             "title": "PCY015_SpeedBooster_Imp_Premium",
             "seconds": 60.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "4237243664": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY114_RegenCrewPremium",
-            "variant": "ModernEra_Michelangelo",
-            "type": "regenCrew",
-            "title": "PCY010_RegenCrewPremium",
-            "seconds": 30.0,
-            "charges": 1
           }
         ]
       }
@@ -1840,34 +1743,6 @@
         ]
       }
     ],
-    "4166956304": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "StarTrek_BOT",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 1.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY027_SpeedBooster",
-            "variant": "StarTrek_CA_B1",
-            "type": "speedBoosters",
-            "title": "PCY015_SpeedBooster_startrek",
-            "seconds": 80.0,
-            "charges": 3
-          }
-        ]
-      }
-    ],
     "4284364624": [
       {
         "slot": 0,
@@ -1950,47 +1825,6 @@
         ]
       }
     ],
-    "4268635408": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY401_CrashCrew_H2020",
-            "variant": "H2020",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY412_InvisibleRegen_H2020",
-            "variant": "H2020",
-            "type": "invisibilityExtraBuffConsumable",
-            "title": "",
-            "seconds": 30.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY500_GoDeep",
-            "variant": "H2020",
-            "type": "goDeep",
-            "title": "",
-            "seconds": 15.0,
-            "charges": -1
-          }
-        ]
-      }
-    ],
     "3539908400": [
       {
         "slot": 0,
@@ -2057,60 +1891,6 @@
             "title": "",
             "seconds": 60.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "4281251088": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY316_CrashCrew_PVP",
-            "variant": "H2019",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY335_RegenResist_H2019",
-            "variant": "H2019",
-            "type": "trigger1",
-            "title": "",
-            "seconds": 20.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY336_Vampiric_H2019",
-            "variant": "H2019",
-            "type": "artilleryBoosters",
-            "title": "",
-            "seconds": 40.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 3,
-        "choices": [
-          {
-            "id": "PXY317_SonarSearch_PVP",
-            "variant": "H2019_Henri",
-            "type": "sonar",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
           }
         ]
       }
@@ -2382,47 +2162,6 @@
         ]
       }
     ],
-    "3769546000": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY508_CrashCrew_FA2022",
-            "variant": "CrashCrew",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 5.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY507_RegenCrew_FA2022",
-            "variant": "RegenCrew",
-            "type": "regenCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": 3
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY506_SpeedBooster_FA2022",
-            "variant": "SpeedBooster_CA",
-            "type": "speedBoosters",
-            "title": "",
-            "seconds": 0.5,
-            "charges": 5
-          }
-        ]
-      }
-    ],
     "3655218992": [
       {
         "slot": 0,
@@ -2606,21 +2345,6 @@
         ]
       }
     ],
-    "4256052496": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY112_SmokeGeneratorPremium",
-            "variant": "Bermuda_Scnellboot",
-            "type": "smokeGenerator",
-            "title": "",
-            "seconds": 15.0,
-            "charges": 1
-          }
-        ]
-      }
-    ],
     "3330225872": [
       {
         "slot": 0,
@@ -2645,47 +2369,6 @@
             "title": "",
             "seconds": 28.0,
             "charges": 4
-          }
-        ]
-      }
-    ],
-    "4291736848": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY113_CrashCrewPremium",
-            "variant": "H2017_All",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY108_HolyWeaponPremium",
-            "variant": "H2017_Chapaev",
-            "type": "artilleryBoosters",
-            "title": "",
-            "seconds": 30.0,
-            "charges": 6
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY110_RLSSearchPremium",
-            "variant": "H2017_Chapaev",
-            "type": "rls",
-            "title": "",
-            "seconds": 45.0,
-            "charges": -1
           }
         ]
       }
@@ -2740,47 +2423,6 @@
             "title": "",
             "seconds": 30.0,
             "charges": 2
-          }
-        ]
-      }
-    ],
-    "3768464656": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY508_CrashCrew_FA2022",
-            "variant": "CrashCrew",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 5.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY507_RegenCrew_FA2022",
-            "variant": "RegenCrew",
-            "type": "regenCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": 3
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY506_SpeedBooster_FA2022",
-            "variant": "SpeedBooster_DD",
-            "type": "speedBoosters",
-            "title": "",
-            "seconds": 20.0,
-            "charges": 3
           }
         ]
       }
@@ -2917,139 +2559,6 @@
             "title": "",
             "seconds": 20.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "3762730256": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "Sub",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 15.0,
-            "charges": 3
-          }
-        ]
-      }
-    ],
-    "4291704080": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY113_CrashCrewPremium",
-            "variant": "H2017_All",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY107_SpeedBoosterPremium",
-            "variant": "H2017_Kagero",
-            "type": "speedBoosters",
-            "title": "",
-            "seconds": 80.0,
-            "charges": 6
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY101_MindControlPremium",
-            "variant": "H2017_Kagero",
-            "type": "trigger1",
-            "title": "",
-            "seconds": 40.0,
-            "charges": 6
-          }
-        ]
-      },
-      {
-        "slot": 3,
-        "choices": [
-          {
-            "id": "PXY109_TorpedoReloaderPremium",
-            "variant": "H2017_Kagero",
-            "type": "torpedoReloader",
-            "title": "",
-            "seconds": 1.0,
-            "charges": 4
-          }
-        ]
-      }
-    ],
-    "4187895056": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY001_CrashCrew",
-            "variant": "Default",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 200.0,
-            "charges": -1
-          },
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "Default_Gold",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 200.0,
-            "charges": -1
-          }
-        ]
-      }
-    ],
-    "4285478160": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY316_CrashCrew_PVP",
-            "variant": "H2019_Battleships",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY338_HealZone_H2019",
-            "variant": "H2019",
-            "type": "trigger5",
-            "title": "",
-            "seconds": 60.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY326_InvulnerableZone_H2019",
-            "variant": "H2019",
-            "type": "trigger7",
-            "title": "",
-            "seconds": 10.0,
-            "charges": 0
           }
         ]
       }
@@ -5190,34 +4699,6 @@
         ]
       }
     ],
-    "4267586832": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY113_CrashCrewPremium",
-            "variant": "Bermuda_Bots",
-            "type": "crashCrew",
-            "title": "PCY009_CrashCrewPremium",
-            "seconds": 1.0,
-            "charges": 3
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY112_SmokeGeneratorPremium",
-            "variant": "Bermuda_Monaghan",
-            "type": "smokeGenerator",
-            "title": "",
-            "seconds": 25.0,
-            "charges": 2
-          }
-        ]
-      }
-    ],
     "4273911792": [
       {
         "slot": 0,
@@ -5441,57 +4922,6 @@
             "title": "",
             "seconds": 30.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "4277089552": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "StarTrek_BOT",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 1.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY022_RegenCrew",
-            "variant": "StarTrek_BOT",
-            "type": "regenCrew",
-            "title": "PXY022_RegenCrew_startrek",
-            "seconds": 14.0,
-            "charges": 2
-          }
-        ]
-      }
-    ],
-    "4189009168": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY001_CrashCrew",
-            "variant": "Default",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 200.0,
-            "charges": -1
-          },
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "Default_Gold",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 200.0,
-            "charges": -1
           }
         ]
       }
@@ -6301,47 +5731,6 @@
         ]
       }
     ],
-    "4278105360": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY401_CrashCrew_H2020",
-            "variant": "H2020",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY402_Regen_H2020",
-            "variant": "H2020",
-            "type": "regenCrew",
-            "title": "",
-            "seconds": 15.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY411_CircleWave_H2020",
-            "variant": "H2020_MC",
-            "type": "circleWave",
-            "title": "",
-            "seconds": 1.0,
-            "charges": -1
-          }
-        ]
-      }
-    ],
     "4284397328": [
       {
         "slot": 0,
@@ -6379,47 +5768,6 @@
             "title": "",
             "seconds": 28.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "4279186704": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY401_CrashCrew_H2020",
-            "variant": "H2020",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY410_DrainZone_H2020",
-            "variant": "H2020_CB",
-            "type": "affectedBuffAura",
-            "title": "",
-            "seconds": 25.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY407_ResistAllBuff_H2020",
-            "variant": "H2020",
-            "type": "trigger6",
-            "title": "",
-            "seconds": 30.0,
-            "charges": -1
           }
         ]
       }
@@ -6630,21 +5978,6 @@
         ]
       }
     ],
-    "4240356624": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY114_RegenCrewPremium",
-            "variant": "ModernEra_IgnacioAllende",
-            "type": "regenCrew",
-            "title": "PCY010_RegenCrewPremium",
-            "seconds": 15.0,
-            "charges": 2
-          }
-        ]
-      }
-    ],
     "3550361584": [
       {
         "slot": 0,
@@ -6694,21 +6027,6 @@
             "type": "auxTorpBooster",
             "title": "",
             "seconds": 30.0,
-            "charges": 3
-          }
-        ]
-      }
-    ],
-    "4077303056": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "Sub",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 15.0,
             "charges": 3
           }
         ]
@@ -7039,75 +6357,6 @@
         ]
       }
     ],
-    "4290721040": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY113_CrashCrewPremium",
-            "variant": "H2017_All",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY104_HealAuraPremium",
-            "variant": "H2017_Tirpiz",
-            "type": "trigger4",
-            "title": "",
-            "seconds": 60.0,
-            "charges": 6
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY103_ProtectionPremium",
-            "variant": "H2017_Tirpiz",
-            "type": "trigger7",
-            "title": "",
-            "seconds": 10.0,
-            "charges": 8
-          }
-        ]
-      }
-    ],
-    "4272895248": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY113_CrashCrewPremium",
-            "variant": "Bermuda_Bots",
-            "type": "crashCrew",
-            "title": "PCY009_CrashCrewPremium",
-            "seconds": 1.0,
-            "charges": 3
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY014_RegenCrew",
-            "variant": "Bermuda_JeanBart_Musashi",
-            "type": "regenCrew",
-            "title": "PCY010_RegenCrewPremium",
-            "seconds": 30.0,
-            "charges": 3
-          }
-        ]
-      }
-    ],
     "3330193360": [
       {
         "slot": 0,
@@ -7299,47 +6548,6 @@
         ]
       }
     ],
-    "3766433040": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY508_CrashCrew_FA2022",
-            "variant": "CrashCrew",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 5.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY507_RegenCrew_FA2022",
-            "variant": "RegenCrew",
-            "type": "regenCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": 3
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY506_SpeedBooster_FA2022",
-            "variant": "SpeedBooster_BB",
-            "type": "speedBoosters",
-            "title": "",
-            "seconds": 2.0,
-            "charges": 4
-          }
-        ]
-      }
-    ],
     "4074714832": [
       {
         "slot": 0,
@@ -7459,36 +6667,6 @@
         ]
       }
     ],
-    "4236129552": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY113_CrashCrewPremium",
-            "variant": "ModernEra_Jutland",
-            "type": "crashCrew",
-            "title": "PCY009_CrashCrewPremium",
-            "seconds": 15.0,
-            "charges": 2
-          }
-        ]
-      }
-    ],
-    "4249761040": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY113_CrashCrewPremium",
-            "variant": "ModernEra_Jutland",
-            "type": "crashCrew",
-            "title": "PCY009_CrashCrewPremium",
-            "seconds": 15.0,
-            "charges": 2
-          }
-        ]
-      }
-    ],
     "3550426832": [
       {
         "slot": 0,
@@ -7596,88 +6774,6 @@
             "title": "",
             "seconds": 28.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "4271781136": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY316_CrashCrew_PVP",
-            "variant": "H2019",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY325_ImproveRegen_H2019",
-            "variant": "H2019",
-            "type": "trigger2",
-            "title": "",
-            "seconds": 1.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY323_Improve_H2019",
-            "variant": "H2019",
-            "type": "trigger1",
-            "title": "",
-            "seconds": 1.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 3,
-        "choices": [
-          {
-            "id": "PXY327_ImproveSpeed_H2019",
-            "variant": "H2019",
-            "type": "trigger3",
-            "title": "",
-            "seconds": 1.0,
-            "charges": 0
-          }
-        ]
-      }
-    ],
-    "4278138128": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "StarTrek_BOT",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 1.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY022_RegenCrew",
-            "variant": "StarTrek_BOT",
-            "type": "regenCrew",
-            "title": "PXY022_RegenCrew_startrek",
-            "seconds": 14.0,
-            "charges": 2
           }
         ]
       }
@@ -8024,47 +7120,6 @@
         ]
       }
     ],
-    "4273878288": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY021_CrashCrew",
-            "variant": "Post_Apocalypse",
-            "type": "crashCrew",
-            "title": "PCY009_CrashCrewPremium",
-            "seconds": 5.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY022_RegenCrew",
-            "variant": "Post_Apocalypse2",
-            "type": "regenCrew",
-            "title": "PCY010_RegenCrew_Eheal_Premium",
-            "seconds": 15.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY023_ArtilleryBooster",
-            "variant": "Post_Apocalypse2",
-            "type": "artilleryBoosters",
-            "title": "PCY022_ArtilleryBoosterPremium",
-            "seconds": 20.0,
-            "charges": 0
-          }
-        ]
-      }
-    ],
     "3760076144": [
       {
         "slot": 0,
@@ -8210,29 +7265,6 @@
             "title": "",
             "seconds": 30.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "4186846480": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY001_CrashCrew",
-            "variant": "Default",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 200.0,
-            "charges": -1
-          },
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "Default_Gold",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 200.0,
-            "charges": -1
           }
         ]
       }
@@ -8551,47 +7583,6 @@
         ]
       }
     ],
-    "4283381008": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY316_CrashCrew_PVP",
-            "variant": "H2019_Battleships",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY337_LifeDrain_H2019",
-            "variant": "H2019",
-            "type": "trigger6",
-            "title": "",
-            "seconds": 60.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY321_Invulnerable_PVP",
-            "variant": "H2019",
-            "type": "trigger7",
-            "title": "",
-            "seconds": 15.0,
-            "charges": 0
-          }
-        ]
-      }
-    ],
     "3655284688": [
       {
         "slot": 0,
@@ -8897,34 +7888,6 @@
             "type": "submarineLocator",
             "title": "",
             "seconds": 20.0,
-            "charges": 3
-          }
-        ]
-      }
-    ],
-    "4270798096": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY113_CrashCrewPremium",
-            "variant": "Bermuda_Bots",
-            "type": "crashCrew",
-            "title": "PCY009_CrashCrewPremium",
-            "seconds": 1.0,
-            "charges": 3
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY014_RegenCrew",
-            "variant": "Bermuda_JeanBart_Musashi",
-            "type": "regenCrew",
-            "title": "PCY010_RegenCrewPremium",
-            "seconds": 30.0,
             "charges": 3
           }
         ]
@@ -9310,47 +8273,6 @@
             "type": "regenCrew",
             "title": "",
             "seconds": 28.0,
-            "charges": 3
-          }
-        ]
-      }
-    ],
-    "4261295376": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "StarTrek_BOT",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 1.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY027_SpeedBooster",
-            "variant": "StarTrek_DD_A1",
-            "type": "speedBoosters",
-            "title": "PCY015_SpeedBooster_startrek",
-            "seconds": 25.0,
-            "charges": 6
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PCY006_SmokeGenerator",
-            "variant": "StarTrek_BOT",
-            "type": "smokeGenerator",
-            "title": "PCY006_SmokeGenerator_startrek",
-            "seconds": 60.0,
             "charges": 3
           }
         ]
@@ -9922,21 +8844,6 @@
         ]
       }
     ],
-    "4284462352": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY116_CrashCrewAuto",
-            "variant": "Midway_modern",
-            "type": "crashCrew",
-            "title": "PCY037_CrashCrewAuto",
-            "seconds": 15.0,
-            "charges": 2
-          }
-        ]
-      }
-    ],
     "3330258640": [
       {
         "slot": 0,
@@ -9961,60 +8868,6 @@
             "title": "",
             "seconds": 600.0,
             "charges": 4
-          }
-        ]
-      }
-    ],
-    "4274926864": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY021_CrashCrew",
-            "variant": "Post_Apocalypse",
-            "type": "crashCrew",
-            "title": "PCY009_CrashCrewPremium",
-            "seconds": 5.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY022_RegenCrew",
-            "variant": "Post_Apocalypse",
-            "type": "regenCrew",
-            "title": "PCY010_RegenCrewPremium",
-            "seconds": 15.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY025_SonarSearch",
-            "variant": "Post_Apocalypse2",
-            "type": "sonar",
-            "title": "PCY016_SonarSearchPremium",
-            "seconds": 60.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 3,
-        "choices": [
-          {
-            "id": "PXY024_SmokeGenerator",
-            "variant": "Post_Apocalypse2",
-            "type": "smokeGenerator",
-            "title": "PCY014_SmokeGeneratorCrawler_Premium",
-            "seconds": 60.0,
-            "charges": 0
           }
         ]
       }
@@ -10443,47 +9296,6 @@
         ]
       }
     ],
-    "4262343952": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "StarTrek_BOT",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 1.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY027_SpeedBooster",
-            "variant": "StarTrek_DD_A1",
-            "type": "speedBoosters",
-            "title": "PCY015_SpeedBooster_startrek",
-            "seconds": 25.0,
-            "charges": 6
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PCY006_SmokeGenerator",
-            "variant": "StarTrek_BOT",
-            "type": "smokeGenerator",
-            "title": "PCY006_SmokeGenerator_startrek",
-            "seconds": 60.0,
-            "charges": 3
-          }
-        ]
-      }
-    ],
     "3361650384": [
       {
         "slot": 0,
@@ -10848,34 +9660,6 @@
         ]
       }
     ],
-    "4168004880": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "StarTrek_BOT",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 1.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY027_SpeedBooster",
-            "variant": "StarTrek_CA_B1",
-            "type": "speedBoosters",
-            "title": "PCY015_SpeedBooster_startrek",
-            "seconds": 80.0,
-            "charges": 3
-          }
-        ]
-      }
-    ],
     "3760141776": [
       {
         "slot": 0,
@@ -10900,60 +9684,6 @@
             "title": "",
             "seconds": 28.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "4283348240": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY316_CrashCrew_PVP",
-            "variant": "H2019",
-            "type": "crashCrew",
-            "title": "",
-            "seconds": 10.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY333_HealAll_H2019",
-            "variant": "H2019",
-            "type": "trigger3",
-            "title": "",
-            "seconds": 1.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY334_HealShell_H2019",
-            "variant": "H2019",
-            "type": "artilleryBoosters",
-            "title": "",
-            "seconds": 40.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 3,
-        "choices": [
-          {
-            "id": "PXY318_RLSSearch_PVP",
-            "variant": "H2019_Alaska",
-            "type": "rls",
-            "title": "",
-            "seconds": 20.0,
-            "charges": -1
           }
         ]
       }
@@ -11377,21 +10107,6 @@
         ]
       }
     ],
-    "4165907728": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PCY009_CrashCrewPremium",
-            "variant": "StarTrek_Salem",
-            "type": "crashCrew",
-            "title": "PCY009_CrashCrew_startrek_limited",
-            "seconds": 1.0,
-            "charges": -1
-          }
-        ]
-      }
-    ],
     "3340711632": [
       {
         "slot": 0,
@@ -11666,21 +10381,6 @@
             "title": "",
             "seconds": 28.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "4236195088": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY114_RegenCrewPremium",
-            "variant": "ModernEra_Michelangelo",
-            "type": "regenCrew",
-            "title": "PCY010_RegenCrewPremium",
-            "seconds": 30.0,
-            "charges": 1
           }
         ]
       }
@@ -12973,60 +11673,6 @@
         ]
       }
     ],
-    "4272829712": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY021_CrashCrew",
-            "variant": "Post_Apocalypse",
-            "type": "crashCrew",
-            "title": "PCY009_CrashCrewPremium",
-            "seconds": 5.0,
-            "charges": -1
-          }
-        ]
-      },
-      {
-        "slot": 1,
-        "choices": [
-          {
-            "id": "PXY022_RegenCrew",
-            "variant": "Post_Apocalypse",
-            "type": "regenCrew",
-            "title": "PCY010_RegenCrewPremium",
-            "seconds": 15.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 2,
-        "choices": [
-          {
-            "id": "PXY027_SpeedBooster",
-            "variant": "Post_Apocalypse2",
-            "type": "speedBoosters",
-            "title": "PCY015_SpeedBooster_Imp_Premium",
-            "seconds": 60.0,
-            "charges": 0
-          }
-        ]
-      },
-      {
-        "slot": 3,
-        "choices": [
-          {
-            "id": "PXY026_TorpedoReloader",
-            "variant": "Post_Apocalypse2",
-            "type": "torpedoReloader",
-            "title": "PCY018_TorpedoReloaderPremium",
-            "seconds": 1.0,
-            "charges": 0
-          }
-        ]
-      }
-    ],
     "3760108912": [
       {
         "slot": 0,
@@ -13267,21 +11913,6 @@
             "title": "",
             "seconds": 110.0,
             "charges": 3
-          }
-        ]
-      }
-    ],
-    "4235113744": [
-      {
-        "slot": 0,
-        "choices": [
-          {
-            "id": "PXY114_RegenCrewPremium",
-            "variant": "ModernEra_IgnacioAllende",
-            "type": "regenCrew",
-            "title": "PCY010_RegenCrewPremium",
-            "seconds": 15.0,
-            "charges": 2
           }
         ]
       }

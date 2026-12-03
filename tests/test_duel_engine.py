@@ -145,7 +145,7 @@ class DuelTests(unittest.TestCase):
                 defender.hp = hp
                 card_to(game, 1, 'lifeboat', 'trap')
                 before = len(player.hand)
-                game.apply(0, dict(type='attack', card=shooter.uid, target=defender.uid, shell='AP'))
+                game.apply(0, dict(type='attack', card=shooter.uid, target=defender.uid, shell='HE'))
                 game.apply(1, dict(type='react'))
                 self.assertEqual(len(player.hand), before + quantity)
                 self.assertEqual(player.reserve, 0)
@@ -376,7 +376,8 @@ class DuelTests(unittest.TestCase):
                 game.apply(0, dict(type='play',card=cape.uid,target=guard.uid))
                 self.assertEqual((guard.hp, cape.ready, game._players[0].energy), (2,False,1))
                 self.assertNotIn(dict(type='attack',card=ship.uid,target='flagship'), game.legal_actions(0))
-                game.apply(0, dict(type='attack',card=ship.uid,target=guard.uid))
+                ship.merit_bonus = 1  # A three-damage HE hit leaves one damage after the smoke reaction.
+                game.apply(0, dict(type='attack',card=ship.uid,target=guard.uid,shell='HE'))
                 self.assertEqual((game.phase,game.actor,ship.hp,guard.hp), ('reaction',1,4,2))
                 self.assertNotIn(trap.uid,json.dumps(game.view(0)))
                 self.assertEqual(game.view(0)['legal'], [])
@@ -461,7 +462,8 @@ class DuelTests(unittest.TestCase):
         game._players[1].reserve = 1
         target.equipment.smoke = 'short_smoke'
         cover.hp = 7
-        game.apply(0, dict(type='attack', card=ship.uid, target=target.uid))
+        ship.merit_bonus = 1  # Leave one damage for the cover to absorb after the target's defenses.
+        game.apply(0, dict(type='attack', card=ship.uid, target=target.uid, shell='HE'))
         game.apply(1, dict(type='react', target=cover.uid))
         self.assertEqual((cover.hp, target.hp), (6, 4))
         self.assertTrue(all(event['impact'] == 'cannon' for event in game.view(0)['events'] if event['type'] == 'hit'))

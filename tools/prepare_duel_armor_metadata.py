@@ -26,7 +26,17 @@ AMMO_FIELDS = {
 }
 
 
-def projectile(ammo_id, params, kind, maximum_range, *, ap_krupp_multiplier=1):
+def spotter_range_factor(ship, params):
+    factor = 1.
+    for slot in fields(ship.get('ShipAbilities')).values():
+        for key, variant in fields(slot).get('abils', ()):
+            ability = fields(fields(params.get(key)).get(variant))
+            if ability.get('consumableType') == 'scout' and not ability.get('isFake'):
+                factor = max(factor, number(fields(ability.get('logic')).get('artilleryDistCoeff')) or 1.)
+    return factor
+
+
+def projectile(ammo_id, params, kind, maximum_range, *, ap_krupp_multiplier=1, scout_range_factor=1):
     ammo = fields(params.get(ammo_id))
     expected = {'AP': ('AP',), 'HE': ('HE',), 'SAP': ('CS', 'SAP')}
     if ammo.get('ammoType') not in expected[kind]:
@@ -47,7 +57,17 @@ def projectile(ammo_id, params, kind, maximum_range, *, ap_krupp_multiplier=1):
         motion[-1] *= ap_krupp_multiplier
     distances = {}
     estimates = {}
+    curve = []
     if maximum_range and all(value is not None and value > 0 for value in motion):
+        # Include the last partial interval so two shots beyond 15 km can
+        # still use different penetration values up to this mount's range.
+        extended_range = round(maximum_range * scout_range_factor, 5)
+        curve_ranges = {i * 2.5 for i in range(int(extended_range / 2.5) + 1)}
+        curve_ranges.update((round(maximum_range, 5), extended_range))
+        for distance in sorted(curve_ranges):
+            sample = ap_trajectory_estimate(*motion, distance)
+            if sample is not None:
+                curve.append([round(distance, 5), sample[0]])
         for band, reference in BAND_RANGES_KM.items():
             distance = min(reference, maximum_range)
             sample = ap_trajectory_estimate(*motion, distance)
@@ -55,21 +75,23 @@ def projectile(ammo_id, params, kind, maximum_range, *, ap_krupp_multiplier=1):
                 distances[band] = distance
                 estimates[band] = sample[0]
     return {**result, 'penetration_source': 'trajectory_estimate' if estimates else 'unavailable',
-            'penetration_by_band_mm': estimates, 'penetration_range_km': distances}
+            'penetration_by_band_mm': estimates, 'penetration_range_km': distances,
+            'penetration_curve_mm': curve}
 
 
 def ammo_profile(ship, shells, params, combat):
     ammunition = shells.get('ammunition', {})
     art = fields(ship.get(shells.get('artillery_component', '')))
-    hardpoints = [fields(art[key]) for key in sorted(art) if key.startswith('HP_') and 'barrelDiameter' in fields(art[key])]
-    order = tuple(dict.fromkeys(ammo for mount in hardpoints for ammo in mount.get('ammoList', ())))
+    mounts = [fields(art[k]) for k in sorted(art) if k.startswith('HP_') and 'barrelDiameter' in fields(art[k])]
+    order = tuple(dict.fromkeys(ammo for mount in mounts for ammo in mount.get('ammoList', ())))
     # Normally one projectile per type. If a special mode has another shell
     # of the same type, the card's baseline follows its normal fitted mount.
     preferred = (*order, *(key for key in ammunition if key not in order))
     ammo = {}
+    scout_factor = spotter_range_factor(ship, params)
     for kind in shells['shell_types']:
         choices = [ammo_id for ammo_id in preferred if ammunition.get(ammo_id) == kind]
-        record = projectile(choices[0], params, kind, combat['main_range_km'])
+        record = projectile(choices[0], params, kind, combat['main_range_km'], scout_range_factor=scout_factor)
         if len(choices) > 1:
             record['variant_ids'] = choices[1:]
         ammo[kind] = record
@@ -115,12 +137,33 @@ def generate(game):
             geometry_sources[model] = sources
         thicknesses = {key: value for key, value in fields(hull.get('armor')).items()
                        if type(key) is int and number(value, .01) is not None}
+        if any((key & 255) >= len(materials) for key in thicknesses):
+            raise ValueError(f'Unknown armor material in {index}')
         plates = representative_plates(materials, thicknesses, geometries[model])
+        if native['ship_class'] in ('DD', 'SS'):
+            # A plate name in these meshes does not create a citadel hit location.
+            plates.pop('citadel', None)
         armor = {f'{zone}_mm': plates.get(zone, {}).get('mm') for zone in ZONE_MATERIALS}
+        direct_count = sum(item['basis'] == 'gameparams_named_section' for item in plates.values())
         source = 'native_geometry' if plates else 'unavailable'
+        if direct_count:
+            source = 'native_gameparams' if direct_count == len(plates) else 'native_geometry_and_gameparams'
         row = dict(ship_index=index, hull_unit=unit, hull_component=component, model=model,
                    armor_source=source, plates=plates, **armor,
                    ammo=ammo_profile(ship, shells['ships'][ship_id], params, combat['ships'][ship_id]))
+        zone_status = {}
+        for zone in ZONE_MATERIALS:
+            if zone in plates:
+                zone_status[zone] = plates[zone]['basis']
+            elif zone == 'citadel' and native['ship_class'] in ('DD', 'SS'):
+                zone_status[zone] = 'not_applicable'
+            elif zone == 'citadel' and not (fields(hull.get('Cit')) or fields(hull.get('OCit'))):
+                zone_status[zone] = 'no_native_compartment'
+            elif zone == 'superstructure' and not fields(hull.get('SS')):
+                zone_status[zone] = 'no_native_compartment'
+            else:
+                zone_status[zone] = 'unverified'
+        row['zone_status'] = zone_status
         if not plates:
             row['armor_reason'] = ('unreadable_geometry' if model in geometry_errors else
                                    'no_matching_native_plates' if geometries[model] else 'no_hull_armor_geometry')
@@ -132,13 +175,20 @@ def generate(game):
     coverage = {'total': len(ships), **{zone: sum(row[f'{zone}_mm'] is not None for row in ships.values())
                 for zone in ZONE_MATERIALS}, 'ammo': dict(counts),
                 'AP_all_bands': sum(len(row['ammo'].get('AP', {}).get('penetration_by_band_mm', ())) == 3 for row in ships.values())}
+    coverage['zone_status'] = {zone: dict(sorted(Counter(row['zone_status'][zone] for row in ships.values()).items()))
+                               for zone in ZONE_MATERIALS}
     sources = dict(sorted((path, digest) for entries in geometry_sources.values() for path, digest in entries.items()))
     methods = {'plates': 'Bow uses named forward side plates. Midsection prefers a separate above-water casemate or structural '
                          'side plate, then a native plate that extends above the waterline. '
                          'Side uses waterline lateral belts, preferring the upper plate when layers share the waterline. '
                          'Without a named lateral core plate, a waterline belt is eligible if both ends coincide with the core bulkheads. '
-                         'Each result is one real plate thickness.',
-               'ap': 'Estimated from a level target and low-arc flight using native projectile fields and the empirical AP formula.',
+                         'Combined citadel side, incline and bulge materials can identify its lateral boundary behind the outer shell. '
+                         'Missing mesh candidates use the corresponding named material in this hull GameParams, with its '
+                         'source and positive layer candidates retained separately. DD and SS have no citadel hit location.',
+               'superstructure': 'Largest verified above-water side projection of named SS_Side, SideSS or Dual_SS_SS_Side plating.',
+               'ap': 'Game-model estimates from native ammunition at 2.5 km intervals, including zero, fitted maximum range '
+                     'and the range of fitted spotter aircraft where present. '
+                     'Stored as [distance_km, penetration_mm] for interpolation. Legacy bands sample the same model.',
                'he_sap': 'Native GameParams penetration for the first mounted projectile of each type.'}
     return {'version': VERSION, 'region': 'ASIA', 'virtual_path': origin['virtual_path'],
             'gameparams_sha256': diagnostics['source_sha256'], 'idx_sha256': origin['idx_sha256'],

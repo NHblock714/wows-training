@@ -1,5 +1,6 @@
 from fractions import Fraction
 import unittest
+from unittest.mock import patch
 
 from test_duel_engine import card_to
 from test_duel_equipment import ability, battlefield, next_side
@@ -93,11 +94,14 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(recovery.repair_ship(ship, native=True, seconds=14), int(paid+expected_carry))
 
     def test_fixed_native_hp_rate_uses_the_native_hull_hp_denominator(self):
-        key = named('PXSC016')
-        game, own, _ = battlefield((key,), ('tide',))
-        ship = own[key]
-        game._hit(1, 0, ship, 3, source='main', impact='cannon')
-        self.assertEqual(recovery.repair_work(ship), Fraction(ship.spec.hp*3, 17))
+        game, own, _ = battlefield((CONQUEROR,), ('tide',))
+        ship = own[CONQUEROR]
+        # Fixed-HP repair is a supported input even when the current card roster only fits percentage heals.
+        source = recovery.REPAIR_PROFILES[ship.spec.ship_id]
+        fixed = dict(source['selected'], restore_per_second_fraction=0, restore_per_second_hp=1000, duration_s=15)
+        with patch.dict(recovery.REPAIR_PROFILES, {ship.spec.ship_id: dict(source, native_max_hp=85000, selected=fixed)}):
+            game._hit(1, 0, ship, 3, source='fire', impact='fire')
+            self.assertEqual(recovery.repair_work(ship), Fraction(ship.spec.hp*3, 17))
 
     def test_sibir_paid_turn_windows_apply_the_actual_fraction_only_on_settlement(self):
         game, own, _ = battlefield((SIBIR,), ('tide',))

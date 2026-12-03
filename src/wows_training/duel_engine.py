@@ -27,7 +27,7 @@ from . import duel_weapon_modes as weapon_modes
 from . import duel_opponents
 from .f1_ratings.achievement_catalog import ACHIEVEMENT_COPY
 
-RULES_VERSION = 'fleet-duel/31'
+RULES_VERSION = 'fleet-duel/32'
 FLAGSHIP = 'flagship'
 MAX_HP = 18
 DISRUPTION_TURNS = 2
@@ -544,7 +544,7 @@ class DuelGame:
             kind = recovery.damage_kind(impact, armor_outcome=details.get('armor_outcome'),
                                         shell_effect=details.get('shell_effect'))
             light = impact == 'cannon' and (details.get('armor_outcome') == 'overpen'
-                                             or details.get('shell_effect') == 'ap_overpen')
+                                             or details.get('shell_effect') in ('ap_overpen', 'sap_overpen'))
             actual = recovery.damage_ship(card, amount, kind, light=light)
             details.update(damage_bucket=kind, actual_damage=actual)
         self._event('hit', source_seat, f'{card.spec.name if card else "旗舰"} 承受 {amount} 点伤害',
@@ -989,9 +989,8 @@ class DuelGame:
         def counter():
             self._record_salvo(target)
             equipment.apply_cannon_defenses(self, seat, attacker, plan['counter_defenses'])
-            data = dict(plan['counter_forecast'], **plan['counter_roll'], retaliation=True) if plan['counter_forecast'] else {}
-            self._hit(1-seat, seat, attacker, plan['retaliation'], source=target.uid, impact='cannon', **data)
-            weapon_modes.begin_reload(target)
+            data = dict(plan['counter_forecast'], **plan['counter_roll'], retaliation=True)
+            self._automatic_hit(1-seat, target, attacker, plan['retaliation'], data)
 
         if order == 'defender':
             counter()
@@ -1031,7 +1030,7 @@ class DuelGame:
             if target is not None:
                 equipment.gain_instruction(self, seat, attacker, 'main')
                 if plan['damage']:
-                    ribbon = 'citadel' if plan['effect'] == 'ap_citadel' else 'penetration'
+                    ribbon = 'citadel' if plan['effect'] in ('ap_citadel', 'he_citadel', 'sap_citadel') else 'penetration'
                     equipment.gain_instruction(self, seat, attacker, ribbon)
                 if target.hp:
                     equipment.gain_instruction(self, 1-seat, target, 'exposure')
@@ -1050,7 +1049,29 @@ class DuelGame:
         self._sweep()
         self._pending, self.phase, self.actor = None, 'main', seat
 
-    def _objective_shot(self, side, shooter, target, *, target_firing=False):
+    def _automatic_salvo(self, shooter, target, aspect, distance, power, resolve):
+        rounds, caliber = shells.profile(shooter.spec.ship_id, alternate=weapon_modes.active(shooter) is not None)
+        if not rounds:
+            return power, {}
+        shell = 'HE' if target.spec.ship_class == 'DD' and caliber and caliber >= 380 and 'HE' in rounds else rounds[0]
+        factor = 2 if shell == 'AP' and shooter.equipment.active_instruction == 'ap_secondary' else 1
+        impact = shells.salvo(shooter, target, shell, gap=aspect, distance_km=distance, power=power, penetration_factor=factor)
+        if resolve:
+            impact = impact.resolve(shell, self._rng)
+        return impact.points, dict(impact.evidence(), shell=shell, shell_effect=impact.effect,
+                                   incendiary=shells.incendiary(shell, impact))
+
+    def _automatic_hit(self, side, shooter, target, damage, details):
+        self._hit(side, 1-side, target, damage, source=shooter.uid, impact='cannon', **details)
+        if (details.get('incendiary') and not details.get('missed') and target.hp and not target.burn_turns
+                and (damage or details.get('armor_outcome') == 'shatter')):
+            target.burn_turns = 1
+            self._event('status', side, f'{target.spec.name} 因 HE 命中起火', card=shooter.uid,
+                        target=target.uid, key='achievement_fire')
+        weapon_modes.after_fire(shooter, details.get('shell'), self._players[side].turns)
+        weapon_modes.begin_reload(shooter)
+
+    def _objective_shot(self, side, shooter, target, *, target_firing=False, resolve=False):
         if shooter.attacked or shooter.equipment.reloading or shooter.equipment.slow_reload or not shooter.attack:
             return None
         forecast = {}
@@ -1061,14 +1082,18 @@ class DuelGame:
             distance = self.conquest.separation_km(side,shooter.uid,1-side,target.uid)
             forecast = duel_sectors.gun_forecast(shooter,target,distance,locked=target.equipment.radar_locked)
             forecast['chart_distance_km'] = round(distance,1)
-        defenses = equipment.cannon_result(target,min(3,(shooter.salvo_power + 2) // 3),defending=True)
+        power = min(3,(shooter.salvo_power + 2) // 3)
+        if self.sector_battle:
+            power, armor = self._automatic_salvo(shooter, target, abs(shooter.lane-target.lane), distance, power, resolve)
+            forecast.update(armor)
+        defenses = equipment.cannon_result(target,power,defending=True)
         return defenses, forecast
 
-    def _objective_exchange(self, front):
-        shots = [self._objective_shot(side, ship, front[1-side]) for side, ship in enumerate(front)]
+    def _objective_exchange(self, front, *, resolve=False):
+        shots = [self._objective_shot(side, ship, front[1-side], resolve=resolve) for side, ship in enumerate(front)]
         for side, shot in enumerate(shots):
             if not shot and shots[1-side]:
-                shots[side] = self._objective_shot(side, front[side], front[1-side], target_firing=True)
+                shots[side] = self._objective_shot(side, front[side], front[1-side], target_firing=True, resolve=resolve)
         return shots
 
     def _objective_previews(self, seat):
@@ -1089,7 +1114,7 @@ class DuelGame:
                 if shot:
                     defenses, forecast = shot
                     shots.append(dict(forecast, seat=side, card=shooter.uid, target=target.uid, damage=defenses[0],
-                                      expected_damage=round(min(target.hp,defenses[0])*forecast['hit_chance'],2)))
+                                      expected_damage=round(min(target.hp,defenses[0])*forecast['hit_chance']*(1.-forecast.get('ricochet_chance',0.)),2)))
             if shots:
                 result[site['name']] = shots
         return result
@@ -1100,7 +1125,7 @@ class DuelGame:
         # Snapshot both salvos before applying damage, so a simultaneous sinking still returns fire.
         shots = []
         front = (blue, red)
-        for side, shot in enumerate(self._objective_exchange(front)):
+        for side, shot in enumerate(self._objective_exchange(front, resolve=True)):
             if not shot:
                 continue
             shooter, target = front[side], front[1-side]
@@ -1112,9 +1137,8 @@ class DuelGame:
             shots.append((side,shooter,target,defenses,forecast))
         for side, shooter, target, defenses, forecast in shots:
             self._record_salvo(shooter)
-            weapon_modes.begin_reload(shooter)
             equipment.apply_cannon_defenses(self, side, target, defenses)
-            self._hit(side, 1-side, target, defenses[0], source=shooter.uid, impact='cannon', point=point,**forecast)
+            self._automatic_hit(side, shooter, target, defenses[0], dict(forecast, point=point))
         self._sweep()
 
     def _end(self, seat, guard, contest, prepare, point=None):
@@ -1240,6 +1264,7 @@ class DuelGame:
     def _sync_screens_and_sensors(self):
         self.smoke.synchronize(self)
         equipment.sensors.synchronize(self)
+        self.smoke.observe(self)
         for side, player in enumerate(self._players):
             for ship in player.board:
                 if ship.guard and (ship.equipment.hidden or self.sector_battle and self.conquest.in_reserve(side, ship)):
@@ -1252,11 +1277,19 @@ class DuelGame:
 
     def _cannon_plan(self, seat, attacker, target, round_type, reaction=None, *,resolve=False):
         p, enemy = self._players[seat], self._players[1-seat]
-        source_lane = torpedoes.lane_of(attacker,p.board)
-        target_lane = torpedoes.lane_of(target,enemy.board) if target is not None else None
+        if self.sector_battle:
+            source_lane = duel_sensors.radar_berth(self.conquest, seat, attacker)[1]
+            target_lane = duel_sensors.radar_berth(self.conquest, 1-seat, target)[1] if target is not None else None
+        else:
+            source_lane = torpedoes.lane_of(attacker, p.board)
+            target_lane = torpedoes.lane_of(target, enemy.board) if target is not None else None
         gap = abs(source_lane-target_lane) if target is not None else None
         chart_distance = (self.conquest.separation_km(seat, attacker.uid, 1-seat, target.uid if target else FLAGSHIP)
                           if self.conquest else None)
+        formation_distance = None if gap is None or self.sector_battle else (
+            self.conquest.formation_distance(gap) if self.conquest and chart_distance is None else LANE_DISTANCE_KM[gap])
+        firing_distance = chart_distance if chart_distance is not None else formation_distance
+        aspect = gap
         if self.sector_battle and target is not None:
             gap = sum(chart_distance >= boundary for boundary in (7.5,12.5,17.5))
         shot = (p.turns, target.uid if target is not None else FLAGSHIP, source_lane, target_lane)
@@ -1266,8 +1299,10 @@ class DuelGame:
                         and attacker.last_active_shot == (p.turns-1, *shot[1:]))
         eq = attacker.equipment
         penetration_factor = 2 if round_type == 'AP' and eq.active_instruction == 'ap_secondary' else 1
-        impact = shells.salvo(attacker, target, round_type, gap=gap, sustained_bonus=sustained,
+        impact = shells.salvo(attacker, target, round_type, gap=aspect, distance_km=firing_distance, sustained_bonus=sustained,
                               penetration_factor=penetration_factor)
+        if resolve:
+            impact = impact.resolve(round_type, self._rng)
         instruction = eq.active_instruction
         ap_instruction = (round_type == 'AP' and target is not None
                           and instruction in ('ap_damage', 'ap_accuracy', 'ap_secondary'))
@@ -1278,6 +1313,8 @@ class DuelGame:
             support = 'combat_instruction'
         spotter_bonus = int(support == 'precision_spotter' and gap is not None and gap >= 2 and impact.points > 0)
         instruction_bonus = int(ap_instruction and impact.points > 0)
+        if impact.armor_outcome == 'overpen':
+            spotter_bonus = instruction_bonus = 0
         incoming = impact.points + spotter_bonus + instruction_bonus
         modifier = impact.points - attacker.salvo_power - sustained
         locked = bool(support or target and target.equipment.radar_locked)
@@ -1310,7 +1347,11 @@ class DuelGame:
                            and (self.sector_battle or gap <= max_lane_gap(weapon_modes.gun_range(target)))
                            and after_shot and (not self.conquest or self.conquest.gun_reaches(1-seat, target, attacker.uid)))
         crossfire_bonus = 2 if reaction == 'crossfire' else 0
-        counter = equipment.cannon_result(attacker, target.retaliation + crossfire_bonus if can_counter else 0)
+        counter_power = target.retaliation + crossfire_bonus if can_counter else 0
+        counter_armor = {}
+        if can_counter:
+            counter_power, counter_armor = self._automatic_salvo(target, attacker, aspect, firing_distance, counter_power, resolve)
+        counter = equipment.cannon_result(attacker, counter_power)
         counter_forecast = {}
         if can_counter:
             if self.sector_battle:
@@ -1323,6 +1364,7 @@ class DuelGame:
         counter_roll = duel_sectors.resolve_accuracy(counter_forecast,self._rng.random()) if counter_forecast and resolve else {}
         if counter_roll.get('missed'):
             counter = (0,False,False)
+        counter_forecast.update(counter_armor)
         transfer = min(2, direct[0]) if reaction == 'bulwark' else 0
         damage, retaliation = direct[0] - transfer, counter[0]
         order = tactics.exchange_order(attacker, target) if can_counter else 'simultaneous'
@@ -1332,16 +1374,14 @@ class DuelGame:
         interrupt_on_hit = None
         attack_opportunity = counter_opportunity = 1.
         if can_counter and order == 'attacker' and damage >= target.hp:
-            interrupt_on_hit, counter_opportunity = 'defender', 1. - chance
-            if resolve or chance == 1.:
+            interrupt_on_hit, counter_opportunity = 'defender', 1. - chance * (1. - impact.ricochet_chance)
+            if resolve or counter_opportunity == 0.:
                 canceled, retaliation = 'defender', 0
         elif order == 'defender' and retaliation >= attacker.hp:
-            interrupt_on_hit, attack_opportunity = 'attacker', 1. - counter_forecast.get('hit_chance',1.)
+            interrupt_on_hit, attack_opportunity = 'attacker', 1. - counter_forecast.get('hit_chance',1.) * (1. - counter_forecast.get('ricochet_chance',0.))
             if resolve or attack_opportunity == 0.:
                 canceled, damage, transfer = 'attacker', 0, 0
-        can_ignite = canceled != 'attacker' and shells.can_ignite(target, round_type, damage, impact)
-        formation_distance = None if gap is None or self.sector_battle else (
-            self.conquest.formation_distance(gap) if self.conquest and chart_distance is None else LANE_DISTANCE_KM[gap])
+        can_ignite = not missed and canceled != 'attacker' and shells.can_ignite(target, round_type, damage, impact)
         return dict(damage=damage, retaliation=retaliation, modifier=modifier, can_ignite=can_ignite, effect=impact.effect,
                     forecast=forecast, counter_forecast=counter_forecast, roll=roll, counter_roll=counter_roll,
                     hit_chance=chance, missed=missed, interrupt_on_hit=interrupt_on_hit,
@@ -1382,17 +1422,17 @@ class DuelGame:
                            'distance_km', 'chart_distance_km', 'can_counter', 'opened_from_concealment',
                            'bloom_detected', 'shared_spot'))
             preview.update(plan['armor'])
-            if plan['forecast'] or plan['counter_forecast']:
+            if plan['forecast'] or plan['counter_forecast'] or plan['armor']['ricochet_chance']:
                 preview.update(plan['forecast'], interrupt_on_hit=plan['interrupt_on_hit'],
                                expected_damage=round(min(damage,target.hp if target else enemy.hp) *
-                                                     plan['hit_chance']*plan['attack_opportunity'],2))
+                                                     plan['hit_chance']*(1.-plan['armor']['ricochet_chance'])*plan['attack_opportunity'],2))
                 cf = plan['counter_forecast']
                 counter_chance = cf.get('hit_chance',1. if plan['can_counter'] else None)
-                preview.update(counter_hit_chance=counter_chance,
+                preview.update(counter_shell=cf.get('shell'), counter_ricochet_chance=cf.get('ricochet_chance'), counter_hit_chance=counter_chance,
                                counter_base_hit_chance=cf.get('base_hit_chance',counter_chance),
                                counter_evasion_chance=cf.get('evasion_chance',0. if plan['can_counter'] else None),
                                counter_hit_bonus=cf.get('hit_bonus'),counter_evasion_bonus=cf.get('evasion_bonus'),
-                               expected_retaliation=round(min(retaliation,attacker.hp)*(counter_chance or 0.)*
+                               expected_retaliation=round(min(retaliation,attacker.hp)*(counter_chance or 0.)*(1.-cf.get('ricochet_chance',0.))*
                                                           plan['counter_opportunity'],2))
             target_previews = result.setdefault(uid, {})
             entry = target_previews.setdefault(target_id, dict(preview, shells={}))

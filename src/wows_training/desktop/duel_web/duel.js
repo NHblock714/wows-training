@@ -9,17 +9,18 @@ const names = {ship:'舰船', order:'指令', reaction:'反应', achievement:'�
 const classes = {DD:'驱逐舰', CA:'巡洋舰', BB:'战列舰', CV:'航空母舰', SS:'潜艇'};
 const grade = {'白':'普通','绿':'罕见','蓝':'稀有','紫':'史诗','金':'传奇','红':'神话'};
 const shellInfo = {
-  AP:{name:'穿甲弹',tip:'按炮弹穿深、命中角度和等效装甲判定。可能碾压、跳弹、过穿或命中核心区。'},
-  HE:{name:'高爆弹',tip:'与命中部位的装甲厚度比较，未击穿时仍可能引发火灾。'},
-  SAP:{name:'半穿甲弹',tip:'按穿深与命中装甲判定，可跳弹。大口径击穿巡洋舰和战列舰时更有效。'}
+  AP:{name:'穿甲弹',tip:'穿深随距离变化，跳弹区间由本舰炮弹决定。换位可改变入射角。'},
+  HE:{name:'高爆弹',tip:'按固定穿深比较装甲，免于跳弹。可点火的 HE 碎弹时也有机会起火。'},
+  SAP:{name:'半穿甲弹',tip:'使用本弹固定穿深及跳弹角。380 mm 及以上击穿驱逐舰时按齐射的三分之一限伤。'}
 };
 const shellEffects = {
-  ap_citadel:'核心区命中', ap_overpen:'过穿', ap_ricochet:'穿甲跳弹', ap_shatter:'穿甲未击穿',
+  ap_citadel:'AP 核心区命中', he_citadel:'HE 核心区命中', sap_citadel:'SAP 核心区命中',
+  ap_overpen:'过穿', ap_ricochet:'穿甲跳弹', ap_shatter:'穿甲未击穿',
   ap_overmatch:'口径碾压', ap_penetration:'穿甲击穿', he_blast:'高爆命中', he_shatter:'高爆未击穿',
   sap_penetration:'半穿甲穿透', sap_deep_penetration:'大口径 SAP 穿透', sap_overpen:'大口径限伤',
   sap_shatter:'半穿甲未击穿', sap_ricochet:'半穿甲跳弹', sap_overmatch:'半穿甲口径碾压'
 };
-const armorZones={bow:'舰艏外板',midsection:'中段外板',side:'侧舷装甲带',citadel:'核心防护'};
+const armorZones={bow:'舰艏外板',midsection:'中段外板',side:'侧舷装甲带',superstructure:'上层建筑',citadel:'核心防护'};
 const combatNames = {
   high:'高', low:'低', fast:'高速', ordinary:'常规', precise:'集中', wide:'较宽', slow:'慢速', rapid:'快速'
 };
@@ -557,14 +558,31 @@ function tacticalFlags(c){
 function armorReadout(c){
   const armor=c.armor_profile;
   if(c.kind!=='ship'||!armor)return '';
-  const plates=Object.entries(armorZones).map(([zone,label])=>[label,armor[zone+'_mm']]);
-  if(!plates.some(([,value])=>Number.isFinite(value)))return '';
-  return '<div class="armor-readout"><span>原舰装甲</span><dl aria-label="原舰装甲">'+plates.map(([label,value])=>
-    '<div><dt>'+label+'</dt><dd>'+e(Number.isFinite(value)?value+' mm':'待核')+'</dd></div>').join('')+'</dl></div>';
+  const zones=Object.entries(armorZones).filter(([zone])=>zone!=='citadel'||!['DD','SS'].includes(c.ship_class));
+  if(!zones.some(([zone])=>Number.isFinite(armor[zone+'_mm'])))return '';
+  const rows=zones.map(([zone,label])=>{
+    const thickness=armor[zone+'_mm'];
+    const value=Number.isFinite(thickness)?thickness+' mm':armor.absent_zones?.includes(zone)?'无独立部位':'待核';
+    return '<div><dt>'+label+'</dt><dd>'+e(value)+'</dd></div>';
+  });
+  return '<div class="armor-readout"><span>原舰装甲</span><dl aria-label="原舰装甲">'+rows.join('')+'</dl></div>';
 }
 function armorNote(p){
   if(!Object.hasOwn(armorZones,p.armor_zone))return '';
-  return armorZones[p.armor_zone]+(Number.isFinite(p.armor_mm)?' '+p.armor_mm+' mm':'待核');
+  const first=armorZones[p.primary_zone];
+  return (first?first+' → ':'')+armorZones[p.armor_zone]+(Number.isFinite(p.armor_mm)?' '+p.armor_mm+' mm':'待核');
+}
+function gunArmorEvidence(p,shell){
+  const plate=armorNote(p);
+  if(!plate)return '';
+  const lines=[plate];
+  if(Number.isFinite(p.penetration_mm))lines.push((p.penetration_estimated?'估算穿深 ':'穿深 ')+p.penetration_mm+' mm');
+  if(Number.isFinite(p.angle_deg))lines.push('入射 '+p.angle_deg+'°');
+  if(Number.isFinite(p.ricochet_start_deg)&&Number.isFinite(p.ricochet_always_deg)){
+    lines.push('起跳 '+p.ricochet_start_deg+'°／必跳 '+p.ricochet_always_deg+'°');
+    lines.push('命中后跳弹 '+DuelTorpedoes.percent(p.ricochet_chance));
+  }else if(shell==='HE')lines.push('HE 免跳弹');
+  return lines.join(' · ');
 }
 function aaNote(c){
   if(c.kind!=='ship')return '';
@@ -625,6 +643,7 @@ const shipEffectKeys={
 };
 function persistentShipEffects(c,statuses){
   const effects=new Set(statuses.map(status=>shipEffectKeys[status.key]).filter(Boolean));
+  if(c.smoke_cover)effects.add('fog');
   if(!effects.size)return '';
   const layer=kind=>'<span class="ship-fx-'+kind+'"><i></i><i></i><i></i></span>';
   const waterline=['fire','flood','wake'].filter(kind=>effects.has(kind));
@@ -703,8 +722,10 @@ function eventText(ev,detail=false){
     if(!detail)return result;
     const angle=Number.isFinite(ev.torpedo_aspect_deg)?'入射 '+ev.torpedo_aspect_deg+'°':'';
     const chance=ev.hit_chance??ev.torpedo_hit_chance;
+    const gun=ev.impact==='cannon'&&!ev.missed&&ev.shell;
     return [result,ev.missed||ev.type==='torpedo_evaded'?'':ev.point||ev.retaliation||ev.air_torpedo?kind:'',
       Number.isFinite(chance)?'命中率 '+DuelTorpedoes.percent(chance):'',DuelTorpedoes.accuracyText(ev),
+      gun?gunArmorEvidence(ev,ev.shell):'',gun?shellEffects[ev.shell_effect]:'',
       DuelTorpedoes.protectionText(ev),angle,...torpedoSavings(ev)].filter(Boolean).join(' · ');
   }
   return ev.type==='conquest'?value.replace(/蓝方|红方/g, side=>((side==='蓝方'?0:1)===seat?'我方':'敌方')):value;
@@ -1186,14 +1207,15 @@ function forecast(node){
     if(Number.isFinite(p.chart_distance_km))title+=' · 海图 '+p.chart_distance_km+' km';
     if(Number.isFinite(p.hit_chance))title+=' · 命中率 '+DuelTorpedoes.percent(p.hit_chance);
     if(Number.isFinite(p.damage)&&Number.isFinite(p.retaliation))summary=
-      Number.isFinite(p.expected_damage)?'命中伤害 '+p.damage+' · 期望 '+p.expected_damage:'预估造成 '+p.damage+' · 还击 '+p.retaliation;
+      Number.isFinite(p.expected_damage)?(p.ricochet_chance>0&&p.ricochet_chance<1?'未跳弹伤害 ':'预估造成 ')+p.damage+' · 期望 '+p.expected_damage:'预估造成 '+p.damage+' · 还击 '+p.retaliation;
     odds=DuelTorpedoes.accuracyText(p);
     if(Number.isFinite(p.counter_hit_chance)){
       const counter=DuelTorpedoes.accuracyText({base_hit_chance:p.counter_base_hit_chance,evasion_chance:p.counter_evasion_chance,
         hit_bonus:p.counter_hit_bonus,evasion_bonus:p.counter_evasion_bonus,
         accuracy_bonus:p.counter_accuracy_bonus,evasion_offset:p.counter_evasion_offset});
-      odds+=' / 还击命中率 '+DuelTorpedoes.percent(p.counter_hit_chance)+(counter?'（'+counter+'）':'')+
-        ' · 命中 '+p.retaliation+' 点 · 期望 '+p.expected_retaliation;
+      odds+=' / '+(p.counter_shell?p.counter_shell+' ':'')+'还击命中率 '+DuelTorpedoes.percent(p.counter_hit_chance)+(counter?'（'+counter+'）':'')+
+        (p.counter_ricochet_chance>0?' · 命中后跳弹 '+DuelTorpedoes.percent(p.counter_ricochet_chance):'')+
+        ' · 还击 '+p.retaliation+' 点 · 期望 '+p.expected_retaliation;
     }
     const label=Object.hasOwn(shellEffects,p.effect)?shellEffects[p.effect]:'';
     const timing=p.canceled_shot==='attacker'?'我方炮击被打断':p.canceled_shot==='defender'?'敌方还击被打断':
@@ -1202,7 +1224,7 @@ function forecast(node){
       p.artillery_support==='combat_instruction'?'战斗指令'+(p.instruction_bonus?' +'+p.instruction_bonus:''):'';
     const improved=p.weapon_damage_bonus?'改进弹 '+(p.weapon_damage_bonus>0?'+':'−')+Math.abs(p.weapon_damage_bonus):'';
     const outcome=p.overmatch&&!p.effect?.endsWith('_overmatch')?['碾压',label].filter(Boolean).join('／'):label;
-    const shot=p.canceled_shot==='attacker'?[]:[outcome,armorNote(p),support,improved,p.aim_penalty?'命中伤害 −'+p.aim_penalty:''];
+    const shot=p.canceled_shot==='attacker'?[]:[gunArmorEvidence(p,aim.shell),outcome,support,improved,p.aim_penalty?'命中伤害 −'+p.aim_penalty:''];
     const exposure=p.opened_from_concealment?(p.bloom_detected?'开火后暴露':'开火后仍未被发现'):'';
     const interrupt=!p.canceled_shot&&p.interrupt_on_hit?(p.interrupt_on_hit==='defender'?'命中可打断还击':'还击命中可打断我方'):'';
     note=[timing,interrupt,p.shared_spot?'友舰共享视野':'',exposure,...shot,p.can_counter===false&&uid!=='flagship'?'对方无法还击':'',
@@ -1808,8 +1830,9 @@ function showChart(){
   const sites='<div class="chart-key"><span>据点</span><span>原图跳分</span><span>航时收益</span></div><ul class="chart-sites">'+text+'</ul>';
   const exchanges=Object.entries(view.objective_previews||{}).map(([zone,shots])=>
     '<section><h3>'+e(zone)+' 点接敌预估</h3><ul>'+shots.map(s=>'<li><b>'+e(nameOf(s.card))+' → '+e(nameOf(s.target))+
-      '</b><span>命中率 '+e(DuelTorpedoes.percent(s.hit_chance))+' · '+e(DuelTorpedoes.accuracyText(s))+
-      ' · 命中 '+e(s.damage)+' 点 · 期望 '+e(s.expected_damage)+'</span></li>').join('')+'</ul></section>').join('');
+      '</b><span>'+e([s.shell,'命中率 '+DuelTorpedoes.percent(s.hit_chance),DuelTorpedoes.accuracyText(s),
+        s.ricochet_chance>0?'命中后跳弹 '+DuelTorpedoes.percent(s.ricochet_chance):'',armorNote(s),
+        '预估造成 '+s.damage+' 点','期望 '+s.expected_damage].filter(Boolean).join(' · '))+'</span></li>').join('')+'</ul></section>').join('');
   const contacts=q.contacts||[], ghosts=contacts.filter(c=>c.status==='last_seen');
   const lastSeen=ghosts.length?'<section class="chart-routes"><div><h3>最后观测</h3><ul>'+ghosts.map(c=>
     '<li><b>'+e(c.label)+'</b><span>'+e(pointGrid(c))+' · 开局 '+e(formatClock(c.last_seen_elapsed_s))+'</span></li>').join('')+'</ul></div></section>':'';

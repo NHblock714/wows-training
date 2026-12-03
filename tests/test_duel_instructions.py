@@ -122,9 +122,9 @@ class NativeInstructionTests(unittest.TestCase):
     def test_support_grants_up_to_double_charge_and_distinct_repair(self):
         for source in (NEW_JERSEY, PEREZ):
             with self.subTest(source=source):
-                game, blue, red = battlefield((source, 'tide'), ('dusk',))
-                card, ally, opponent = blue[source], blue['tide'], red['dusk']
-                opponent.lane = 1
+                game, blue, red = battlefield((source, 'tide'), ('reef', 'dusk'))
+                card, ally, opponent = blue[source], blue['tide'], red['reef']
+                opponent.lane = 0
                 eq = card.equipment
                 card.hp -= 2
                 eq.opening_wait.clear()  # This support interaction takes place after the initial 90 seconds.
@@ -143,6 +143,8 @@ class NativeInstructionTests(unittest.TestCase):
                 details = forecast(game, card, opponent)['shells']
                 self.assertEqual((details['AP']['instruction_bonus'], details['AP']['aim_penalty']), (1, 0))
                 self.assertEqual(details['HE']['instruction_bonus'], 0)
+                capped = forecast(game, card, red['dusk'])['shells']['AP']
+                self.assertEqual((capped['armor_outcome'], capped['instruction_bonus']), ('overpen', 0))
 
     def test_support_cannot_reset_sonar_ping_as_a_consumable_or_auxiliary_reload(self):
         balao = 'ship_4074158064'

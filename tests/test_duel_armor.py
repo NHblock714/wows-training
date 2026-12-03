@@ -46,7 +46,7 @@ class DuelArmorTests(unittest.TestCase):
         for shooter_key, target_type, bow, expected in (
             ('citadel', 'solstice', 32, (0, 'ricochet', 'ap_ricochet')),
             ('dawn', 'solstice', 32, (6, 'penetration', 'ap_overmatch')),
-            ('dawn', 'tide', 19, (5, 'overpen', 'ap_overpen')),
+            ('dawn', 'tide', 19, (2, 'overpen', 'ap_overpen')),
         ):
             with self.subTest(shooter=shooter_key, target=target_type):
                 game, blue, red = battlefield((shooter_key,), (target_type,))
@@ -92,7 +92,7 @@ class DuelArmorTests(unittest.TestCase):
 
     def test_sap_penetration_uses_exact_surface_plate_and_keeps_light_cap(self):
         for target_key, bow, expected in (('solstice', 32, (8, 'penetration', 'sap_deep_penetration')),
-                                          ('tide', 19, (7, 'penetration', 'sap_overpen')),
+                                          ('tide', 19, (3, 'overpen', 'sap_overpen')),
                                           ('meridian', 110, (0, 'shatter', 'sap_shatter'))):
             with self.subTest(target=target_key):
                 colombo = 'ship_4179572464'
@@ -137,18 +137,19 @@ class DuelArmorTests(unittest.TestCase):
                     detail = forecast(game, shooter, target)['shells']['SAP']
                     game.apply(0, strike(shooter, target, 'SAP'))
                 self.assertTrue(detail['overmatch'])
-                self.assertEqual(detail['damage'], shooter.salvo_power - 1 if enemy == 'tide' else 0)
-                self.assertEqual(detail['armor_outcome'], 'penetration' if enemy == 'tide' else 'shatter')
+                self.assertEqual(detail['damage'], (shooter.salvo_power + 2) // 3 if enemy == 'tide' else 0)
+                self.assertEqual(detail['armor_outcome'], 'overpen' if enemy == 'tide' else 'shatter')
                 self.assertEqual(target.hp, detail['target_hp'])
 
     def test_pinned_vermont_uses_three_distinct_exterior_plates(self):
         game, blue, red = battlefield(('dawn',), ('solstice',))
         attacker, target = blue['dawn'], red['solstice']
-        for gap, expected in enumerate((('bow', 32, 60), ('midsection', 51, 40), ('side', 406, 20), ('side', 406, 0))):
+        for gap, expected in enumerate((('bow', 32, 60), ('midsection', 51, 40), ('midsection', 51, 20), ('midsection', 51, 0))):
             target.lane = gap
             detail = forecast(game, attacker, target)['shells']['HE']
             self.assertTrue(detail['armor_verified'])
             self.assertFalse(detail['overmatch'])
+            self.assertEqual(detail['primary_zone'], 'side' if gap >= 2 else None)
             self.assertEqual(tuple(detail[key] for key in ('armor_zone', 'armor_mm', 'angle_deg')), expected)
 
     def test_he_shatter_can_burn_once_and_is_cancelable_with_damage_control(self):

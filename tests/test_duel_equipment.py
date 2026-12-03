@@ -175,6 +175,7 @@ class EquipmentTests(unittest.TestCase):
     def test_yamato_pierces_only_active_main_gun_hits_and_obeys_smoke(self):
         g, blue, red = battlefield(('dawn',),('solstice',))
         shooter=blue['dawn']; defender=red['solstice']
+        defender.lane = 1  # Both sides must penetrate here to exercise the active-only piercing trait.
         attack(g,shooter,defender)
         self.assertEqual((shooter.hp,defender.hp),(0,2))
         self.assertTrue(any(e.get('key')=='piercing' for e in g.view(None)['events']))
@@ -191,7 +192,10 @@ class EquipmentTests(unittest.TestCase):
         blue['daring'].equipment.radar_designated = True
         attack(g,red['dawn'],blue['daring'])
         g.apply(0,dict(type='react'))
-        self.assertEqual(blue['daring'].hp,2)
+        # The smoke reaction absorbs the capped large-AP hit against a destroyer.
+        self.assertEqual(blue['daring'].hp, blue['daring'].spec.hp)
+        shot = next(e for e in g._events if e['type']=='hit' and e.get('target')==blue['daring'].uid)
+        self.assertEqual((shot['armor_outcome'],shot['amount']), ('overpen',0))
 
     def test_normal_smoke_is_laid_at_own_station_and_light_guns_preserve_it(self):
         g, blue, red = battlefield(('tide', 'cape'), ('reef', 'dusk'))

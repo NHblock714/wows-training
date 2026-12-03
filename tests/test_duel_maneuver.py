@@ -125,7 +125,7 @@ class ManeuverTests(unittest.TestCase):
     def test_all_hulls_project_exact_evidence_including_zero_and_unknown(self):
         ships = [c for c in catalog() if c['kind']=='ship']
         self.assertEqual((len(ships),sum(c['combat_profile']['torpedo_protection_pct'] is not None for c in ships)),
-                         (273,208))
+                         (231,208))
         for card in ships:
             profile = card['combat_profile']
             self.assertEqual(profile['torpedo_protection_pct'],duel_torpedoes.torpedo_protection(card['ship_id']))

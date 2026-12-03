@@ -33,6 +33,8 @@ def project_duel_cards(ships, mode, snapshot):
     """Attach derived card data to eligible rows. Raw snapshots remain immutable."""
     if mode != 'pvp' or snapshot.get('account_status') != 'ok':
         return
+    from .duel_fleet_catalog import HULLS
+    playable = {hull['ship_id'] for hull in HULLS.values()}
     board = snapshot.get('numbers_rankings')
     if (snapshot.get('numbers_rankings_status') not in ('ok', 'cached') or not isinstance(board, dict)
             or board.get('source') != 'wows-numbers'
@@ -47,7 +49,8 @@ def project_duel_cards(ships, mode, snapshot):
             continue
         ship_id = str(row['ship_id'])
         name = str(row.get('name') or '').strip()
-        if ship_id in TEST_SHIP_IDS or ship_id in _BRACKET_RENTALS or (name[:1], name[-1:]) in (('[', ']'), ('［', '］')):
+        if ship_id not in playable or ship_id in TEST_SHIP_IDS or ship_id in _BRACKET_RENTALS or (name[:1], name[-1:]) in (('[', ']'), ('［', '］')):
+            row.pop('duel_card', None)
             continue
         rank = ranks.get(ship_id)
         confirmed = type(rank) is int and 1 <= rank <= 10

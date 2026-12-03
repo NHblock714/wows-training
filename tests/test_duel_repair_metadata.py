@@ -16,7 +16,7 @@ class DuelRepairMetadataTests(unittest.TestCase):
         for key in ('version', 'region', 'gameparams_sha256', 'idx_sha256', 'crc32'):
             self.assertEqual(doc[key], combat[key])
         self.assertEqual(REPAIR_PROFILES.keys(), combat['ships'].keys())
-        self.assertEqual(doc['coverage'], {'total': 273, 'fitted': 178, 'timed_choices': 7})
+        self.assertEqual(doc['coverage'], {'total': 231, 'fitted': 162, 'timed_choices': 7})
         for ship_id, row in REPAIR_PROFILES.items():
             with self.subTest(ship=ship_id):
                 native = combat['ships'][ship_id]
@@ -47,10 +47,6 @@ class DuelRepairMetadataTests(unittest.TestCase):
                 row = REPAIR_PROFILES[ship_id]['selected']
                 self.assertEqual(tuple(row[key] for key in fields), expected)
                 self.assertEqual(row['id'], 'PCY010_RegenCrewPremium')
-        fixed = next(row['selected'] for row in REPAIR_PROFILES.values() if row['ship_index'] == 'PXSC016')
-        self.assertEqual((fixed['restore_per_second_fraction'], fixed['restore_per_second_hp'], fixed['full_use_hp']),
-                         (0, 1000, 15000))
-        self.assertAlmostEqual(fixed['full_use_fraction'], 15000 / 85000)
 
     def test_mixed_slot_does_not_invent_an_equipped_repair(self):
         khabarovsk = next(row for row in REPAIR_PROFILES.values() if row['ship_index'] == 'PRSD110')

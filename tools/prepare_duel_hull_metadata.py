@@ -81,7 +81,7 @@ def extract(game, version):
             continue
         t = traits['ships'][ident]
         build = modules['ships'][ident]
-        if bracketed(build.get('display_name'), ref.get(ident, {}).get('name')):
+        if category.get('nation') == 'Events' or bracketed(build.get('display_name'), ref.get(ident, {}).get('name')):
             excluded.add(ident)
             continue
         abilities = {}

@@ -18,11 +18,27 @@ ZONE_MATERIALS = {
     'bow': (('Bow_ConstrSide', 'Bow_Belt', 'SideBow', 'Dual_Bow_Bow_ConstrSide', 'Dual_SSC_Bow_ConstrSide'),),
     'midsection': (('SSC_ConstrSide', 'SideSSC', 'Dual_SSC_SSC_ConstrSide'),
                    ('Cas_Belt', 'SideCas', 'Dual_Cas_Cas_Belt', 'ConstrSide')),
+    'superstructure': (('SS_Side', 'SideSS', 'Dual_SS_SS_Side'),),
     'side': (('Belt',), ('Cit_Belt', 'OCit_Belt', 'Cit_Side', 'SideCit', 'Dual_Cit_Cas_Belt', 'Dual_Cas_OCit_Belt'),
              ('Cas_Belt', 'SideCas', 'Dual_Cas_Cas_Belt', 'ConstrSide', 'SSC_ConstrSide')),
     'citadel': (('Cit_Belt', 'OCit_Belt', 'Cit_Side', 'SideCit', 'Dual_Cit_Cit_Side'),
                 ('Dual_Cit_Cas_Belt', 'Dual_Cas_OCit_Belt', 'Dual_Cit_Cas_Side', 'Dual_Cit_SSC_Side',
                  'Dual_OCit_OCit_Side', 'Cit_Inclin', 'InclinCit', 'Dual_Cit_Cit_Inclin')),
+}
+
+
+# Some hulls use a combined compartment name for a side or a sloped wall.
+# The game material identifies the adjoining volume even when the generic Belt
+# is missing. A Cit_Bulge plate is the citadel boundary behind the outer hull;
+# its thickness is never added to the belt by this extractor.
+EXTRA_MATERIALS = {
+    'bow': (('Dual_Cas_Bow_Belt', 'Dual_Cit_Bow_Belt', 'Dual_Cas_Bow_Side'),),
+    'midsection': (('Dual_Cas_SSC_Belt', 'Dual_Cas_OCit_Belt', 'Dual_Cit_Cas_Belt'),),
+    'superstructure': (),
+    'side': (('Dual_Cas_SSC_Belt', 'Dual_OCit_OCit_Side', 'Dual_Cit_Cit_Side'),
+             ('Bulge', 'Cit_Bulge', 'Dual_Cit_Cas_Bulge')),
+    'citadel': (('Dual_Cit_Cas_Inclin', 'Dual_Cit_SSC_Inclin', 'Dual_Cit_Bow_Inclin', 'Dual_Cit_St_Inclin'),
+                ('Cit_Bulge', 'Dual_Cit_Cas_Bulge', 'Dual_Cit_SSC_Bulge')),
 }
 
 
@@ -147,8 +163,10 @@ def representative_plates(materials, thicknesses, areas):
                 and shape.broadside > shape.area / 10}
     exposed = {key for key in positive if areas[key].high_y > .05}
     upper = {key for key in exposed if areas[key].low_y >= -.05}
+    clear_of_waterline = {key for key in upper if areas[key].low_y > .05}
     waterline = {key for key in positive if areas[key].low_y <= .05 and areas[key].high_y >= -.05}
-    eligible = {'bow': (positive,), 'midsection': (upper, exposed), 'side': (waterline,), 'citadel': (positive,)}
+    eligible = {'bow': (positive,), 'midsection': (clear_of_waterline, upper, exposed), 'superstructure': (upper,),
+                'side': (waterline,), 'citadel': (positive,)}
     for zone, priorities in ZONE_MATERIALS.items():
         matches = ((pool, names) for pool in eligible[zone] for names in priorities)
         for pool, names in matches:
@@ -172,4 +190,27 @@ def representative_plates(materials, thicknesses, areas):
             plates['citadel'] = {'plate_id': key, 'material': 'Belt', 'layer': key >> 16, 'mm': positive[key],
                                  'basis': 'belt_spans_verified_core',
                                  'verified_candidates_mm': sorted(set(positive[key] for key in belts))}
+    # Preserve geometric selections above. For missing positions, try the remaining
+    # named boundaries first in the model, then in this exact hull's GameParams.
+    for zone, priorities in ZONE_MATERIALS.items():
+        if zone in plates:
+            continue
+        groups = priorities + EXTRA_MATERIALS[zone]
+        for pool, basis in ((positive, 'named_geometry_section'), (thicknesses, 'gameparams_named_section')):
+            for group in groups:
+                candidates = [key for key in pool if materials[key & 255] in group]
+                if candidates:
+                    break
+            else:
+                continue
+            if basis == 'gameparams_named_section':
+                # Without a mesh, prefer the explicitly named material and then its
+                # first positive authored layer. Record every alternative thickness.
+                key = min(candidates, key=lambda n: (group.index(materials[n & 255]), n >> 16, n))
+            else:
+                key = max(candidates, key=lambda n: (areas[n].broadside, -n))
+            plates[zone] = dict(plate_id=key, material=materials[key & 255], layer=key >> 16,
+                                mm=thicknesses[key], basis=basis,
+                                verified_candidates_mm=sorted({thicknesses[n] for n in candidates}))
+            break
     return plates

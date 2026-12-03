@@ -9,6 +9,80 @@ from wows_training.duel_fleet_catalog import HULLS
 
 
 class SmokeScreenTests(unittest.TestCase):
+    def test_witnessed_smoke_keeps_its_station_but_hides_the_emitter(self):
+        from test_duel_sectors import berth, game as sector_game
+        table = sector_game()
+        emitter = berth(table, 0, 'tide', 'B', 1)
+        berth(table, 1, 'reef', 'B', 1)
+        self.assertTrue(table._card_spotted(0, emitter))
+        ability(table, emitter, 'smoke', emitter)
+        enemy = table.view(1)
+        self.assertEqual(enemy['players'][0]['board'], [{'hidden': True}])
+        zone, = enemy['smoke_zones']
+        self.assertEqual((zone['sector'], zone['lane']), ('B', 1))
+        self.assertEqual(set(zone), {'kind','seat','remaining_s','radius_km','sector','lane','u','v'})
+        table.apply(0, dict(type='reposition', card=emitter.uid, lane=2))
+        self.assertEqual(table.view(1)['smoke_zones'], [zone])
+        emitter.hp = 0
+        table._sweep()
+        table._sync_screens_and_sensors()
+        self.assertEqual(table.view(1)['smoke_zones'], [zone])
+        while table.smoke.clouds:
+            next_side(table)
+        self.assertEqual(table.view(1)['smoke_zones'], [])
+
+    def test_unseen_emission_is_only_disclosed_on_later_contact_with_smoke(self):
+        from test_duel_sectors import berth, game as sector_game
+        table = sector_game()
+        emitter = berth(table, 0, 'tide', 'C', 2)
+        berth(table, 1, 'reef', 'A', 0)
+        self.assertFalse(table._card_spotted(0, emitter))
+        ability(table, emitter, 'smoke', emitter)
+        self.assertFalse(table.view(1)['smoke_zones'])
+        self.assertFalse(table.view(None)['smoke_zones'])
+        emitter.equipment.radar_designated = True
+        table._sync_screens_and_sensors()
+        zone, = table.view(1)['smoke_zones']
+        self.assertEqual((zone['sector'], zone['lane']), ('C', 2))
+        emitter.equipment.radar_designated = False
+        table._sync_screens_and_sensors()
+        self.assertEqual(table.view(1)['smoke_zones'], [zone])
+
+    def test_mobile_smoke_only_updates_at_observed_positions(self):
+        from test_duel_sectors import berth, game as sector_game
+        from wows_training.duel_engine import TRAINING_SHIPS
+        for hull, kind in [('estuary', 'fuel_smoke'), ('vampire', 'creeping_smoke')]:
+            with self.subTest(kind=kind):
+                table = sector_game(tuple(dict.fromkeys((hull,'reef',*TRAINING_SHIPS)))[:10])
+                emitter = berth(table, 0, hull, 'B', 0)
+                berth(table, 1, 'reef', 'B', 0)
+                self.assertTrue(table._card_spotted(0, emitter))
+                ability(table, emitter, kind)
+                first, = table.view(1)['smoke_zones']
+                self.assertTrue(first['last_seen'])
+                self.assertEqual((first['sector'],first['lane']), ('B',0))
+                self.assertEqual(set(first), {'kind','seat','remaining_s','radius_km','sector','lane','u','v','last_seen'})
+                table.apply(0, dict(type='reposition', card=emitter.uid, lane=2))
+                self.assertEqual(table.view(1)['players'][0]['board'], [{'hidden':True}])
+                self.assertEqual(table.view(1)['smoke_zones'], [first])
+                self.assertEqual(table.view(None)['smoke_zones'], [first])
+                self.assertEqual(table.view(0)['smoke_zones'][0]['lane'], 2)
+                emitter.equipment.radar_designated = True
+                table._sync_screens_and_sensors()
+                visible, = table.view(1)['smoke_zones']
+                self.assertEqual(visible['lane'], 2)
+                self.assertNotEqual((first['u'],first['v']), (visible['u'],visible['v']))
+                self.assertNotIn('last_seen', visible)
+                emitter.equipment.radar_designated = False
+                table._sync_screens_and_sensors()
+                emitter.hp = 0
+                table._sweep()
+                self.assertFalse(table.view(0)['smoke_zones'])
+                self.assertEqual(table.view(1)['smoke_zones'], [dict(visible,last_seen=True)])
+                for _ in range(6):
+                    table._advance_smoke()
+                self.assertFalse(table.view(1)['smoke_zones'])
+
     def test_timed_smoke_stays_at_the_original_front_berth_on_a_swap(self):
         from test_duel_sectors import berth, game as sector_game
         from wows_training.duel_engine import TRAINING_SHIPS
@@ -31,12 +105,14 @@ class SmokeScreenTests(unittest.TestCase):
         self.assertEqual([c['uid'] for c in observed if c.get('uid')], [source.uid])
         zone, = table.view(0)['smoke_zones']
         self.assertEqual((zone['sector'], zone['lane'], zone['remaining_s']), ('B', 0, 20))
+        self.assertEqual(table.view(1)['smoke_zones'], [zone])
         next_side(table)
         self.assertTrue(relief.equipment.hidden)
         self.assertEqual(len(table.smoke.clouds),1)
         next_side(table)
         self.assertFalse(relief.equipment.hidden)
         self.assertFalse(table.smoke.clouds)
+        self.assertFalse(table.view(1)['smoke_zones'])
         self.assertIn(relief.uid, [c.get('uid') for c in table.view(1)['players'][0]['board']])
 
     def test_shared_target_fire_flips_only_heavy_guns_until_the_action_tick(self):

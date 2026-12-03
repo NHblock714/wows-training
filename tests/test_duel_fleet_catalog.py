@@ -36,6 +36,9 @@ class FleetCatalogTests(unittest.TestCase):
         excluded = {k for k,v in build.items()
                     if any(s.startswith(('[','［')) and s.endswith((']','］')) for s in
                            ((v.get('display_name') or '').strip(), encyclopedia.get(k,{}).get('name','').strip()))}
+        events = {k for k,v in native_ships.items() if v.get('tier') == 10 and v.get('nation') == 'Events'}
+        excluded.update(events)
+        self.assertEqual(len(events), 42)
         local = {k for k,v in native_ships.items() if v.get('tier') == 10}
         public = {k for k,v in encyclopedia.items() if v.get('tier') == 10}
         identities = {r['ship_id'] for r in HULLS.values()}
@@ -136,7 +139,7 @@ class FleetCatalogTests(unittest.TestCase):
         self.assertIn('burst', by_index['PASB710']['abilities'])
         self.assertIn('burst', by_index['PASD710']['abilities'])
         self.assertNotIn('burst', by_index['PZSC710']['abilities'])
-        self.assertNotIn('sonar_ping', by_index['PXSS207']['abilities'])
+        self.assertNotIn('PXSS207', by_index)  # Event-only submarine.
 
     def test_carrier_editions_match_selected_aircraft_and_airborne_loadouts(self):
         groups = json.loads((ROOT/'src/wows_training/duel_squadron_metadata.json').read_text('utf8'))['ships']

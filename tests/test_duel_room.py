@@ -444,7 +444,9 @@ class DuelRoomTests(unittest.TestCase):
         heavy = berth(game,0,'dawn','A',2)
         target = berth(game,1,'dusk','A',1)
         for ship in (light,heavy):
+            ship.equipment.radar_designated = True
             game.smoke.emit_station(game,0,ship,125,.1)
+            ship.equipment.radar_designated = False
         target.equipment.radar_designated = True
         target.equipment.reloading = 1
         defender = game._players[1]
@@ -472,6 +474,7 @@ class DuelRoomTests(unittest.TestCase):
                 self.assertNotIn(ship.spec.name,packet)
             self.assertEqual(view['players'][0]['board'],[{'hidden':True}]*2)
             self.assertFalse(any(c['side']==0 for c in view['conquest']['contacts']))
+            self.assertEqual({(z['sector'], z['lane']) for z in view['smoke_zones']}, {('A',1),('A',2)})
 
         hidden(guest.current_view)
         shoot(light)

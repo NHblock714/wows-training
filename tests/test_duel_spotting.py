@@ -71,7 +71,8 @@ class SpottingTests(unittest.TestCase):
         seen=g.view(1)['players'][0]['board'][0]
         self.assertEqual(seen['uid'],dd.uid)
         self.assertEqual(seen['visibility']['bloom_turns'],1)
-        self.assertAlmostEqual(seen['visibility']['range_km'],11.37,places=2)
+        self.assertEqual(dd.burn_turns, 1)  # Incomparable returned HE against a destroyer.
+        self.assertAlmostEqual(seen['visibility']['range_km'], 11.37 + 2, places=2)
         g.apply(0,dict(type='end'))
         self.assertEqual(g.view(1)['players'][0]['board'][0],{'hidden':True,'lane':0})
         self.assertEqual(dd.gun_bloom_km,0.)
