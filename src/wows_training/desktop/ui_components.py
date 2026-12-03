@@ -4,6 +4,7 @@ from PySide6.QtCore import QEasingCurve,QEvent,QSize,Qt,QVariantAnimation
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QFrame,QLabel,QToolButton,QVBoxLayout,QWidget
 from .motion import motion_enabled,subscribe_motion
+from .instruction_label import InstructionLabel
 
 
 class _DisclosureViewport(QWidget):
@@ -44,12 +45,11 @@ class _DisclosureViewport(QWidget):
         return handled
 
 
-class StatusLabel(QLabel):
+class StatusLabel(InstructionLabel):
     """Show a feedback line only while a workflow has a message."""
     def __init__(self, parent=None):
-        super().__init__(parent)
-        self.setTextFormat(Qt.TextFormat.PlainText)
-        self.setWordWrap(True)
+        super().__init__(parent=parent, terms=('重新保存', '重新生成', '人工复核', '选择来源',
+                                             '打开当前复盘', '计划目标', '未保存', '已取消', '失败'))
         self.hide()
 
     def setText(self, text):

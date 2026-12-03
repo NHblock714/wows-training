@@ -1,17 +1,19 @@
 """F1 WOWS offline scoring. Adapted from wows_analyzer/personal_rating.py."""
 import math
+from collections import Counter
 from numbers import Integral, Real
 
 from ..public_stats import _positive_id
 
 
+MYTHIC_ACHIEVEMENT_RARITY = "神话"
 ACHIEVEMENT_POWER_BONUSES = {
     "普通": 0.005,
     "罕见": 0.0075,
     "稀有": 0.01,
     "史诗": 0.015,
     "传奇": 0.02,
-    "神话": 0.03,
+    MYTHIC_ACHIEVEMENT_RARITY: 0.05,
 }
 ACHIEVEMENT_POWER_CAP = 0.40
 SHIP_POOL_POWER_CAP = 0.10
@@ -50,23 +52,24 @@ def compute_battle_power(pr):
     return int(70000 / (1 + math.exp(-(pr - 1700) / 250)))
 
 
-def compute_ship_battle_power(ship_pr, battles):
-    """**单船战力** — 用更陡的 sigmoid (250→300) + 场次投入度收敛因子.
+def ship_sample_weight(battles):
+    """Positive ship battle counts retain 5% at one battle and full weight at 100."""
+    if (isinstance(battles, bool) or not isinstance(battles, Real)
+            or not 1 <= battles < math.inf or battles % 1):
+        return None
+    progress = (min(battles, 100) - 1) / 99
+    return 0.05 + 0.95 * progress**1.25
 
-        BP_ship = (30000 / (1 + exp(-(ship_pr - 1700) / 300))) × min(1, sqrt(battles/100))
 
-    场次投入度 `sqrt(battles/100)`:
-    - 1 场 → 0.10  (大量打折)
-    - 100 场 → 1.0  (满分)
-    - 用 sqrt 而非线性是因为前几场提升大、后面边际收益递减
-
-    这是为了防止"1 把超神战绩"显示成本命舰 — 必须先有积累。
-    """
-    if ship_pr is None or ship_pr <= 0 or battles is None or battles <= 0:
+def compute_ship_battle_power(ship_pr, battles, *, missing=0):
+    """Scale the original single-ship PR curve by its battle sample weight."""
+    weight = ship_sample_weight(battles)
+    if weight is None or ship_pr is None or not math.isfinite(ship_pr):
+        return missing
+    if ship_pr <= 0:
         return 0
     base = 30000 / (1 + math.exp(-(ship_pr - 1700) / 300))
-    investment = min(1.0, math.sqrt(battles / 100))
-    return int(base * investment)
+    return int(base * weight)
 
 
 def _ship_pool_modifier(ship_battle_records):
@@ -88,7 +91,7 @@ def compute_battle_power_modifiers(stats, ships_df, n_challenges=0, *, achieveme
 
     返回 `{challenge, horse, variety, veteran, ship_pool}`。
 
-    - **challenge**: 累加各项已达成成就的稀有度加成后再加 1.0（上限 1.40）。
+    - **challenge**: 普通至传奇的加成合计最多 40%，每项已达成的神话成就再加 5%。
 
     - **horse (🐴)**: 水面舰艇占比的"鄙视链"系数
         - ≥ 80% 水面 → 1.10 (绅士奖)
@@ -108,17 +111,23 @@ def compute_battle_power_modifiers(stats, ships_df, n_challenges=0, *, achieveme
     依赖:
     - stats: 仅用于占位 (PlayerStats 对象), 现版本未直接读取
     - ships_df: 必需, 用于算 horse / variety / veteran
-    - achievement_rarities: 每项已达成成就的稀有度，由调用方按成就 ID 去重
+    - achievement_rarities: 每项计入加成的成就稀有度，由调用方按 ID 去重，并取各递进系列的最高档
     - ship_battle_records: 完整随机战舰船记录的 `(ship_id, battles)` 对，缺省时使用 ships_df
     - n_challenges: 旧的调用方只提供数量时，每项按 2% 计
     """
-    achievement_bonus = (0.02 * max(0, n_challenges) if achievement_rarities is None
-                         else math.fsum(ACHIEVEMENT_POWER_BONUSES.get(rarity, 0.0)
-                                        for rarity in achievement_rarities))
+    mythic_bonus = 0.0
+    if achievement_rarities is None:
+        achievement_bonus = 0.02 * max(0, n_challenges)
+    else:
+        rarity_counts = Counter(iter(achievement_rarities))
+        mythic_count = rarity_counts.pop(MYTHIC_ACHIEVEMENT_RARITY, 0)
+        mythic_bonus = mythic_count * ACHIEVEMENT_POWER_BONUSES[MYTHIC_ACHIEVEMENT_RARITY]
+        achievement_bonus = math.fsum(ACHIEVEMENT_POWER_BONUSES.get(rarity, 0.0) * count
+                                      for rarity, count in rarity_counts.items())
     if ship_battle_records is None:
         ship_battle_records = (zip(ships_df["ship_id"], ships_df["battles"])
                                if ships_df is not None and {"ship_id", "battles"} <= set(ships_df.columns) else ())
-    m = {"challenge": 1.0 + min(ACHIEVEMENT_POWER_CAP, achievement_bonus),
+    m = {"challenge": 1.0 + min(ACHIEVEMENT_POWER_CAP, achievement_bonus) + mythic_bonus,
          "horse": 1.0, "variety": 1.0, "veteran": 1.0, "ship_pool": _ship_pool_modifier(ship_battle_records)}
     if ships_df is None or ships_df.empty or "battles" not in ships_df:
         return m

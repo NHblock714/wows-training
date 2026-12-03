@@ -1,0 +1,156 @@
+/* A printed score slip below a foil-stamped naval dispatch. */
+.lesson-debrief {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;margin:0 0 9px;padding:4px 0 8px;border-bottom:1px solid #aa9771;color:#3b493b}
+.lesson-debrief strong {color:#315a49;font:700 17px/1.4 var(--duel-body)}
+.lesson-debrief span {font:500 13px/1.5 var(--duel-body)}
+.series-score-slip {display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:4px 0 8px;border-bottom:1px solid #ac9a78;color:#314736}
+.series-score-slip strong {font:700 16px var(--duel-body)}
+.series-score-slip small {color:#62523b}
+#world .result-report {
+  --ink-base: #0e3843;
+  --ink-deep: #0c2633;
+  --foil: #edca84;
+  --foil-hi: #ffefd1;
+  --mark: #95703b;
+  padding: 0;
+  width: min(750px, 94vw);
+  max-height: min(90vh, 680px);
+  border: 1px solid var(--mark);
+  border-radius: 4px 15px 4px 4px;
+  background: #eee8d5;
+  color: #243d43;
+  text-align: left;
+  box-shadow: 0 0 0 3px #1e35473b, 0 22px 70px #02131dcc;
+}
+#world .report-defeat {
+  --ink-base: #49313c; --ink-deep: #231e30;
+  --foil: #e7a79b; --foil-hi: #ffe0cc; --mark: #936553;
+}
+#world .report-draw {
+  --ink-base: #364955; --ink-deep: #182c38;
+  --foil: #afcfd3; --foil-hi: #f0f8ea; --mark: #617b82;
+}
+.report-hero {
+  min-height: 226px;
+  padding: 15px clamp(18px,4vw,34px) 24px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--foil-hi);
+  background: linear-gradient(116deg,var(--ink-base),var(--ink-deep) 62%,var(--ink-base));
+  border-bottom: 3px solid var(--foil);
+}
+.report-hero::before, .report-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+}
+.report-hero::before {
+  inset: 0 0 0 37%; opacity: .27;
+  background: var(--report-map,none) 75% 50%/410px auto no-repeat;
+  filter: grayscale(.85);
+  mask-image: linear-gradient(95deg,transparent,#000 64%);
+}
+.report-hero::after {
+  border: 1px solid #f8dfb738; inset: 7px;
+  background: repeating-linear-gradient(115deg, transparent 0 6px,#f9e2af0b 6px 7px) bottom left/100% 7px no-repeat;
+}
+.report-mast {
+  position: relative; z-index: 2; display: flex; justify-content: space-between;
+  align-items: baseline; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid #e1d3b24c;
+  color: #eceddf; font: 600 12px/1.5 var(--duel-body);
+}
+.report-mast span:last-child { flex: none; font-variant-numeric: tabular-nums; }
+.report-titles { position: relative; z-index: 1; width: 53%; padding-top: 21px; }
+.report-word {
+  width: fit-content; font: italic 740 clamp(35px,5.2vw,67px)/.93 var(--duel-data);
+  letter-spacing: -.055em;
+  color: var(--foil);
+  background: linear-gradient(171deg,var(--foil-hi) 22%,var(--foil) 48%,var(--mark) 49%,var(--foil) 55%,var(--foil-hi) 92%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 #0006);
+}
+#world .result-report h2 {
+  margin: 5px 0 7px;
+  color: #fff3d8; font: 400 clamp(34px,4.7vw,58px)/1.11 var(--duel-title);
+  letter-spacing: .08em; text-shadow: 0 2px 10px #01141c77;
+}
+#world .report-titles p {
+  border-left: 2px solid var(--foil); margin: 0; padding-left: 9px;
+  font: 550 14px/1.5 var(--duel-body); color: #eff1e8;
+}
+.report-illustration {
+  position: absolute; width: 48%; top: 32px; right: 3%; bottom: 22px;
+  display: grid; place-items: center; pointer-events: none;
+}
+.report-azimuth {
+  position: absolute; width: 190px; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-conic-gradient(from -1deg,var(--foil) 0 .8deg,transparent .8deg 6deg);
+  mask-image: radial-gradient(closest-side, transparent 78%,#000 79% 80%,transparent 81% 91%,#000 92% 97%,transparent 98%);
+  opacity: .58;
+}
+.report-star {
+  width: 98px; aspect-ratio: 1; position: absolute;
+  background: conic-gradient(from 13deg,var(--foil),transparent 18%,var(--foil) 24%,var(--ink-base) 41%,var(--foil) 53%,transparent 69%,var(--foil) 78%,var(--ink-base) 95%);
+  clip-path: polygon(50% 0,57% 38%,77% 23%,63% 43%,100% 50%,62% 57%,77% 77%,56% 64%,50% 100%,43% 63%,23% 77%,37% 56%,0 50%,37% 43%,23% 23%,44% 37%);
+}
+.has-vessel .report-star { opacity: .24; }
+.report-vessel {
+  position: relative; width: 99%; height: 90%; object-fit: contain;
+  filter: drop-shadow(0 5px 4px #06111bc7) drop-shadow(0 -1px 1px #e8d5a85c);
+}
+.report-hull-caption {
+  position: absolute; bottom: 13px; right: 5%;
+  display: flex; align-items: baseline; gap: 6px;
+  max-width: 45%; justify-content: flex-end; text-align: right;
+  color: var(--foil-hi); text-shadow: 0 1px 3px #001;
+}
+.report-hull-caption small { font: 500 11px/1.25 var(--duel-body); white-space: nowrap; color: #d4d9cf; }
+.report-hull-caption b { font: 400 18px/1.22 var(--duel-title); overflow-wrap:anywhere; }
+.report-paper {
+  padding: 12px clamp(16px,4vw,32px) 15px;
+  background: linear-gradient(140deg,#fffcf1a6,#e4e2ce45),var(--paper) center/440px,#f2ead9;
+}
+.result-report table { width:100%; table-layout: fixed; border-collapse:collapse; }
+.result-report table th,.result-report table td { padding: 6px 5px; text-align:right; }
+.result-report table thead th {
+  border-bottom: 1px solid #9ba597;
+  font: 600 12px/1.5 var(--duel-body); color: #54645d;
+}
+.result-report table th:first-child { width: 43%; text-align: left; }
+.result-report tbody tr+tr { border-top: 1px solid #a3afa54d; }
+.result-report tbody th { overflow-wrap: anywhere; font: 600 14px/1.4 var(--duel-body); }
+.report-side { color: #2f685f; font-size: 11px; padding-right: 5px; }
+.result-report tbody tr+tr .report-side { color: #945143; }
+.result-report tbody td { color: #24434b; font: 650 23px/1.2 var(--duel-data); font-variant-numeric: tabular-nums; }
+.result-report tbody tr+tr td { color: #695754; }
+#world .result-report footer { margin: 8px 0 0; padding-top: 11px; border-top:1px solid #a6ab98; justify-content: flex-end; }
+#world .result-report footer button { min-height: 34px; }
+#world:not(.quiet) .result-report.report-enter .report-word { animation: report-imprint 650ms cubic-bezier(.2,.68,.22,1) both; }
+#world:not(.quiet) .result-report.report-enter h2 { animation: report-title 580ms 80ms ease-out both; }
+#world:not(.quiet) .result-report.report-enter .report-vessel { animation: report-return 900ms cubic-bezier(.23,.71,.16,1) both; }
+#world:not(.quiet) .result-report.report-enter .report-azimuth { animation: report-dial 1s ease-out both; }
+#world:not(.quiet) .result-report.report-enter tbody tr { animation: report-ledger 350ms 210ms ease-out both; }
+#world:not(.quiet) .result-report.report-enter tbody tr+tr { animation-delay: 295ms; }
+@keyframes report-imprint { from { clip-path:inset(0 100% 0 0); transform:translateX(-7px); } to { clip-path:inset(-10% -2% -10% -2%); transform:none; } }
+@keyframes report-title { from { opacity:.1; letter-spacing:.18em; } to { opacity:1; letter-spacing:.08em; } }
+@keyframes report-return { from { opacity:0; transform:translate(7%,4px); } to { opacity:1; transform:none; } }
+@keyframes report-dial { from { transform:rotate(-30deg) scale(.89); opacity:.05; } to { transform:none; opacity:.58; } }
+@keyframes report-ledger { from { opacity:.15; transform:translateX(-6px); } to { opacity:1; transform:none; } }
+@media (max-width: 590px), (max-height: 510px) {
+  .report-hero { min-height: 158px; padding: 11px 18px 16px; }
+  .report-mast { font-size:11px; padding-bottom:5px; }
+  .report-titles { padding-top:12px; }
+  .report-azimuth { width:126px; }
+  .report-star { width:70px; }
+  #world .result-report h2 { margin:3px 0 4px; font-size:32px; }
+  #world .report-titles p { font-size:12px; }
+  .report-paper { padding:6px 14px 10px; }
+  .result-report table th,.result-report table td { padding:4px; }
+  .result-report tbody td { font-size:19px; }
+  .report-hull-caption b { font-size:15px; }
+}
+@media (max-width: 430px) {
+  .report-titles { width:60%; }
+  .report-illustration { width:36%; }
+  .report-hull-caption { display:block; max-width:34%; }
+  .report-hull-caption small { display:block; }
+  .result-report table th:first-child {width:38%;}
+}

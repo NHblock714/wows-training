@@ -5,12 +5,14 @@ from collections import Counter, defaultdict
 from html import escape
 
 from PySide6.QtCore import Qt, QRectF, Signal
-from PySide6.QtGui import QColor, QPainter, QFont
+from PySide6.QtGui import QColor, QPainter, QFont, QPen
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame,
     QComboBox, QTabWidget, QScrollArea, QSplitter, QToolTip)
 from .chart_motion import ChartReveal
 from . import academy_palette as tone
 from .layered_panel import LayeredPanel
+from .statistics_visuals import ChartSectionTitle
+from .analysis_surface import paint_ledger_stock
 
 
 def player_groups(battles):
@@ -62,12 +64,14 @@ class FrequencyBars(QWidget):
         self.data = []
         self.multiline = multiline
         self.row_height = 110 if multiline else 64
+        self._hovered_row = None
         self.setMouseTracking(True)
-        self.setMinimumWidth(280)
+        self.setMinimumWidth(208)
         self._reveal = ChartReveal(self)
 
     def set_rows(self, data):
         self.data = data
+        self._hovered_row = None
         self.setMinimumHeight(max(100, len(data) * self.row_height + 8))
         self._reveal.set_content(data if any(isinstance(row.get('ratio'), (int, float)) and row['ratio'] > 0 for row in data) else None)
         self.update()
@@ -75,7 +79,7 @@ class FrequencyBars(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.fillRect(event.rect(), QColor(tone.PAPER))
+        paint_ledger_stock(painter, event.rect(), getattr(self.window(), 'client_preferences', {}).get('background_enabled', True))
         if not self.data:
             painter.setPen(QColor(tone.MUTED))
             painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, '暂无可展示的观测')
@@ -86,16 +90,22 @@ class FrequencyBars(QWidget):
         for index in range(first, last):
             row = self.data[index]
             y = index * self.row_height + 7
+            if index == self._hovered_row and row.get('evidence_ids'):
+                painter.fillRect(QRectF(1, y-3, width+20, self.row_height-3), QColor(tone.ICE))
+                painter.fillRect(QRectF(1, y-3, 3, self.row_height-3), QColor(tone.BLUE))
             font = QFont(self.font()); font.setBold(True); painter.setFont(font)
             painter.setPen(QColor(tone.INK))
+            value = str(row['value'])
+            value_width = min(width if self.multiline else width - 32, painter.fontMetrics().horizontalAdvance(value) + 3)
             if self.multiline:
                 label = row['label']
                 painter.drawText(QRectF(12, y + 21, width, 53), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop | Qt.TextFlag.TextWordWrap, label)
             else:
-                label = painter.fontMetrics().elidedText(row['label'], Qt.TextElideMode.ElideRight, max(80, width - 130))
-                painter.drawText(QRectF(12, y, width - 130, 23), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, label)
+                label_width = max(0, width - value_width - 8)
+                label = painter.fontMetrics().elidedText(row['label'], Qt.TextElideMode.ElideRight, label_width)
+                painter.drawText(QRectF(12, y, label_width, 23), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, label)
             painter.setPen(QColor('#914915' if row.get('warning') else tone.BLUE))
-            painter.drawText(QRectF(self.width() - 144, y, 132, 23), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, row['value'])
+            painter.drawText(QRectF(12 + width - value_width, y, value_width, 23), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, value)
             bar_y = y + (77 if self.multiline else 29)
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(QColor(tone.ICE)); painter.drawRoundedRect(QRectF(12, bar_y, width, 7), 1, 1)
@@ -104,6 +114,9 @@ class FrequencyBars(QWidget):
                 painter.setBrush(QColor('#A15423' if row.get('warning') else tone.BLUE))
                 if ratio > 0:
                     painter.drawRoundedRect(QRectF(12, bar_y, width * min(1, max(0, ratio)) * self._reveal.progress, 7), 1, 1)
+            else:
+                painter.setPen(QPen(QColor(tone.MUTED), 1, Qt.PenStyle.DotLine))
+                painter.drawLine(12, bar_y+3, 12+width, bar_y+3)
             font.setBold(False); font.setPointSizeF(max(8, self.font().pointSizeF() - 1)); painter.setFont(font)
             painter.setPen(QColor(tone.MUTED))
             caption = painter.fontMetrics().elidedText(row.get('caption', ''), Qt.TextElideMode.ElideRight, int(width))
@@ -111,11 +124,24 @@ class FrequencyBars(QWidget):
 
     def mouseMoveEvent(self, event):
         index = int(event.position().y()) // self.row_height
+        hovered = index if 0 <= index < len(self.data) else None
+        if hovered != self._hovered_row:
+            self._hovered_row = hovered
+            self.update()
         if 0 <= index < len(self.data):
             row = self.data[index]
             self.setCursor(Qt.CursorShape.PointingHandCursor if row.get('evidence_ids') else Qt.CursorShape.ArrowCursor)
             QToolTip.showText(event.globalPosition().toPoint(), row['label'] + '\n' + row.get('caption', ''), self)
+        else:
+            self.unsetCursor()
+            QToolTip.hideText()
         super().mouseMoveEvent(event)
+
+    def leaveEvent(self, event):
+        self._hovered_row = None
+        self.unsetCursor()
+        self.update()
+        super().leaveEvent(event)
 
     def mousePressEvent(self, event):
         index = int(event.position().y()) // self.row_height
@@ -129,8 +155,7 @@ class FrequencyBars(QWidget):
 def _chart(title, chart, subtitle=''):
     frame = LayeredPanel()
     box = QVBoxLayout(frame); box.setContentsMargins(16, 14, 21, 16)
-    label = QLabel(title); label.setStyleSheet('font-size:16px;font-weight:600;color:#12263D;')
-    box.addWidget(label)
+    box.addWidget(ChartSectionTitle(title))
     if subtitle:
         caption = QLabel(subtitle); caption.setObjectName('subtitle'); caption.setWordWrap(True); box.addWidget(caption)
     scroll = QScrollArea(); scroll.setWidgetResizable(True); scroll.setFrameShape(QFrame.Shape.NoFrame)

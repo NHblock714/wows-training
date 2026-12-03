@@ -5,6 +5,7 @@ import math
 from PySide6.QtCore import QElapsedTimer,QEasingCurve,QEvent,QPointF,QRectF,QSize,Qt,QTimer,QVariantAnimation,Signal
 from PySide6.QtGui import QColor,QFont,QIcon,QImage,QLinearGradient,QPainter,QPainterPath,QPen,QPixmap,QPolygonF,QRegion
 from PySide6.QtWidgets import QWidget,QSizePolicy,QLabel
+from shiboken6 import isValid
 
 from .naval_assets import default_naval_assets
 from .presentation_fonts import load_presentation_fonts
@@ -12,6 +13,7 @@ from . import academy_palette as colors
 from .native_ui_assets import default_native_ui_assets
 from .motion import motion_enabled,subscribe_motion
 from .layered_panel import panel_path
+from .ui_materials import ui_material
 
 
 def _cover_source(image,target,center_y=.5):
@@ -29,6 +31,7 @@ class FleetBackdrop(QWidget):
         super().__init__(parent);self.setObjectName('fleetBackdrop')
         self._scene=None
         self._harbor_wash = QImage()
+        self._chart_wash = QImage()
         try:self._scene=default_naval_assets().background('fleet')
         except (OSError,ValueError):pass
         self._scene_enabled = True
@@ -138,6 +141,7 @@ class FleetBackdrop(QWidget):
         width, height = self.width(), self.height()
         if self._scene is not None:
             self._harbor_wash = self._faded_harbor(max(1,width-190),min(310,height))
+        self._chart_wash = self._printed_chart(width-190, height)
         x0 = 198
         space = max(1, width-x0)
         # All routes stay inside the page trim so dense charts and text remain clear.
@@ -160,6 +164,42 @@ class FleetBackdrop(QWidget):
                 path.lineTo(QPointF(*pt))
             self._routes.append((path, path.length(), offset, speed, color))
         self._signals = self._sample_signals(self._scene_time) if self._scene_enabled else []
+
+    def _printed_chart(self, width, height):
+        stock = ui_material('chart-linen')
+        if stock.isNull() or width <= 0 or height <= 0:
+            return QImage()
+        image = QImage(width, height, QImage.Format.Format_ARGB32_Premultiplied)
+        image.fill(Qt.GlobalColor.transparent)
+        p = QPainter(image)
+        p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        field = QRectF(image.rect())
+        p.drawImage(field, stock)
+        paper = ui_material('folio-paper')
+        if not paper.isNull():
+            p.setOpacity(.33)
+            p.drawImage(field, paper, _cover_source(paper, field))
+            p.setOpacity(1.)
+        # A two-sided crease runs through the printed chart at its original sheet fold.
+        fold_x = round(width * .68)
+        crease = QLinearGradient(fold_x-9., 0., fold_x+7., 0.)
+        crease.setColorAt(0., QColor(79, 68, 45, 0))
+        crease.setColorAt(.48, QColor(99, 83, 54, 28))
+        crease.setColorAt(.57, QColor(255, 248, 219, 114))
+        crease.setColorAt(1., QColor(255, 248, 219, 0))
+        p.fillRect(QRectF(fold_x-9., 0., 16., height), crease)
+        p.setPen(QPen(QColor(62, 79, 68, 62), 1))
+        for tick in range(20, width-12, 12):
+            length = 6 if (tick-20) % 60 == 0 else 3
+            p.drawLine(tick, height-3, tick, height-3-length)
+        # Reserve the strongest weave for the desk margins beside controls.
+        fade = QLinearGradient(field.topLeft(), field.bottomRight())
+        for stop, alpha in ((0., 192), (.42, 61), (.72, 92), (1., 205)):
+            fade.setColorAt(stop, QColor(0, 0, 0, alpha))
+        p.setCompositionMode(QPainter.CompositionMode.CompositionMode_DestinationIn)
+        p.fillRect(field, fade)
+        p.end()
+        return image
 
     def _faded_harbor(self, width, height):
         image = QImage(width,height,QImage.Format.Format_ARGB32_Premultiplied)
@@ -185,13 +225,13 @@ class FleetBackdrop(QWidget):
             self._motion_subscribed = subscribe_motion(self, self._sync_scene)
         window = self.window()
         if self._observed_window is not window:
-            if self._observed_window is not None:
+            if self._observed_window is not None and isValid(self._observed_window):
                 self._observed_window.removeEventFilter(self)
             self._observed_window = window
             window.installEventFilter(self)
         surface = window.windowHandle()
         if surface is not self._input_surface:
-            if self._input_surface is not None:
+            if self._input_surface is not None and isValid(self._input_surface):
                 self._input_surface.removeEventFilter(self)
             self._input_surface = surface
             if surface is not None:
@@ -227,6 +267,9 @@ class FleetBackdrop(QWidget):
         paper.setColorAt(.42, QColor(colors.CANVAS))
         paper.setColorAt(1, QColor(colors.ICE))
         painter.fillRect(bounds, paper)
+        printed = self._scene_enabled and not self._chart_wash.isNull()
+        if printed:
+            painter.drawImage(QPointF(190, 0), self._chart_wash)
 
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         # Broad translucent colour planes remain legible behind transparent work areas.
@@ -238,8 +281,8 @@ class FleetBackdrop(QWidget):
         pink.closeSubpath()
         tint = QLinearGradient(260, self.height(), self.width(), 140)
         tint.setColorAt(0, QColor(240,87,166,3))
-        tint.setColorAt(.52, QColor(240,87,166,25))
-        tint.setColorAt(1, QColor(241,113,185,55))
+        tint.setColorAt(.52, QColor(60,131,137,12) if printed else QColor(240,87,166,25))
+        tint.setColorAt(1, QColor(192,163,112,21) if printed else QColor(241,113,185,55))
         painter.fillPath(pink,tint)
         fold = QPainterPath()
         fold.moveTo(self.width()-164,0)
@@ -248,19 +291,20 @@ class FleetBackdrop(QWidget):
         fold.lineTo(self.width()-9,331)
         fold.closeSubpath()
         painter.fillPath(fold,QColor(17,29,49,11))
-        painter.setPen(QPen(QColor(240,87,166,42),2))
+        painter.setPen(QPen(QColor(141,120,81,55) if printed else QColor(240,87,166,42),2))
         painter.drawLine(QPointF(self.width()-162,0),QPointF(self.width()-10,330))
 
         if not self._harbor_wash.isNull():
             painter.drawImage(QPointF(190,0),self._harbor_wash)
-        if self._scene_enabled:
+        if self._scene_enabled and not printed:
             self._draw_paper_layers(painter,bounds)
 
-        painter.setPen(QPen(QColor(18, 99, 211, 13), .8))
-        for x in range(216, self.width(), 48):
-            painter.drawLine(x, 0, x, self.height())
-        for y in range(18, self.height(), 48):
-            painter.drawLine(190, y, self.width(), y)
+        if not printed:
+            painter.setPen(QPen(QColor(18, 99, 211, 13), .8))
+            for x in range(216, self.width(), 48):
+                painter.drawLine(x, 0, x, self.height())
+            for y in range(18, self.height(), 48):
+                painter.drawLine(190, y, self.width(), y)
         # Broken range rings sit outside the work area and remain visible in its margins.
         center = QPointF(self.width()+32, self.height()+64)
         painter.setPen(QPen(QColor(18, 99, 211, 25), 1.0))
@@ -497,12 +541,21 @@ class FleetPageHeader(QWidget):
         box = QRectF(self.rect())
         face = panel_path(box.adjusted(0,0,-5,-5),17)
         painter.fillPath(panel_path(box.adjusted(4,4,-1,-1),17),QColor(17,29,49,75))
-        painter.fillPath(panel_path(box.adjusted(2,2,-3,-3),17),QColor(colors.PINK))
+        painter.fillPath(panel_path(box.adjusted(2,2,-3,-3),17),QColor('#998968'))
         paper = QLinearGradient(0,0,0,height)
-        paper.setColorAt(0,QColor(colors.PAPER));paper.setColorAt(1,QColor('#EEF4FB'))
+        paper.setColorAt(0,QColor('#FCFCF7'));paper.setColorAt(1,QColor('#E6EEEC'))
         painter.fillPath(face,paper)
-        painter.setPen(QPen(QColor('#A9BFD6'),1));painter.drawPath(face)
+        painter.setPen(QPen(QColor('#A9BEBD'),1));painter.drawPath(face)
         painter.setClipPath(face)
+        if self._background_enabled:
+            stock = ui_material('chart-linen')
+            if not stock.isNull():
+                painter.save()
+                painter.setOpacity(.59)
+                # Clip a strip of the actual chart paper at its original weave density.
+                source = QRectF(0., 0., min(stock.width(), width*1.6), min(stock.height(), height*1.6))
+                painter.drawImage(box, stock, source)
+                painter.restore()
 
         # Slanted scene inset: use the native harbor art at its original aspect ratio.
         if self._background_enabled and width >= 420:
@@ -528,9 +581,9 @@ class FleetPageHeader(QWidget):
                                 source_width, source_height)
                 painter.drawImage(target, self._image, source)
             shade = QLinearGradient(start, 0, width, 0)
-            shade.setColorAt(0, QColor(18, 99, 211, 130))
-            shade.setColorAt(.55, QColor(18, 65, 119, 63))
-            shade.setColorAt(1, QColor(17, 29, 49, 36))
+            shade.setColorAt(0, QColor(18, 55, 69, 130))
+            shade.setColorAt(.55, QColor(36, 74, 78, 60))
+            shade.setColorAt(1, QColor(17, 33, 47, 43))
             painter.fillRect(target, shade)
             # Small halftone patch reads as printed color at the left edge of the image.
             painter.setPen(Qt.PenStyle.NoPen)
@@ -551,30 +604,46 @@ class FleetPageHeader(QWidget):
                 length = 5 if index % 5 == 0 else 2
                 painter.drawLine(QPointF(x, baseline-length), QPointF(x, baseline))
             painter.restore()
-            painter.setPen(QPen(QColor(colors.CYAN), 3))
+            metal = ui_material('brushed-nickel')
+            if not metal.isNull():
+                seam = QPainterPath()
+                seam.addPolygon(QPolygonF([QPointF(start+39,0), QPointF(start+45,0),
+                                           QPointF(start+3,height), QPointF(start-3,height)]))
+                painter.save()
+                painter.setClipPath(seam, Qt.ClipOperation.IntersectClip)
+                painter.drawImage(seam.boundingRect(), metal, QRectF(0, 0, 104, 132))
+                painter.restore()
+            painter.setPen(QPen(QColor('#417A81'), 1.5))
             painter.drawLine(QPointF(start+40, 1), QPointF(start-2, height-1))
-            painter.setPen(QPen(QColor(colors.PINK), 2))
+            painter.setPen(QPen(QColor('#AF905D'), 2))
             painter.drawLine(QPointF(start+13, height-24), QPointF(start-1, height-2))
             title_end = start-7
         else:
             title_end = width-10
 
-        # The blue key retains the original harbor-strip texture and the page's game icon.
+        # The indigo key carries the page's original game icon.
         key = QPainterPath()
         key.moveTo(0, 0)
         key.lineTo(73, 0)
         key.lineTo(52, height)
         key.lineTo(0, height)
         key.closeSubpath()
-        painter.fillPath(key, QColor(colors.BLUE))
-        if self._bar is not None:
+        painter.fillPath(key, QColor('#1F344C'))
+        if self._background_enabled:
             painter.save()
             painter.setClipPath(key, Qt.ClipOperation.IntersectClip)
-            painter.setOpacity(.16)
-            painter.drawImage(QRectF(0, 0, 74, height), self._bar,
-                              _cover_source(self._bar, QRectF(0, 0, 74, height)))
+            plate = QRectF(0, 0, 74, height)
+            cloth = ui_material('ink-cloth')
+            if not cloth.isNull():
+                painter.setOpacity(.76)
+                painter.drawImage(plate, cloth, QRectF(0., 0., cloth.width()*.22, cloth.height()*.33))
+            elif self._bar is not None:
+                painter.setOpacity(.16)
+                painter.drawImage(plate, self._bar, _cover_source(self._bar, plate))
             painter.restore()
-        painter.fillRect(QRectF(0, height-4, 18, 4), QColor(colors.CYAN))
+        painter.setPen(QPen(QColor('#BAA274'), 2))
+        painter.drawLine(QPointF(74,0), QPointF(53,height))
+        painter.fillRect(QRectF(0, height-4, 18, 4), QColor('#5E9C9F'))
         if self._icon is not None:
             scale = min(29/self._icon.width(), 29/self._icon.height())
             w,h = self._icon.width()*scale,self._icon.height()*scale
@@ -586,11 +655,10 @@ class FleetPageHeader(QWidget):
             painter.drawLine(30, height//2-6, 30, height//2+6)
 
         title_left = 85
-        face = QFont(load_presentation_fonts()['chinese_tech'])
-        face.setPixelSize(26)
-        face.setWeight(QFont.Weight.Bold)
-        painter.setFont(face)
-        painter.setPen(QColor(colors.INK))
+        heading = QFont(load_presentation_fonts()['chinese_display'])
+        heading.setPixelSize(29 if width >= 480 else 25)
+        painter.setFont(heading)
+        painter.setPen(QColor('#153D4E'))
         name = painter.fontMetrics().elidedText(self.title, Qt.TextElideMode.ElideRight,
                                                 max(0, title_end-title_left))
         painter.drawText(QRectF(title_left, 1, max(0, title_end-title_left), height-3),
@@ -607,7 +675,7 @@ class FleetPageHeader(QWidget):
             painter.drawPath(trace)
             painter.setPen(QPen(QColor('#688DAB'), 1))
             painter.drawEllipse(QPointF(trace_left,height-18),2.6,2.6)
-            painter.fillRect(QRectF(trace_left-1,height-19,2,2), QColor(colors.BLUE))
+            painter.fillRect(QRectF(trace_left-1,height-19,2,2), QColor('#4C8084'))
             if 0 < self._shine < 1:
                 # Light travels along the actual trace, including the diagonal join.
                 head = trace_left + (title_end+15-trace_left)*self._shine
@@ -668,6 +736,16 @@ def navigation_icon(index,size=24):
     elif index==11:
         roof=QPainterPath(QPointF(2,11));roof.lineTo(12,3);roof.lineTo(22,11)
         p.drawPath(roof);p.drawRect(QRectF(5,11,14,10));p.drawRect(QRectF(10,15,4,6))
+    elif index==12:
+        chart=QPolygonF([QPointF(3,6),QPointF(9,3),QPointF(15,6),QPointF(21,3),
+                         QPointF(21,18),QPointF(15,21),QPointF(9,18),QPointF(3,21)])
+        p.drawPolygon(chart);p.drawLine(9,3,9,18);p.drawLine(15,6,15,21)
+        route=QPolygonF([QPointF(5,16),QPointF(11,11),QPointF(14,13),QPointF(18,8)])
+        p.drawPolyline(route);p.drawLine(15,8,18,8);p.drawLine(18,8,18,11)
+    elif index==13:
+        p.drawRoundedRect(QRectF(8,5,12,16),2,2)
+        p.drawPolyline(QPolygonF([QPointF(5,17),QPointF(3,4),QPointF(14,2)]))
+        p.drawPolygon(QPolygonF([QPointF(14,9),QPointF(17,13),QPointF(14,17),QPointF(11,13)]))
     else:
         path=QPainterPath()
         for i in range(8):

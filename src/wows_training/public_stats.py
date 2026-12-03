@@ -3,6 +3,7 @@
 Reference: https://developers.wargaming.net/reference/all/wows/account/info/
 https://developers.wargaming.net/reference/all/wows/account/list/
 https://developers.wargaming.net/reference/na/wows/account/achievements/
+https://developers.wargaming.net/reference/na/wows/clans/accountinfo/
 https://developers.wargaming.net/reference/eu/wows/ships/stats/
 Checked 2026-10-21. Account extras use statistics.<mode>; ship extras use <mode>.
 """
@@ -72,6 +73,14 @@ def _positive_id(value):
     return str(int(value))
 
 
+def _clan_text(value, limit):
+    if isinstance(value, str):
+        value = value.strip()
+        if 0 < len(value) <= limit and value.isprintable():
+            return value
+    return None
+
+
 def _utc():
     return datetime.now(timezone.utc).isoformat()
 
@@ -132,6 +141,7 @@ class PublicStatsClient:
         region = "na" if region == "com" else region
         endpoint = {"search": "/wows/account/list/", "account": "/wows/account/info/", "account_modes":"/wows/account/info/",
                     "ships": "/wows/ships/stats/","clan_search":"/wows/clans/list/","clan":"/wows/clans/info/",
+                    "account_clan":"/wows/clans/accountinfo/",
                     "encyclopedia":"/wows/encyclopedia/ships/","encyclopedia_info":"/wows/encyclopedia/info/",
                     "achievements":"/wows/account/achievements/","accounts_batch":"/wows/account/info/"}[kind]
         return {"id": str(uuid4()), "status": "not_fetched", "kind": kind, "region": region,
@@ -374,6 +384,44 @@ class PublicStatsClient:
                 players[aid] = {"account_id": int(aid), "nickname": info.get("nickname"),
                                 "hidden_profile": False, "statistics": {"pvp": pvp}}
             result.update(status="ok", data={"players": players})
+        except Exception as error:
+            return self._error(result, error)
+        return result
+
+    def account_clan(self, region, account_id):
+        """Fetch the current clan of one resolved public account."""
+        result = self._base(region, "account_clan", account_id)
+        if not self._ready(result):
+            return result
+        identifier = result["account_id"]
+        if identifier is None:
+            return dict(result, status="error", reason="invalid_account_id")
+        try:
+            data = self._request(result, "/wows/clans/accountinfo/", {
+                "account_id": identifier,
+                "extra": "clan",
+                "fields": "account_id,clan_id,clan.clan_id,clan.tag,clan.name",
+            })
+            if result["status"] == "private":
+                return result
+            if not isinstance(data, dict) or data.keys() - {identifier}:
+                raise ValueError("Unexpected accounts in clan membership response")
+            row = data.get(identifier)
+            if row is None:
+                return dict(result, status="no_clan")
+            if not isinstance(row, dict) or _positive_id(row.get("account_id")) != identifier:
+                raise ValueError("Clan membership account ID mismatch")
+            clan = row.get("clan")
+            raw_id = row.get("clan_id")
+            if "clan_id" in row and (raw_id is None or (type(raw_id) in (int, str) and str(raw_id) == "0")) and clan is None:
+                return dict(result, status="no_clan")
+            clan_id = _positive_id(raw_id)
+            if not clan_id or not isinstance(clan, dict) or _positive_id(clan.get("clan_id")) != clan_id:
+                raise ValueError("Clan membership clan ID mismatch")
+            tag = _clan_text(clan.get("tag"), 24)
+            if not tag or any(character.isspace() or character in "[]<>" for character in tag):
+                raise ValueError("Invalid clan tag")
+            result.update(status="ok", data={"clan_id": clan_id, "tag": tag, "name": _clan_text(clan.get("name"), 128)})
         except Exception as error:
             return self._error(result, error)
         return result

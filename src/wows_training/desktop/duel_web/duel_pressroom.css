@@ -1,0 +1,251 @@
+/* All numeric slips share one typographic grid. The stock itself is printed
+   separately for each rank, so the label and its backing always travel together. */
+#world {
+  --slip-art:url(folio_art/ledger-white.webp);
+  --slip-paper:#d8cfc0; --slip-ink:#272c2c; --slip-rule:#807a6a;
+}
+#world [data-rarity="白"] {--slip-art:url(folio_art/ledger-white.webp);--slip-paper:#e1d6c2;--slip-ink:#28312e;--slip-rule:#817663}
+#world [data-rarity="绿"] {--slip-art:url(folio_art/ledger-green.webp);--slip-paper:#b5bf95;--slip-ink:#1e3021;--slip-rule:#68744e}
+#world [data-rarity="蓝"] {--slip-art:url(folio_art/ledger-blue.webp);--slip-paper:#9db8bc;--slip-ink:#162e39;--slip-rule:#587781}
+#world [data-rarity="紫"] {--slip-art:url(folio_art/ledger-purple.webp);--slip-paper:#c3acbd;--slip-ink:#382739;--slip-rule:#796379}
+#world [data-rarity="金"] {--slip-art:url(folio_art/ledger-gold.webp);--slip-paper:#e2c48a;--slip-ink:#392815;--slip-rule:#91713a}
+#world [data-rarity="红"] {--slip-art:url(folio_art/ledger-red.webp);--slip-paper:#d6947d;--slip-ink:#3b1b1a;--slip-rule:#995847}
+#world .file-card[data-kind] .file-measures,
+#world .card[data-kind][data-rarity] .c-bar,
+#world .inspect[data-kind] .detail-stats,
+#world .detail-large[data-kind] .detail-stats {
+  box-sizing:border-box; background:var(--slip-paper) var(--slip-art) center/100% 100% no-repeat;
+  border:1px solid var(--slip-rule); border-radius:2px; color:var(--slip-ink);
+  box-shadow:0 1px 0 #fff9,0 1px 2px #20251d25; text-shadow:none;
+}
+#world .card[data-kind] .c-bar {height:20px; padding:0 6px}
+#world .file-card[data-kind] .file-measures {padding:4px 8px; line-height:1.1; margin-top:4px}
+#world .file-card .file-measures :is(b,i), #world .card[data-kind] .c-bar :is(b,i),
+#world .detail-large .detail-stats b, #world .inspect .detail-stats b {color:var(--slip-ink)}
+#world .card[data-kind="ship"] .c-bar .hp {color:var(--slip-ink)}
+#world .card[data-kind="ship"] .c-bar .hp.wounded {color:#651a16;text-decoration:underline dotted 1px;text-underline-offset:2px}
+#world .inspect .detail-stats,#world .detail-large .detail-stats {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:0;
+  margin:.45em 0 .6em; padding:5px 3px;line-height:1.1;align-items:stretch;
+}
+#world .inspect .detail-stats {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:5px}
+.detail-stats > div {min-width:0;padding:0 7px;display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.detail-stats > div+div {border-left:1px solid color-mix(in srgb,var(--slip-rule) 58%,transparent)}
+#world .detail-stats > div:only-child {grid-column:1/-1;justify-content:flex-start;gap:8px}
+#world .detail-stats dt {font:650 11px/1.25 var(--duel-body);white-space:nowrap;color:var(--slip-ink)}
+#world .detail-stats dd {margin:0;white-space:nowrap}
+#world .detail-stats b {font:900 16px/1.1 var(--figure-ink);font-variant-numeric:lining-nums tabular-nums}
+#world .inspect .detail-stats > div {padding-inline:4px;gap:2px;align-items:center}
+#world .inspect .detail-stats > div:nth-child(odd) {border-left:0}
+#world .inspect .detail-stats b {font-size:13px}
+@media(max-width:760px){
+  #world .detail-large .detail-stats {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:5px}
+  #world .detail-large .detail-stats > div:nth-child(odd) {border-left:0}
+}
+
+/* The folded lip sits on the card stock. The free end casts a shadow across the photograph. */
+.rank-ribbon {
+  display:block; width:17px; height:auto; pointer-events:none; user-select:none;
+  transform-origin:50% 2px; filter:drop-shadow(.7px 1.4px 1px #34291966);
+}
+#world :is(.card,.deck-card,.specimen) > .rank-ribbon {position:absolute;top:-1px;z-index:3}
+#world .card > .rank-ribbon {right:9px}
+#world .card[data-kind="ship"] .code {right:30px}
+#world .file-card .deck-card {position:relative}
+#world .file-card .deck-card > .rank-ribbon {left:10px;width:18px}
+#world .specimen > .rank-ribbon {left:6%;width:clamp(21px,2.3vw,32px)}
+.album-ribbon-mount {position:absolute;right:12px;top:0;z-index:3}
+#home .album-ribbon-mount .rank-ribbon {width:25px}
+#home .album-top {padding-right:34px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  #world:not(.quiet) :is(.card,.deck-card):hover > .rank-ribbon {animation:ribbon-settle .36s ease-out}
+}
+@keyframes ribbon-settle {0%,100%{transform:rotate(0)}42%{transform:rotate(-2.2deg)}74%{transform:rotate(.7deg)}}
+#world .division-mark {display:block; width:36px; height:38px; flex:none; object-fit:contain; user-select:none}
+#world .fleet-summary-head .division-mark {width:33px;height:35px}
+#world .card[data-kind="ship"] > .stock-wear::after {content:"";position:absolute;inset:0;border:1px solid var(--slip-rule)}
+
+/* Table and command post use a dark chart cloth; papers, markers and
+   counters sit on separate planes instead of shining through them. */
+#world.in-battle .worldback {background:#20332e url(folio_art/operations-cloth.webp) center/cover}
+#world.in-battle .tablewater {background:linear-gradient(0deg,#0e201e66,transparent 70%);opacity:1}
+#world.in-battle .battle-inner .surface {
+  background:#2c4742 url(folio_art/operations-cloth.webp) center/cover;
+  clip-path:none;border:1px solid #a59470;border-radius:4px;
+  box-shadow:inset 0 0 0 3px #293a30, inset 0 0 0 4px #a59d724a,0 5px 12px #071b1980;
+}
+#world.in-battle .surface::before {opacity:.06}
+#world.in-battle :is(.water-rules,.ring,.sea-current) {display:none}
+#world.in-battle .seabed-print {opacity:.21}
+#world.in-battle .seabed-print[data-sector] {
+  inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;opacity:.18;
+  background-image:none;filter:grayscale(.75) contrast(1.24);mix-blend-mode:luminosity;
+  mask-image:radial-gradient(ellipse at center,#000 28%,#000c 65%,#0003 99%);
+}
+.seabed-print[data-sector]::after {display:none}
+.sector-chart-print {position:absolute;inset:0;background-repeat:no-repeat;pointer-events:none}
+#world.in-battle .slot.empty {clip-path:none;border:1px dashed #c4c5a76e;background:#152c251f;border-radius:3px}
+#world.in-battle .slot.empty.deployable {border:2px solid #efd38f;background:#e0c27732;outline:0}
+#world.in-battle .slot.empty::after {display:none}
+#world .admiral {--flag-accent:#f0dfab;--flag-trim:#928664;
+  --bridge-face:url(folio_art/flagship-friendly.webp);padding-inline:16px;gap:8px}
+#world .admiral.enemy {--flag-accent:#f2c2ab;--flag-trim:#997a6b;--bridge-face:url(folio_art/flagship-enemy.webp)}
+#world .admiral::before {content:none}
+#world .admiral::after {
+  inset:0;clip-path:none;background:none;box-shadow:none;
+  border:9px solid transparent;border-image:var(--bridge-face) 44 48 fill / 9px 11px stretch;
+}
+#world .admiral.enemy:is(.targetable,.aim-current)::after {filter:brightness(1.26);box-shadow:none}
+#world .admiral.enemy.targetable {outline:2px solid #e0b65e;outline-offset:1px;border-radius:5px}
+#world .admiral :is(.flag-health,.flag-counter) {
+  position:relative;isolation:isolate;border:0;background:none;border-radius:3px;
+}
+#world .admiral :is(.flag-health,.flag-counter)::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  border:4px solid transparent;border-image:url(folio_art/flagship-readout.webp) 26 fill / 4px stretch;
+  opacity:.83;
+}
+#world .admiral .flag-health[data-critical="true"] {box-shadow:inset 0 0 0 1px #cd8b68}
+#world .admiral .flag-command.command-short::before {visibility:hidden}
+#world .admiral .flag-insignia {background:transparent;border:0}
+#world .admiral .flag-health-meter {mask-image:none;height:3px;border-radius:0}
+#world .turn-signal > span:first-child {color:#e8dfbc;text-shadow:0 1px #1e322c}
+#world .mast,#world.in-battle .mast {
+  background:linear-gradient(95deg,#182b26cc,#203a34bd),url(folio_art/operations-cloth.webp) center/800px,#2e4037;
+  color:#efe7cc;border-bottom:1px solid #a6946c;box-shadow:0 2px 7px #1f291c44;
+}
+#world .mast :is(.brand,#mastLabel,.brand small){color:#f3ead0}
+#world .mast .mast-divider {background:#abac89}
+#world .mast-tools button,#world .fleet-info-btn,#world .log-link {
+  background:linear-gradient(#21342c9e,#1a251fe6),url(folio_art/oxide-key.webp) center/190px;
+  border:1px solid #a19773;border-radius:4px;color:#faf0d7;
+}
+#world .mast-tools button:hover,#world .fleet-info-btn:hover,#world .log-link:hover {color:white;border-color:#e0cc94}
+#world .mast-tools .exit-match,#world .leave-dialog .confirm-exit {background:#673c36;color:#ffeedb}
+#world .battle .left-rail {color:#ebe4cd}
+#world .battle .left-rail .eyebrow {margin-bottom:5px}
+#world .battle .log-link {
+  box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:7px;
+  padding:7px 10px;min-height:32px;line-height:1.25;white-space:nowrap;
+}
+#world .battle .log-link > span {float:none;flex:none}
+#world.compact .battle .log-link {padding:6px 8px;letter-spacing:0}
+#world .battle .left-rail .eyebrow,#world .hand-caption {color:#d7cb9f}
+#world .battle .action-box {background:#304037 url(folio_art/operations-cloth.webp) center/480px;
+  border:1px solid #8b886a;box-shadow:inset 0 0 0 2px #23352f;border-radius:4px}
+#world .battle :is(.action-box h3,.action-box strong,.target-prompt) {color:#f0dfad}
+#world .battle .action-box p {color:#e0ddc5}
+#world #battle .battle-button {
+  background:linear-gradient(#344f41cf,#24372ee8),url(folio_art/oxide-key.webp) center/190px;
+  border:1px solid #a09571;color:#fff0ce;border-radius:4px;box-shadow:inset 0 1px #eee0b64d,0 2px 2px #0b151c55;
+}
+#world #battle .battle-button.secondary {
+  background:linear-gradient(#42453bcc,#2c332bed),url(folio_art/oxide-key.webp) center/190px;color:#f2e5c8;
+}
+#world #battle .battle-button.reaction {
+  background:linear-gradient(#6c4b45cc,#483330e0),url(folio_art/oxide-key.webp) center/190px;
+}
+#world #battle .battle-button:is(:hover,:focus-visible):not(:disabled) {border-color:#e4ca88}
+#world #battle .battle-button:active:not(:disabled) {box-shadow:inset 0 2px 4px #171a14;transform:translateY(1px)}
+#world #battle .battle-button:disabled {opacity:.52}
+#world .battle .action-box :is(.battle-button,.equip-button):focus-visible {outline:2px solid #f1db96;outline-offset:1px}
+#world .battle .log-link,#world .battle .gear-item {border-color:#9b9879}
+#world .battle .trap-card.empty {color:#d9d6bf;background:#2d3d31a8;border:1px dashed #a9a084}
+#world .turn-clock {font-variant-numeric:tabular-nums}
+#world .chart-hud {background:#e1d6bf url(folio_art/dossier-leaf.webp) center/100% 100%;border-color:#98886a}
+#battle #watchChange {--watch-ink:#2c493a;--watch-metal:#c4ac76;--sail:#fff0cf}
+#battle #watchChange[data-side=theirs] {--watch-ink:#604238;--watch-metal:#bd8d77}
+#battle #watchChange[data-phase=reaction] {--watch-ink:#554540;--watch-metal:#d3b58d}
+#watchChange .relay-ribbon {
+  background:linear-gradient(105deg,color-mix(in srgb,var(--watch-ink) 79%,transparent),#172822a6),
+    url(folio_art/operations-cloth.webp) center/420px var(--watch-ink);
+  clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%);
+  box-shadow:inset 0 1px #e8dbb280,inset 0 -2px #211b0960;
+}
+#battle[data-handoff=turn] .surface::after {--wash:194,184,131}
+#battle[data-handoff=turn][data-watch=theirs] .surface::after {--wash:193,142,115}
+#world #torpedoTrack {
+  color:#2b392f;background:#dbd1b5 url(folio_art/ledger-white.webp) center/100% 100%;
+  border:1px solid #827658;border-radius:3px;scrollbar-color:#8f896d #c7bda0;
+}
+#world #torpedoTrack .torpedo-track-heading,
+#world #torpedoTrack .torpedo-track-heading span {color:#344838}
+#world #torpedoTrack .torpedo-track-heading i {border-color:#63795f}
+#world #torpedoTrack li {border-color:#a59879;border-left-color:#4a7256}
+#world #torpedoTrack li.inbound {color:#662c23;border-left-color:#a44935}
+#world #torpedoTrack li > small {color:#3d4638}
+
+/* Administrative overlays read like index cards, not additional game pieces. */
+#world .dialog:is(.account-dialog,.leave-dialog,.solo-settings,.fleet-summary,
+                  [data-overlay=history],[data-overlay=log],[data-overlay=chart]),#world .sound-panel {
+  color:#293b33;background:#eadfc4 url(folio_art/dossier-leaf.webp) center/100% 100%;
+  border:1px solid #928366;border-top:3px solid #546354;border-radius:3px 8px 4px 3px;
+  box-shadow:0 2px #c3b491,0 5px #6e674e,0 15px 39px #09221c5c;
+}
+#world .dialog:is(.account-dialog,.leave-dialog,.solo-settings,.fleet-summary,
+                  [data-overlay=history],[data-overlay=log],[data-overlay=chart]) h2 {color:#263e33}
+#world .account-file {background:#e9dfc6 url(folio_art/vessel-slip.webp) center/100% 100%;border-color:#aea082;color:#24382d}
+#world .account-file.active,#world .account-file:is(:hover,:focus-visible) {outline:2px solid #516d50;outline-offset:-2px}
+#world .solo-settings-fields label {background:#ede2cbaa;border-color:#ab9b77}
+#world .solo-settings-fields select,#world #home .fleet-wrap select {background-color:#e4d8b9;color:#20382c;border-color:#8b8466}
+#world .sound-panel input {accent-color:#496a4c}
+#world.home-mode .worldback {background:#18323e url(harbor-evening.webp) center/cover no-repeat}
+#home .landing-ink {background:linear-gradient(90deg,#102935aa,#16344078 35%,transparent 70%)}
+#home::after {content:none}
+#home .home-title h1 {color:#f5e9cf;text-shadow:0 2px 3px #10262bbb;filter:none}
+#home .home-title h1 em {color:#a9d9ce}
+#home .home-edition,#home .eng-title {color:#d2c49e}
+#home .home-edition i {background:#b69a64;box-shadow:10px 4px 0 -1px #78aaa1}
+#home .home-title > p {color:#efe7d5;font-size:clamp(14px,1vw,17px)}
+#home .fleet-label,#home .fleet-meta {color:#d5e1d9;font-size:12px}
+#home .fleet-meta {max-width:min(55ch,62vw);line-height:1.45}
+#world #home .fleet-wrap :is(.light-btn,select) {
+  background:linear-gradient(115deg,#294844ec,#233a37ed),url(folio_art/oxide-key.webp) center/190px #263e38;
+  color:#eee7cf;border:1px solid #8e9b86;box-shadow:inset 0 1px #bfcbb62b,0 1px 2px #101e2180;
+}
+#world #home .fleet-wrap select {color-scheme:dark}
+#world #home .fleet-wrap option {background:#263d39;color:#f3ebd6}
+#world #home .fleet-wrap :is(.light-btn,select):enabled:hover {border-color:#d7c69d}
+#world #home .fleet-wrap :is(.light-btn,select):disabled {color:#b5c1b7;background:#293a37;border-color:#616f68;opacity:1}
+#home .launch {
+  clip-path:none;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  width:clamp(156px,14vw,240px);gap:3px;padding:6px 33px 6px clamp(15px,1.6vw,25px);
+  white-space:nowrap;border:0;border-radius:9px;background:transparent;
+  box-shadow:none;filter:drop-shadow(0 2px 2px #26302569);line-height:1.1;
+}
+#home .launch::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  border:9px solid transparent;border-image:var(--launch-plate) 32 48 fill / 9px 13px stretch;
+}
+#home .launch.main {--launch-plate:url(folio_art/launch-solo.webp);color:#ffefd0;background:transparent;box-shadow:none}
+#home .launch.alt {--launch-plate:url(folio_art/launch-room.webp);color:#304234;background:transparent}
+#home .launch small {font-size:10px;font-weight:750;letter-spacing:.12em;opacity:1}
+#home .launch.alt small {color:#14271f}
+#home .launch i {top:50%;right:clamp(12px,1.2vw,20px);transform:translateY(-50%)}
+#home .launch:enabled:hover {filter:brightness(1.07) drop-shadow(0 3px 2px #2630256b);transform:translateY(-1px)}
+#home .launch:enabled:active {filter:brightness(.94);transform:translateY(1px)}
+#home .launch:disabled {transform:none;filter:saturate(.38);opacity:.79}
+#world #home :is(.launch,.light-btn,select):focus-visible {outline:2px solid #ffe1a1;outline-offset:3px}
+#world.home-mode .mast-tools :is(#rulesButton,#soundButton) {
+  color:#ebe3ca;background:linear-gradient(120deg,#2e4641ed,#253833ed),url(folio_art/oxide-key.webp) center/150px;
+  border:1px solid #90917b;
+}
+#world.home-mode .mast-tools button:enabled:hover {border-color:#e2c58c}
+#world.home-mode .mast-tools button:focus-visible {outline:2px solid #ffe1a1;outline-offset:3px}
+#world .bridge-notice {
+  position:absolute;top:clamp(54px,8vh,80px);left:50%;transform:translateX(-50%);z-index:45;
+  width:min(440px,calc(100% - 28px));box-sizing:border-box;display:grid;grid-template-columns:32px 1fr 28px;
+  align-items:center;gap:10px;padding:10px 12px;border:1px solid #ad8c58;border-left:5px solid #903e30;border-radius:4px 10px 5px 3px;
+  background:#eddfbf url(folio_art/dossier-leaf.webp) center/cover;color:#352d23;
+  box-shadow:0 3px 8px #10242659,inset 0 1px #f7efcf;text-align:left;font:550 13px/1.45 var(--duel-body);
+}
+#world .bridge-notice[hidden] {display:none}
+#world .dialog>.bridge-notice {position:relative;inset:auto;transform:none;max-width:100%;width:100%;margin-bottom:8px;flex:none}
+#world .bridge-notice>i {display:grid;place-items:center;width:29px;height:29px;border:2px solid #974635;border-radius:50%;color:#853f2f;font:800 21px/1 var(--duel-data)}
+#world .bridge-notice strong {color:#76362a;font:800 15px/1.4 var(--duel-body)}
+#world .bridge-notice p {margin:2px 0 0;font:inherit;color:inherit;overflow-wrap:anywhere}
+#world .bridge-notice button {width:27px;height:27px;padding:0;border:1px solid #9a886b;border-radius:4px;color:#4f4030;background:#ebdfc6;font:700 18px/1 var(--duel-body)}
+#world .bridge-notice button:focus-visible {outline:2px solid #794b27;outline-offset:2px}
+@media(max-aspect-ratio:1/1) and (min-width:620px) {
+  #home .hero-deck {right:4%;width:30vw;opacity:1}
+}

@@ -1,0 +1,115 @@
+{
+  "generator": "OpenAI ImageGen",
+  "assets": {
+    "rank-white": {
+      "source": "exec-53de299d-992b-45c5-99af-8e6503a44737.png",
+      "prompt": "Original game interface asset: one single tiny collectible naval rating pin for an archival paper-and-enamel 1940s naval card game. Front-on icon, bold readable at 20 pixels. Single rim and one primary nautical symbol. Saturated local color and a contrasting broad metal relief. Very shallow enamel depth, restrained printed imperfections, softly lit upper-left edge. No elaborate embroidery, epaulette, glitter, grain noise, sharp shadows, excessive engravings, type, letters, numerals, crest text or watermark. Center with sufficient transparent margin, square. Exactly one isolated object against transparent background. A polished ivory-grey enamel oval with a single thick raised dark horizontal mooring cleat at its heart: the cleat is an unmistakable low T-shaped bar with a sturdy foot, large enough to read as a single sign.",
+      "source_sha256": "a3ba6a83f1e5a0f2aaf34591809f7ad43f19d724563494dd6d0815b02ea8a90f",
+      "sha256": "925fbdcdedb177e16d7d5c5c8f0c6ea5330b936bf90d0a419580dd776169a736",
+      "size": [
+        144,
+        144
+      ]
+    },
+    "rank-green": {
+      "source": "exec-8fb38122-3675-41f2-81d5-4ba037ef6d15.png",
+      "prompt": "Original game interface asset: one single tiny collectible naval rating pin for an archival paper-and-enamel 1940s naval card game. Front-on icon, bold readable at 20 pixels. Single rim and one primary nautical symbol. Saturated local color and a contrasting broad metal relief. Very shallow enamel depth, restrained printed imperfections, softly lit upper-left edge. No elaborate embroidery, epaulette, glitter, grain noise, sharp shadows, excessive engravings, type, letters, numerals, crest text or watermark. Center with sufficient transparent margin, square. Exactly one isolated object against transparent background. An oval green enamel pennant pin with two stiff overlapping pennant tails on a single short ivory mast. Broad raised ivory flag flutters to the right. Create a bold ascendant nautical signal with a large distinct silhouette.",
+      "source_sha256": "3fbcfc799a0409ed2bca7bf4a8653da885eb9def34eba3e5c9d2081b07e2e95e",
+      "sha256": "9b9ecb2d108d92bee2aaaddf210affc6226ef976886be18afa7e2532c92c3007",
+      "size": [
+        144,
+        144
+      ]
+    },
+    "rank-blue": {
+      "source": "exec-e7bed450-f024-487b-b354-583d769b84f0.png",
+      "prompt": "Original game interface asset: one single tiny collectible naval rating pin for an archival paper-and-enamel 1940s naval card game. Front-on icon, bold readable at 20 pixels. Single rim and one primary nautical symbol. Saturated local color and a contrasting broad metal relief. Very shallow enamel depth, restrained printed imperfections, softly lit upper-left edge. No elaborate embroidery, epaulette, glitter, grain noise, sharp shadows, excessive engravings, type, letters, numerals, crest text or watermark. Center with sufficient transparent margin, square. Exactly one isolated object against transparent background. A compact sapphire blue naval enamel pin in the shape of a broad steering wheel with four thick ivory spokes and short bronze handgrips. Oversize the central blue hub. Negative spaces are few and very broad.",
+      "source_sha256": "acde138f9935060b77ba5f62d1897f66734502ec834efd3444e694ece8a609f9",
+      "sha256": "0f6dd5a0c03cd7ea331a0303b3c806fb58e5bcecf1bb615768c33dcd3ed85d88",
+      "size": [
+        144,
+        144
+      ]
+    },
+    "rank-purple": {
+      "source": "exec-af593cc7-4b06-4ba7-9de3-7f2bc79972c5.png",
+      "prompt": "Original game interface asset: one single tiny collectible naval rating pin for an archival paper-and-enamel 1940s naval card game. Front-on icon, bold readable at 20 pixels. Single rim and one primary nautical symbol. Saturated local color and a contrasting broad metal relief. Very shallow enamel depth, restrained printed imperfections, softly lit upper-left edge. No elaborate embroidery, epaulette, glitter, grain noise, sharp shadows, excessive engravings, type, letters, numerals, crest text or watermark. Center with sufficient transparent margin, square. Exactly one isolated object against transparent background. An amethyst purple enamel pin of a stylized naval compass spear, a broad asymmetrical four-point windrose in thick silver relief over a purple diamond field, with one contrasting small centre disk. Central gold-indigo facets and broad shapes.",
+      "source_sha256": "1559db640f688e8bd5df397cf72b9c21ccb6406053061f1db91fe1bffadcbdef",
+      "sha256": "4648bdf2fd32cc64111968ab6793feb492e8bc402c33ae6f9dfcb6ad5fd06de4",
+      "size": [
+        144,
+        144
+      ]
+    },
+    "rank-gold": {
+      "source": "exec-2f825bcd-da5f-4b30-8a0b-af94965cd57d.png",
+      "prompt": "Original game interface asset: one single tiny collectible naval rating pin for an archival paper-and-enamel 1940s naval card game. Front-on icon, bold readable at 20 pixels. Single rim and one primary nautical symbol. Saturated local color and a contrasting broad metal relief. Very shallow enamel depth, restrained printed imperfections, softly lit upper-left edge. No elaborate embroidery, epaulette, glitter, grain noise, sharp shadows, excessive engravings, type, letters, numerals, crest text or watermark. Center with sufficient transparent margin, square. Exactly one isolated object against transparent background. A substantial old-gold enamel anchor pin with two broad upturned flukes, a strong diagonal shaft and a large visible eye, embossed over a muted gold/cream field. Angular rounded shoulders. Recesses dark for clear contrast, no rope.",
+      "source_sha256": "5a05d5017013f8b5dc4604deae511f8313a85e1ef7d704804ac07ed7f3699fc9",
+      "sha256": "b6bdfaf47a64f4d471d36f31a08cfc171c6b571ec323f59c4cefa1a6960b98df",
+      "size": [
+        144,
+        144
+      ]
+    },
+    "rank-red": {
+      "source": "exec-e19ebb75-66af-410c-b21d-939bcbbab2b4.png",
+      "prompt": "Original game interface asset: one single tiny collectible naval rating pin for an archival paper-and-enamel 1940s naval card game. Front-on icon, bold readable at 20 pixels. Single rim and one primary nautical symbol. Saturated local color and a contrasting broad metal relief. Very shallow enamel depth, restrained printed imperfections, softly lit upper-left edge. No elaborate embroidery, epaulette, glitter, grain noise, sharp shadows, excessive engravings, type, letters, numerals, crest text or watermark. Center with sufficient transparent margin, square. Exactly one isolated object against transparent background. A deep vermilion enamel pin whose outer silhouette is a ship prow with two compact rising gilded wings. At its center is a single broad ivory compass point. Three clear large components, strong crimson centre, distinguished from a simple star or geometric stamp.",
+      "source_sha256": "e9268f4df78f2f008eac200046acff51865dfd97f506a6a848fc2b9048a8221b",
+      "sha256": "8b6c79afa4b5291ed1b660eeebff6b23464e288888af5ea5a4dfde2d5731fcfd",
+      "size": [
+        144,
+        144
+      ]
+    },
+    "division-crest": {
+      "source": "exec-9141d132-e0ce-426c-b3d0-a56641a67c2c.png",
+      "prompt": "Original naval card game emblem for an archival fleet duel. Two overlapping tilted playing cards in petrol enamel, the front card in warm ivory. Its center features a broad oxblood compass needle crossing a deep teal anchor in marquetry. Brass hairline along the outside. Compact shield-like silhouette reading clearly at 28px; the corners of the second card are discernible to the left, the anchor is cut into the front card. Strong harmonious logo shape, center stage. Hand-tooled naval instrument maker's enamel badge, subtle wear, saturated brass highlights, four or five large readable shapes. Straight-on view, square crop, generous alpha margin, no border enclosing the icon, no lettering, logo text, numerals, crossing weapons or external shadows.",
+      "source_sha256": "59f80f4618d51ce3a670e6b74ac66ab09ab14042fe4cd688c602bab92ab5910a",
+      "sha256": "1c468eee0fe047613401d9ffd84b6ca1f529ff5bf66a9fc6905140c1624804c1",
+      "size": [
+        256,
+        256
+      ]
+    }
+  },
+  "native_default_avatar": {
+    "file": "anchor-avatar.webp",
+    "build": "13699633",
+    "idx_sha256": "c33efcd812085b24b67f3b49ef6cd3a7aac3574f82227ff0775e626b106f1d72",
+    "gameparams_sha256": "132bef89be7b90a0ff0122bef9f656feec09b6b371b446e8ca4b829a474443a6",
+    "components": {
+      "PCNB001": 4293872560,
+      "PCNA001": 4293905328,
+      "PCNT001": 4293282736,
+      "PCNK001": 4293577648,
+      "PCNR001": 4293348272
+    },
+    "layers": [
+      {
+        "role": "background",
+        "path": "gui/dogTags/big/PCNA001/PCNT001.png",
+        "volume": "gui_0001.pkg",
+        "crc32": "007dbcdd",
+        "source_sha256": "37e9f7b4fa547210379eaaf9077117d94ec21ae78f39911a6bc9ab57a39ad8a6",
+        "tint": "#252525"
+      },
+      {
+        "role": "border",
+        "path": "gui/dogTags/big/PCNA001/border.png",
+        "volume": "gui_0001.pkg",
+        "crc32": "c5fc4070",
+        "source_sha256": "55d74670542259918ea0f76a9b91fd9086ee8ab68543d4a9959e29d6e207c86c",
+        "tint": "#282828"
+      },
+      {
+        "role": "symbol",
+        "path": "gui/dogTags/big/PCNB001.png",
+        "volume": "gui_0001.pkg",
+        "crc32": "215e34fb",
+        "source_sha256": "b7f3ff490db4c87de9ec5aa952413586616fa35b830a6b89b28355ec9c31f5b5",
+        "tint": null
+      }
+    ],
+    "output_sha256": "f830e4ae433566cc41f7c4819e18d2f0d693bd21bae24f62cdae53f3e0e3c4c7"
+  }
+}

@@ -1,0 +1,195 @@
+.duel-lane-index {
+  position:absolute;
+  left:2px;
+  top:100%;
+  margin-top:3px;
+  color:#b1ced6;
+  font:600 10px/1.25 var(--duel-body, sans-serif);
+  white-space:nowrap;
+  pointer-events:none;
+}
+.slot.empty .duel-lane-index { top:auto; bottom:6px; left:9px; }
+#battle .slot:has(.lane-choice),#battle .slot:has(.lane-watch) {
+  clip-path:none;
+  overflow:visible;
+}
+#battle .slot:has(.lane-choice.torpedo-aim) {
+  outline:1px dashed #d7c794ac;
+  outline-offset:2px;
+}
+#battle .slot:has(.torpedo-aim[aria-pressed="true"]) {
+  outline:2px solid #ffd880;
+  outline-offset:2px;
+}
+#battle .slot:has(.fleet-shift) {
+  outline:1px dashed #85d5d5;
+  outline-offset:2px;
+}
+.lane-choice {
+  position:absolute;
+  top:100%;
+  left:0;
+  z-index:2;
+  margin-top:4px;
+  display:flex;
+  gap:6px;
+  align-items:center;
+  width:100%;
+  padding:4px 7px;
+  border-radius:2px 7px 2px 2px;
+  border:1px solid #c7b682;
+  background:#203d47;
+  color:#f9e9b8;
+  font:700 11px/1.25 var(--duel-body, sans-serif);
+  text-align:left;
+  transition:background .15s ease,color .15s ease;
+}
+.lane-choice i {
+  width:8px;
+  height:8px;
+  border:1px solid currentColor;
+  transform:rotate(45deg);
+}
+.lane-choice b { margin-left:auto; font-weight:700; }
+.lane-choice.fleet-shift { border-color:#86cdd0; color:#c5f4ec; }
+.lane-choice:hover:not(:disabled) { color:#fff6d9; background:#476168; }
+.lane-choice[aria-pressed="true"] { color:#263b3d; background:#ecd69a; border-color:#ffe5a7; }
+.lane-choice[aria-pressed="true"] i { background:currentColor; }
+.lane-choice:focus-visible { outline:2px solid #fff8db; outline-offset:2px; }
+.lane-choice:disabled { opacity:.45; cursor:not-allowed; }
+.lane-watch {
+  position:absolute;
+  right:2px;
+  top:100%;
+  margin-top:2px;
+  border-radius:2px 6px 2px 2px;
+  padding:1px 5px;
+  background:#3b5046;
+  color:#def2c6;
+  white-space:nowrap;
+  font:650 10px/1.5 var(--duel-body, sans-serif);
+  pointer-events:none;
+}
+.lane-watch.inbound { background:#523831; color:#ffdcb9; }
+.lane-choice ~ .lane-watch { top:0; margin-top:-11px; right:5px; z-index:4; }
+.torpedo-aim-counter {
+  display:block;
+  margin:4px 0 8px;
+  padding:3px 6px;
+  border-inline-start:2px solid #d7c68b;
+  color:#fff0c1;
+  background:#1c3644;
+  font-size:11px;
+}
+#rightRail .torpedo-aim-brief {
+  padding:7px 8px;border:1px solid #b4a17c;border-radius:3px;color:#253c35;
+  background:linear-gradient(#f6efdb9c,#eddfbd82),url(folio_art/vessel-slip.webp) center/100% 100% #dfcfae;
+}
+#world .command-rail:has(.torpedo-aim-brief) {top:16px;width:218px;max-height:536px;overscroll-behavior:contain}
+#world.compact .command-rail:has(.torpedo-aim-brief) {width:176px}
+#world #rightRail .torpedo-sector-reach .aim-hull-detail td {
+  padding:1px 2px 4px;color:#214839;border-top:0;text-align:left;white-space:normal;overflow-wrap:anywhere;
+}
+#rightRail .torpedo-aim-brief header {display:flex;align-items:baseline;justify-content:space-between;gap:3px;font-size:14px}
+#rightRail .torpedo-aim-brief header span {color:#345246;font-size:11px}
+#world #battle .torpedo-aim-brief p {margin:4px 0 0;color:#334a3e;font:600 11px/1.45 var(--duel-body);overflow-wrap:anywhere}
+#world #battle .torpedo-aim-brief header+p {padding-top:4px;border-top:1px solid #988d6e}
+#battle .torpedo-unavailable {color:#d7ccbc;background:#32403ae6;padding:2px 5px;border-radius:2px}
+#world .torpedo-loadout {margin:5px 0;color:#2d443a;text-align:left}
+#world .torpedo-loadout ul {display:grid;gap:5px;margin:0;padding:0;list-style:none}
+#world .torpedo-loadout li {
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 7px;padding:4px 7px;
+  border-left:2px solid #6e826b;background:#c3c9a745;
+}
+#world .torpedo-loadout li > b {font:700 13px/1.4 var(--duel-body);color:#254435}
+#world .torpedo-loadout li > span {flex:0 0 100%;color:#394f44;font:500 12px/1.45 var(--duel-body)}
+#world .torpedo-loadout li > .torpedo-loaded {padding:0 4px;border:1px solid #6f8169;color:#344f38;font:650 10px/1.35 var(--duel-body)}
+#world .torpedo-loadout p {margin:4px 0 0;color:#394b3d;font:550 12px/1.45 var(--duel-body)}
+#world .gear-note .torpedo-loadout :is(li > span,p) {font-size:11px}
+#world .torpedo-switch {
+  display:block;min-height:28px;padding:4px 9px;border:1px solid #a99a70;border-radius:3px;
+  background:linear-gradient(#4058489c,#263c31c4),url(folio_art/oxide-key.webp) center/cover #34493c;
+  color:#fff1ce;text-align:center;font:700 12px/1.35 var(--duel-body);
+}
+#world .gear-item .torpedo-switch {grid-column:1/-1;border-width:1px 0 0;border-radius:0}
+#world .torpedo-switch:disabled {opacity:.68;cursor:default}
+#world .torpedo-switch:enabled:hover {border-color:#d8bf81;filter:brightness(1.18)}
+#world .torpedo-switch:enabled:active {box-shadow:inset 0 2px 4px #1c2e25}
+#world .torpedo-switch:focus-visible {outline:2px solid #d8aa4c;outline-offset:1px}
+.kit-ammo-switch {position:relative;display:inline-flex;vertical-align:middle}
+.kit-ammo-switch::after {content:"↔";position:absolute;right:0;bottom:-1px;padding:0 1px;background:#28443c;color:#f8e2ac;font:700 9px/1 sans-serif}
+#world .torpedo-switch .kit-ammo-switch {--kit-size:17px;margin-right:4px;vertical-align:middle}
+@media(min-width:840px){
+  #world .detail-large:has(.torpedo-loadout li + li) > .specimen {position:sticky;top:0}
+}
+#torpedoTrack {
+  position:absolute;
+  left:24px;
+  top:240px;
+  z-index:2;
+  width:177px;
+  max-height:109px;
+  padding:5px 7px;
+  overflow:auto;
+  scrollbar-width:thin;
+  border:1px solid #7a9c9a;
+  border-radius:3px 8px 3px 3px;
+  background:#162e3b;
+  color:#e2eeec;
+  font:600 11px/1.4 var(--duel-body, sans-serif);
+}
+#torpedoTrack[hidden] { display:none; }
+#battle:has(#torpedoTrack:not([hidden])) #briefLog { max-height:103px; overflow:hidden; }
+#battle:has(#torpedoTrack:not([hidden])) .brief-event {
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+#torpedoTrack .torpedo-track-heading {
+  display:flex;
+  gap:6px;
+  align-items:center;
+  margin-bottom:3px;
+  color:#e5eee7;
+}
+#torpedoTrack .torpedo-track-heading i {
+  width:12px;
+  height:7px;
+  border:1px solid #c9ddd3;
+  border-radius:60% 35% 35% 60%;
+}
+#torpedoTrack .torpedo-track-heading span { margin-left:auto; color:#b4d0c9; }
+#torpedoTrack ul { margin:0; padding:0; list-style:none; }
+#torpedoTrack li {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:0 4px;
+  padding:3px 0 3px 5px;
+  border-left:2px solid #93c6b0;
+  border-top:1px solid #2e4b55;
+}
+#torpedoTrack li.inbound { border-left-color:#e3a779; color:#ffe2c9; }
+#torpedoTrack li > b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#torpedoTrack li > small { grid-column:1/-1; color:#b7c9c7; line-height:1.4; }
+.compact #torpedoTrack { top:225px; left:6px; width:113px; max-height:120px; }
+.compact #torpedoTrack li { grid-template-columns:1fr; }
+#torpedoContact {
+  margin-top:4px;
+  padding:4px 6px;
+  border-inline-start:3px solid #f4d388;
+  background:#223d38;
+  color:#fff2cd;
+  font:600 13px/1.3 var(--duel-body,sans-serif);
+  pointer-events:none;
+}
+#torpedoContact[hidden] {display:none}
+#torpedoContact strong,#torpedoContact span {display:block}
+#torpedoContact strong {color:#ffdc8e}
+.compact #torpedoContact {
+  box-sizing:border-box;width:112px;padding:3px 4px;
+  font-size:clamp(13px,calc(12px / var(--screen)),17px);line-height:1.15;white-space:nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lane-choice { transition:none; }
+}

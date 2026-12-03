@@ -3,13 +3,15 @@ from collections import Counter
 from functools import lru_cache
 import math
 
-from PySide6.QtCore import QEvent, QEasingCurve, QPoint, QPointF, QRectF, Qt, QVariantAnimation, Signal
+from PySide6.QtCore import QEvent, QEasingCurve, QModelIndex, QPoint, QPointF, QRectF, Qt, QTimer, QVariantAnimation, Signal
 from PySide6.QtGui import QColor, QFont, QFontMetricsF, QImage, QLinearGradient, QPainter, QPainterPath, QPen, QPolygonF, QRadialGradient
-from PySide6.QtWidgets import QApplication, QDialog, QFileDialog, QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (QApplication, QComboBox, QCompleter, QDialog, QFileDialog, QFrame, QHBoxLayout, QLabel,
+                               QLineEdit, QPushButton, QVBoxLayout, QWidget)
 
+from ..career_rating import number
 from .naval_assets import default_naval_assets
 from . import academy_palette as tone
-from .career_rating_visuals import rating_accent, rating_halo, rating_ink
+from .career_rating_visuals import paint_battle_power_card, rating_accent, rating_halo, rating_ink
 from .dog_tag_visual import dog_tag_image, paint_dog_tag
 from .player_dossier_panel import REGIONS, count_text, percent, time_text
 from .statistics_visuals import CLASS_COLORS, CLASS_LABELS
@@ -32,6 +34,12 @@ DIMENSION_GRADES = (
     (0, 'F', '#A23F53'),
 )
 GRADE_SCALE = 'S ≥110　A ≥90　B ≥70　C ≥50　D ≥30　E ≥10　F <10'
+
+
+def player_display_name(profile):
+    nickname = profile.get('nickname') or '公开战绩'
+    tag = (profile.get('clan_tag') or '').strip()
+    return f'[{tag}] {nickname}' if tag else nickname
 
 
 def dimension_grade(value):
@@ -1062,11 +1070,18 @@ def _draw_snapshot_medal(painter, center, accent, group):
     painter.restore()
 
 
-def snapshot_card(profile, detail, signature='', *, background_enabled=True, achievement_ids=(), dog_tag_png=None):
+def _snapshot_ships(profile):
+    return {str(ship['ship_id']): ship for ship in profile.get('ships') or ()
+            if ship.get('ship_id') is not None and number(ship.get('battles')) and ship['battles'] > 0}
+
+
+def snapshot_card(profile, detail, signature='', *, background_enabled=True, achievement_ids=(), dog_tag_png=None,
+                  ace_ship_id=None):
+    from ..f1_ratings.achievement_catalog import canonical_achievement_id
     from .achievement_gallery import earned_achievements
     from .achievement_rarity import rarity_style
 
-    selected = set(achievement_ids)
+    selected = {canonical_achievement_id(identifier) for identifier in achievement_ids}
     medals = [entry for entry in earned_achievements(detail) if entry['id'] in selected]
     medal_rows = (len(medals) + 2) // 3
     footer_y = 624 + (42 + 76 * medal_rows if medals else 0)
@@ -1135,7 +1150,7 @@ def snapshot_card(profile, detail, signature='', *, background_enabled=True, ach
             p.fillPath(letters,QColor(color))
             p.restore()
         line(48, 20, 770, 30, f"{REGIONS.get(profile.get('region'),'')}  /  随机战  /  {time_text(profile.get('timestamp'))}", 19, tone.MUTED)
-        nickname = profile.get('nickname') or '公开战绩'
+        nickname = player_display_name(profile)
         styles = '  /  '.join(str(i[0]) for i in (detail.get('styles') or ())[:3])
         line(47, 50 if styles else 56, 744, 50 if styles else 65, nickname, 46, tone.INK,
              role='display' if str(nickname).isascii() else 'heading',minimum=24)
@@ -1149,12 +1164,17 @@ def snapshot_card(profile, detail, signature='', *, background_enabled=True, ach
                 ('场次', count_text(stats.get('battles'))), ('胜率', percent(stats.get('win_rate'))))):
             x = 48 + i*253
             tile = QRectF(x-3,155,244,98)
-            paint_layered_panel(p, tile, accent=tone.PINK if i == 3 else tone.BLUE, cut=14)
+            value_width = 142 if i == 0 else 207
+            if i == 0:
+                paint_battle_power_card(p,tile,text_right=x+14+value_width,material=background_enabled)
+            else:
+                paint_layered_panel(p, tile, accent=tone.PINK if i == 3 else tone.BLUE, cut=14)
             tile_accent = accent if i < 2 and value != '—' else None
             line(x+15,165,208,27,name,18,tone.MUTED)
-            line(x+14,194,207,43,value,43,rating_ink(tile_accent) if i < 2 else tone.INK,
+            line(x+14,194,value_width,43,value,43,rating_ink(tile_accent) if i < 2 else tone.INK,
                  role='number',minimum=20,halo=rating_halo(tile_accent) if tile_accent is not None else None)
-        ace = profile.get('ace_ship') or {}
+        selected_ship = _snapshot_ships(profile).get(str(ace_ship_id)) if ace_ship_id is not None else None
+        ace = selected_ship or profile.get('ace_ship') or {}
         paint_layered_panel(p,QRectF(44,261,394,351),accent=tone.PINK,cut=22)
         line(64,274,270,24,'本命舰',17,tone.MUTED)
         line(64,300,329,43,ace.get('name') or '资料不足',34,role='heading')
@@ -1235,6 +1255,27 @@ class SnapshotCardDialog(QDialog):
         self.signature.setAccessibleName('名片签名')
         self.signature.setPlaceholderText('选填，最多 30 字')
         self.signature.setMaxLength(30)
+        self.ship_choice = QComboBox()
+        self.ship_choice.setAccessibleName('选择名片本命舰')
+        self.ship_choice.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.ship_choice.setMinimumContentsLength(10)
+        self.ship_choice.addItem('自动选择', None)
+        fleet = _snapshot_ships(profile)
+        for ship_id, ship in sorted(fleet.items(), key=lambda entry: (-entry[1]['battles'], entry[0])):
+            title = f"{ship.get('name') or ship_id} · {count_text(ship['battles'])} 场"
+            self.ship_choice.addItem(title, ship_id)
+            self.ship_choice.setItemData(self.ship_choice.count()-1, title, Qt.ItemDataRole.ToolTipRole)
+        self.ship_choice.setEnabled(bool(fleet))
+        if fleet:
+            self.ship_choice.setEditable(True)
+            self.ship_choice.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+            completion = self.ship_choice.completer()
+            completion.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
+            completion.setFilterMode(Qt.MatchFlag.MatchContains)
+            completion.activated[QModelIndex].connect(self._select_completed_ship)
+            self.ship_choice.lineEdit().setPlaceholderText('输入舰名搜索')
+            self.ship_choice.lineEdit().editingFinished.connect(
+                lambda: QTimer.singleShot(0, self, self._finish_ship_search))
         self.achievements = QListWidget()
         self.achievements.setAccessibleName('勾选要在名片上展示的成就')
         self.achievements.setAlternatingRowColors(True)
@@ -1260,6 +1301,11 @@ class SnapshotCardDialog(QDialog):
         options.setMaximumWidth(232)
         settings = QVBoxLayout(options)
         settings.setContentsMargins(4, 2, 0, 0)
+        ship_label = plain_label('本命舰')
+        ship_label.setBuddy(self.ship_choice)
+        settings.addWidget(ship_label)
+        settings.addWidget(self.ship_choice)
+        settings.addSpacing(9)
         signature_label = plain_label('名片签名')
         signature_label.setBuddy(self.signature)
         settings.addWidget(signature_label)
@@ -1286,9 +1332,19 @@ class SnapshotCardDialog(QDialog):
         box.addLayout(actions)
         screen_area = self.screen().availableGeometry()
         self.resize(min(1040, screen_area.width()-32), min(648, screen_area.height()-48))
+        self.ship_choice.currentIndexChanged.connect(self.refresh)
         self.signature.textChanged.connect(self.refresh)
         self.achievements.itemChanged.connect(self.refresh)
         self.refresh()
+
+    def _select_completed_ship(self, result):
+        index = self.ship_choice.findData(result.data(Qt.ItemDataRole.UserRole))
+        if index >= 0:
+            self.ship_choice.setCurrentIndex(index)
+
+    def _finish_ship_search(self):
+        current = self.ship_choice.currentIndex()
+        self.ship_choice.setEditText(self.ship_choice.itemText(max(0, current)))
 
     def refresh(self):
         selected = [item.data(Qt.ItemDataRole.UserRole) for i in range(self.achievements.count())
@@ -1298,7 +1354,8 @@ class SnapshotCardDialog(QDialog):
         preferences = getattr(parent.window() if parent is not None else self, 'client_preferences', {})
         self.image = snapshot_card(self.profile, self.detail, self.signature.text(),
                                    background_enabled=preferences.get('background_enabled', True),
-                                   achievement_ids=selected, dog_tag_png=self._dog_tag)
+                                   achievement_ids=selected, dog_tag_png=self._dog_tag,
+                                   ace_ship_id=self.ship_choice.currentData())
         self.notice.clear()
         self._fit_preview()
 

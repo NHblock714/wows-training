@@ -1,6 +1,6 @@
 """Startup page for importing and reviewing World of Warships recordings."""
 from PySide6.QtCore import QEasingCurve, QPointF, QRectF, QSize, QTimer, Qt, QUrl, QVariantAnimation, Signal
-from PySide6.QtGui import QColor, QDesktopServices, QFont, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap, QPolygonF
+from PySide6.QtGui import QBrush, QColor, QDesktopServices, QFont, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap, QPolygonF, QTransform
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
 from . import academy_palette as palette
@@ -11,6 +11,7 @@ from .naval_assets import default_naval_assets
 from .naval_widgets import _visible_image_rect
 from .navigation import QUERY_PAGE, REVIEW_PAGE
 from .presentation_fonts import load_presentation_fonts
+from .ui_materials import ui_material
 
 
 SHORTCUTS = (
@@ -20,13 +21,20 @@ SHORTCUTS = (
     (3, "报告工作台", "编辑并导出报告"),
 )
 
-_SHORTCUT_INK = {0: '#276CB7', REVIEW_PAGE: '#087897', QUERY_PAGE: '#4E63A6', 3: '#755BA6'}
+_SHORTCUT_INK = {0: '#345776', REVIEW_PAGE: '#2B6D68', QUERY_PAGE: '#544E73', 3: '#896334'}
 
 
 def _cover(image, rect, horizontal=.62):
     scale = max(rect.width()/image.width(), rect.height()/image.height())
     width, height = rect.width()/scale, rect.height()/scale
     return QRectF((image.width()-width)*horizontal, (image.height()-height)*.44, width, height)
+
+
+def _material_brush(key, scale):
+    texture = ui_material(key)
+    brush = QBrush(texture) if not texture.isNull() else QBrush()
+    brush.setTransform(QTransform.fromScale(scale, scale))
+    return brush
 
 
 class _HarborHero(QWidget):
@@ -47,6 +55,8 @@ class _HarborHero(QWidget):
         self._entrance.setEndValue(1.)
         self._entrance.valueChanged.connect(self._set_reveal)
         self._image = None
+        self._paper = _material_brush('chart-linen', .62)
+        self._metal = _material_brush('brushed-nickel', .45)
         self._wide_scene = False
         assets = default_naval_assets()
         for key in ("harbor-home", "harbor-account"):
@@ -128,7 +138,7 @@ class _HarborHero(QWidget):
             painter.fillPath(panel_path(bounds.translated(3, 4), 36), QColor(24, 65, 109, 42))
             painter.setClipPath(frame)
             base = QLinearGradient(bounds.topLeft(), bounds.bottomRight())
-            for stop, color in ((0, "#F8FCFF"), (.40, "#E4F1FD"), (.78, "#BDD5F5"), (1, "#B3B8E4")):
+            for stop, color in ((0, "#FBF6E9"), (.40, "#E9E5D6"), (.78, "#BACACB"), (1, "#A1ADBC")):
                 base.setColorAt(stop, QColor(color))
             painter.fillRect(bounds, base)
             if self._background_enabled:
@@ -137,16 +147,41 @@ class _HarborHero(QWidget):
                 else:
                     self._paint_scene(painter, bounds)
                     self._paint_facets(painter, bounds)
+                self._paint_chart_stock(painter, bounds)
                 self._paint_glass_corners(painter, bounds)
             painter.setClipping(False)
-            painter.setPen(QPen(QColor("#9BBBE0"), 1.1))
+            painter.setPen(QPen(QColor("#887C68"), 1.25))
             painter.setBrush(Qt.BrushStyle.NoBrush)
             painter.drawPath(frame)
             rail = QRectF(bounds.left()+13, bounds.top()+2, 65, 3)
-            painter.fillRect(rail, QColor(palette.BLUE))
-            painter.fillRect(rail.translated(70, 0).adjusted(0, 0, -49, 0), QColor(palette.PINK))
+            painter.fillRect(rail, QColor('#526876'))
+            painter.fillRect(rail.translated(70, 0).adjusted(0, 0, -49, 0), QColor('#B0915E'))
         finally:
             painter.end()
+
+    def _paint_chart_stock(self, painter, bounds):
+        # A translucent sheet protects the copy while leaving the harbor
+        # photograph visible through its trailing edge.
+        path = QPainterPath()
+        top = QPointF(bounds.left()+bounds.width()*.565, bounds.top())
+        bottom = QPointF(bounds.left()+bounds.width()*.475, bounds.bottom())
+        path.addPolygon(QPolygonF([bounds.topLeft(), top, bottom, bounds.bottomLeft()]))
+        path.closeSubpath()
+        wash = QLinearGradient(bounds.topLeft(), top)
+        wash.setColorAt(0, QColor(251, 245, 227, 151))
+        wash.setColorAt(.72, QColor(245, 239, 222, 93))
+        wash.setColorAt(1, QColor(248, 242, 223, 18))
+        painter.fillPath(path, wash)
+        painter.save()
+        painter.setOpacity(.20)
+        painter.fillPath(path, self._paper)
+        painter.restore()
+        painter.setPen(QPen(QColor(249, 243, 222, 110), 1))
+        painter.drawLine(top, bottom)
+        painter.setPen(QPen(QColor(85, 98, 99, 68), 1))
+        painter.drawLine(top+QPointF(2, 0), bottom+QPointF(2, 0))
+        painter.fillRect(QRectF(bounds.left()+9, bounds.top()+20, 1, max(1., bounds.height()-45)),
+                         QColor(102, 103, 90, 74))
 
     def _paint_glass_corners(self, painter, bounds):
         # The foreground glass floats above the fixed harbor photograph. Only
@@ -166,17 +201,21 @@ class _HarborHero(QWidget):
         pane.lineTo(-249, 25)
         pane.closeSubpath()
         glass = QLinearGradient(-260, 0, 0, 60)
-        glass.setColorAt(0, QColor(228, 248, 255, 24))
-        glass.setColorAt(.65, QColor(241, 252, 255, 105))
-        glass.setColorAt(1, QColor(99, 183, 227, 85))
+        glass.setColorAt(0, QColor(232, 224, 198, 51))
+        glass.setColorAt(.65, QColor(253, 245, 218, 159))
+        glass.setColorAt(1, QColor(133, 134, 127, 139))
         painter.fillPath(pane, glass)
+        painter.save()
+        painter.setOpacity(.32)
+        painter.fillPath(pane, self._metal)
+        painter.restore()
         outline = QPolygonF([QPointF(-249,25), QPointF(-110,25), QPointF(-83,52),
                              QPointF(-29,52), QPointF(-4,77)])
         painter.setPen(QPen(QColor(238, 253, 255, 201), 1.35))
         painter.drawPolyline(outline)
         painter.setPen(QPen(QColor(62, 126, 187, 125), 1))
         painter.drawPolyline(outline.translated(1, 3))
-        painter.setPen(QPen(QColor(109, 226, 250, 204), 2.2))
+        painter.setPen(QPen(QColor(236, 196, 128, 220), 2.2))
         painter.drawLine(QPointF(-79, 49), QPointF(-38, 49))
         # Registration ticks are engraved inside the glass and move with its lip.
         painter.setPen(QPen(QColor(53, 110, 156, 119), .9))
@@ -194,11 +233,11 @@ class _HarborHero(QWidget):
         lip = QPolygonF([QPointF(0,-58), QPointF(47,-11), QPointF(177,-11),
                          QPointF(185,-19), QPointF(270,-19), QPointF(289,0), QPointF(0,0)])
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(QColor(224, 245, 255, 110))
+        painter.setBrush(QColor(244, 233, 206, 170))
         painter.drawPolygon(lip)
         painter.setPen(QPen(QColor(79, 148, 194, 122), 1))
         painter.drawPolyline(lip.mid(0, 5))
-        painter.setPen(QPen(QColor(36, 115, 176, 125), 1.6))
+        painter.setPen(QPen(QColor(123, 93, 57, 150), 1.6))
         for i in range(6):
             x = 52 + i * 5
             painter.drawLine(QPointF(x,-5), QPointF(x+4,-9))
@@ -210,10 +249,10 @@ class _HarborHero(QWidget):
     def _paint_wide_scene(self, painter, bounds):
         painter.drawImage(bounds, self._image, _cover(self._image, bounds, horizontal=.68))
         clarity = QLinearGradient(bounds.left(), 0, bounds.right(), 0)
-        clarity.setColorAt(0, QColor(241, 249, 255, 180))
-        clarity.setColorAt(.33, QColor(234, 244, 255, 130))
-        clarity.setColorAt(.49, QColor(223, 235, 253, 83))
-        clarity.setColorAt(.65, QColor(213, 231, 255, 0))
+        clarity.setColorAt(0, QColor(245, 242, 230, 162))
+        clarity.setColorAt(.33, QColor(238, 238, 225, 108))
+        clarity.setColorAt(.49, QColor(218, 229, 223, 56))
+        clarity.setColorAt(.65, QColor(209, 223, 226, 0))
         painter.fillRect(bounds, clarity)
 
     def _paint_scene(self, painter, bounds):
@@ -278,6 +317,8 @@ class _HomeShortcut(QPushButton):
         self._hint = hint
         self._accent = QColor(_SHORTCUT_INK[page])
         self._background_enabled = True
+        self._paper = _material_brush('chart-linen', .6)
+        self._metal = _material_brush('brushed-nickel', .4)
         self._icon = navigation_icon(page, 26).pixmap(QSize(26, 26), 2.)
         with QPainter(self._icon) as painter:
             painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceIn)
@@ -302,14 +343,19 @@ class _HomeShortcut(QPushButton):
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
             face = panel_path(box, 13)
             painter.fillPath(panel_path(box.translated(2, 3), 13), QColor(31,82,141,36))
-            painter.fillPath(face, QColor("#DDEFFC" if self.underMouse() else "#EDF4FB"))
+            painter.fillPath(face, QColor("#F6F1DF" if self.underMouse() else "#EAE9DD"))
             painter.setBrush(Qt.BrushStyle.NoBrush)
-            painter.setPen(QPen(QColor(palette.PINK if self.hasFocus() else "#AFC9E0"),1.2))
+            painter.setPen(QPen(QColor('#8B5E27' if self.hasFocus() else "#9DA8A4"),1.2))
             painter.drawPath(face)
-            painter.fillRect(QRectF(box.x()+12, box.y()+2, 30, 2), QColor(palette.BLUE))
+            painter.fillRect(QRectF(box.x()+12, box.y()+2, 30, 2), self._accent)
             self.paint_card_content(painter, box, float(self.underMouse()))
 
     def paint_card_content(self, painter, box, hover):
+        if self._background_enabled:
+            painter.save()
+            painter.setOpacity(.23)
+            painter.fillPath(panel_path(box.adjusted(2, 2, -2, -2), 10), self._paper)
+            painter.restore()
         center_y = box.center().y()
         compact = box.width() < 180
         badge_size = 32 if compact else 36
@@ -320,10 +366,14 @@ class _HomeShortcut(QPushButton):
             tint.setAlpha(round(37 + 16*hover))
             painter.fillPath(stamp.translated(0, 1.5), tint)
             enamel = QLinearGradient(badge.topLeft(), badge.bottomRight())
-            enamel.setColorAt(0, QColor(247, 254, 255, 250))
-            enamel.setColorAt(.54, QColor(224, 241, 249, 252))
-            enamel.setColorAt(1, QColor(190, 214, 236, 246))
+            enamel.setColorAt(0, QColor('#FFF8E6'))
+            enamel.setColorAt(.54, QColor('#E4E6DA'))
+            enamel.setColorAt(1, QColor('#B9BFB9'))
             painter.fillPath(stamp, enamel)
+            painter.save()
+            painter.setOpacity(.29)
+            painter.fillPath(stamp, self._metal)
+            painter.restore()
             painter.setPen(QPen(QColor(255, 255, 255, 220), 1))
             painter.drawLine(badge.topLeft()+QPointF(5, 2), badge.topRight()+QPointF(-9, 2))
             # A small slanted index on the shoulder follows the card's existing hover.
@@ -363,7 +413,7 @@ class _HomeShortcut(QPushButton):
         font.setPixelSize(body)
         font.setWeight(QFont.Weight.Normal)
         painter.setFont(font)
-        painter.setPen(QColor("#345B83"))
+        painter.setPen(QColor("#495B67"))
         hint = painter.fontMetrics().elidedText(self._hint,Qt.TextElideMode.ElideRight,int(width))
         painter.drawText(QRectF(x,center_y+2,width,22),flags,hint)
 
@@ -444,6 +494,7 @@ class HomePanel(QWidget):
 
     def set_background_enabled(self, enabled):
         self._background_enabled = bool(enabled)
+        self.hero.set_background_enabled(self._background_enabled)
         for shortcut in self.shortcuts.values():
             shortcut._background_enabled = self._background_enabled
             shortcut.update()
@@ -467,8 +518,8 @@ class HomePanel(QWidget):
         with QPainter(self) as painter:
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
             for origin, direction, end, ink in (
-                (24., 1., credit.left()-18, '#419AC8'),
-                (self.width()-24., -1., credit.right()+18, '#8983C1'),
+                (24., 1., credit.left()-18, '#657F88'),
+                (self.width()-24., -1., credit.right()+18, '#A78A5D'),
             ):
                 length = (end-origin) * direction
                 if length < 84:

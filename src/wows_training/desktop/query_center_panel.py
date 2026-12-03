@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QDialog, QHBoxLayou
     QFrame, QGridLayout, QLineEdit, QProgressBar, QPushButton, QScrollArea, QSpinBox, QStackedWidget, QTabWidget, QTableWidget,
     QTableWidgetItem, QVBoxLayout, QWidget)
 
+from .instruction_label import InstructionLabel
 from ..career_rating import metrics, project_ships
 from ..dog_tags import fetch_dog_tag
 from ..query_center import QueryCenter, player_target
@@ -16,14 +17,16 @@ from .fleet_shell import FleetPageHeader
 from .motion import motion_enabled, subscribe_motion
 from .multiview_panel import RecordingJob
 from .player_dossier_panel import CLASS_NAMES, MODES, REGIONS, count_text, percent, query_status, time_text
-from .query_visuals import CareerDistribution, RadarFocusOverlay, RatingRadar, SnapshotCardDialog, axis_title, plain_label
-from .career_rating_visuals import RatingMetricCard, install_rating_delegate, style_rating_item
+from .query_visuals import (CareerDistribution, RadarFocusOverlay, RatingRadar, SnapshotCardDialog, axis_title,
+                            plain_label, player_display_name)
+from .career_rating_visuals import BattlePowerCard, RatingMetricCard, install_rating_delegate, style_rating_item
 from .statistics_visuals import MetricCard
 from .layered_panel import LayeredPanel
 from . import academy_palette as tone
 from .ui_components import Disclosure
 from .account_exhibit import AccountExhibit, CareerInstrumentRow, ConstellationBackdrop, InteractiveDonut
 from .achievement_gallery import AchievementGallery, ShipCollectionSummary
+from .achievement_rarity import rarity_style
 from .clan_summary import ClanSummary
 from .hidden_career_card import HiddenCareerCard
 from .dog_tag_visual import compose_dog_tag_png, dog_tag_image
@@ -39,7 +42,7 @@ METRICS = (('battles','场次'),('win_rate','胜率'),('avg_damage','场均伤�
     ('avg_dropped_capture_points','场均防御'),('survival_rate','存活率'))
 PERCENTAGES = {'win_rate','survival_rate','main_battery_hit_rate','torpedo_hit_rate'}
 DECIMALS = {'avg_frags','kd_ratio','avg_planes_killed','avg_capture_points','avg_dropped_capture_points'}
-SORTS = (('ship_battle_power','战力'),('battles','场次'),('avg_damage','场均伤害'),('win_rate','胜率'),
+SORTS = (('ship_battle_power','战力'),('card_rarity','X级舰卡'),('battles','场次'),('avg_damage','场均伤害'),('win_rate','胜率'),
          ('avg_xp','场均经验'),('avg_frags','场均击沉'))
 NATIONS = {'USA':'美国','France':'法国','UK':'英国','Germany':'德国','Japan':'日本','Italy':'意大利',
            'Russia':'苏联','Europe':'欧洲','Pan_Asia':'泛亚','Pan_America':'泛美','Netherlands':'荷兰',
@@ -48,6 +51,7 @@ MEMBER_STATUS = {'ok':'公开','unknown':'资料未知','private':'隐藏','no_b
                  'not_fetched':'未载入','no_matches':'范围内无场次','error':'查询失败'}
 GRADE_BANDS = ((100,'S','#805611'),(70,'A','#783C94'),(40,'B','#215C94'),
                (10,'C','#276644'),(0,'D','#A23550'))
+CARD_LABELS = {'白':'普通', '绿':'罕见', '蓝':'稀有', '紫':'史诗', '金':'传奇', '红':'神话'}
 _MEMBER_PROGRESS = re.compile(r'^(?:读取|整理)成员船仓 ([0-9]+)/([0-9]+)(?: · .*)?$')
 
 
@@ -68,6 +72,35 @@ def value_text(key, value):
     if key in DECIMALS:
         return f'{value:.2f}'
     return count_text(value)
+
+
+def _card_grade_text(card):
+    if not card:
+        return '—'
+    grade = card.get('rarity')
+    return f'{grade} · {CARD_LABELS[grade]}' if grade in CARD_LABELS else '待核验'
+
+
+def _style_card_grade(item, card):
+    if not card:
+        return
+    grade = card.get('rarity')
+    lines = []
+    if grade in CARD_LABELS:
+        item.setForeground(QColor(rarity_style(CARD_LABELS[grade]).ink))
+        lines.append(f"卡面修正　攻击 +{card['attack_bonus']}　耐久 +{card['health_bonus']}")
+    base = card.get('base_rarity')
+    lines.append(f'场次加权战力档　{base}' if base else '场次加权战力档　资料不足')
+    status = card.get('rank_status')
+    if status == 'confirmed':
+        lines.append(f"同服同舰随机战 PR 榜　第 {card['rank']} 名")
+    elif status == 'outside':
+        lines.append('同服同舰随机战 PR 榜　已核验前十名单，榜内未见该账号')
+    else:
+        lines.append('同服同舰随机战 PR 榜　前十资格待核验')
+    if date := card.get('observed_on'):
+        lines.append(f'榜单观测日期　{date}')
+    item.setToolTip('\n'.join(lines))
 
 
 def combo(entries=()):
@@ -253,7 +286,7 @@ class QueryCenterPanel(QWidget):
         actions.addWidget(self.shared_mode)
         actions.addWidget(button('关闭共享战绩', self._clear_shared_profile))
         view.addLayout(actions)
-        self.shared_note = plain_label()
+        self.shared_note = InstructionLabel(terms=('仅在本次查看中显示', '创建于', '已记录'))
         self.shared_note.setWordWrap(True)
         view.addWidget(self.shared_note)
         tabs = QTabWidget()
@@ -279,7 +312,8 @@ class QueryCenterPanel(QWidget):
         dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         dialog.resize(500, 160)
         layout = QVBoxLayout(dialog)
-        label = plain_label('粘贴该玩家从官网「仅通过链接开放」设置中复制的查看链接。')
+        label = InstructionLabel('粘贴该玩家从官网「仅通过链接开放」设置中复制的查看链接。',
+                                 terms=('仅通过链接开放', '查看链接'))
         label.setWordWrap(True)
         layout.addWidget(label)
         link_field = QLineEdit(dialog)
@@ -407,10 +441,14 @@ class QueryCenterPanel(QWidget):
         self.tabs.addTab(scroller,'总览')
         kpis = QHBoxLayout()
         self.account_metrics = {}
-        for key, title in (('pr','随机战 PR'),('power','综合战力'),('battles','随机战场次'),('wins','随机战胜率')):
-            metric = RatingMetricCard(title, power=key=='power') if key in ('pr','power') else MetricCard(title)
-            metric.layout().setContentsMargins(15, 7, 24, 8)
-            kpis.addWidget(metric, 6 if key=='power' else 5)
+        for key, title in (('power','综合战力'),('pr','随机战 PR'),('battles','随机战场次'),('wins','随机战胜率')):
+            if key == 'power':
+                metric = BattlePowerCard(title)
+                kpis.addWidget(metric, 6)
+            else:
+                metric = RatingMetricCard(title) if key == 'pr' else MetricCard(title)
+                metric.layout().setContentsMargins(15, 7, 24, 8)
+                kpis.addWidget(metric, 5)
             self.account_metrics[key] = metric
         self.constellation = ConstellationBackdrop()
         exhibit_box = QVBoxLayout(self.constellation)
@@ -464,7 +502,7 @@ class QueryCenterPanel(QWidget):
         modes_page, mode_box = form()
         self.mode = combo(MODES.items()); self.mode.currentIndexChanged.connect(self._modes)
         mode_box.addWidget(self.mode)
-        self.mode_note = plain_label()
+        self.mode_note = InstructionLabel(terms=('当前快照', '该模式', '暂无战绩', '隐私'))
         mode_box.addWidget(self.mode_note)
         self.mode_stats = table(['战绩指标','当前模式']); mode_box.addWidget(self.mode_stats,1)
         self.tabs.addTab(modes_page,'模式表现')
@@ -485,10 +523,10 @@ class QueryCenterPanel(QWidget):
         self.distribution = CareerDistribution(); ships_box.addWidget(self.distribution)
         self.ranking_note = plain_label(); ships_box.addWidget(self.ranking_note)
         self.ranking_note.hide()
-        self.ship_table = table(['舰船','舰种','等级','场次','胜率','场均伤害','场均经验','场均击沉','生存率','PR','战力'])
-        install_rating_delegate(self.ship_table, 9, 10)
+        self.ship_table = table(['舰船','X级舰卡','舰种','等级','场次','胜率','场均伤害','场均经验','场均击沉','生存率','PR','战力'])
+        install_rating_delegate(self.ship_table, 10, 11)
         self.ship_table.setMinimumHeight(110)
-        for column, width in enumerate((122, 58, 46, 54, 58, 80, 72, 72, 63, 94, 90)):
+        for column, width in enumerate((122, 88, 58, 46, 54, 58, 80, 72, 72, 63, 94, 90)):
             self.ship_table.setColumnWidth(column, width)
         ships_box.addWidget(self.ship_table,1)
         peer_row = QHBoxLayout()
@@ -818,7 +856,12 @@ class QueryCenterPanel(QWidget):
             profile = self.career.profile(region, identifier)
             if force or query_missing and not profile.get('snapshot_id'):
                 profile = self.career.refresh(region, identifier, 'pvp', cancel, progress, include_achievements=True,
-                                              include_all_fleets=True, record_failures=False, include_numbers_rankings=force)
+                                              include_all_fleets=True, record_failures=False, include_numbers_rankings=True,
+                                              include_clan=True)
+            elif (query_missing and profile.get('account_status') == 'ok'
+                  and profile.get('clan_status') in ('not_fetched', 'error') and self.career.settings()['enabled']):
+                progress('读取公开公会信息…')
+                profile = self.career.load_clan_for_profile(profile, cancel)
             if profile.get('status') not in ('ok', 'partial', 'no_battles', 'unsupported'):
                 return profile, None
             png = self._load_player_dog_tag(region, identifier, cancel, progress, force=force,
@@ -903,7 +946,7 @@ class QueryCenterPanel(QWidget):
         for widget in (self.over_tier,self.ship_tier):
             repopulate(widget,[(None,'全部等级'),*((t,f'T{t}') for t in tiers)])
         repopulate(self.nation,[(None,'全部国家'),*((n,NATIONS.get(n,n)) for n in nations)])
-        self.player_heading.setText(f"{profile['nickname']}  ·  {REGIONS[profile['region']]}")
+        self.player_heading.setText(f"{player_display_name(profile)}  ·  {REGIONS[profile['region']]}")
         self._show_player_dog_tag()
         self._loading = False
         self._overview(); self._modes(); self._ship_rows()
@@ -963,7 +1006,8 @@ class QueryCenterPanel(QWidget):
         if self._loading or not self.profile:
             return
         self.radar_focus.reset()
-        from ..f1_ratings.personal_rating import ACHIEVEMENT_POWER_BONUSES, ACHIEVEMENT_POWER_CAP, SHIP_POOL_POWER_CAP
+        from ..f1_ratings.personal_rating import (ACHIEVEMENT_POWER_BONUSES, ACHIEVEMENT_POWER_CAP,
+                                                MYTHIC_ACHIEVEMENT_RARITY, SHIP_POOL_POWER_CAP)
         from ..query_ratings import player_ratings
         profile = self.profile
         self.detail = player_ratings(self.career, profile, species=self.over_class.currentData(),
@@ -977,9 +1021,12 @@ class QueryCenterPanel(QWidget):
         self.account_metrics['power'].set_rating(self.detail['power'], pr)
         self.account_metrics['battles'].set_value(count_text(stats.get('battles')))
         self.account_metrics['wins'].set_value(percent(stats.get('win_rate')))
-        rates = ' · '.join(f'{grade} +{bonus * 100:g}%' for grade, bonus in ACHIEVEMENT_POWER_BONUSES.items())
+        rates = ' · '.join(f'{grade} +{bonus * 100:g}%' for grade, bonus in ACHIEVEMENT_POWER_BONUSES.items()
+                           if grade != MYTHIC_ACHIEVEMENT_RARITY)
+        mythic_rate = ACHIEVEMENT_POWER_BONUSES[MYTHIC_ACHIEVEMENT_RARITY]
         self.account_metrics['power'].setToolTip(
-            f'已达成成就按稀有度累加，最高 +{ACHIEVEMENT_POWER_CAP:.0%}\n{rates}\n'
+            f'普通至传奇的成就加成合计最高 +{ACHIEVEMENT_POWER_CAP:.0%}\n{rates}\n'
+            f'{MYTHIC_ACHIEVEMENT_RARITY}成就每项 +{mythic_rate:.0%}，在上限之外累加\n'
             f'船池按有随机战记录的不同战舰数取对数，最高 +{SHIP_POOL_POWER_CAP:.0%}\n数字颜色对应随机战 PR')
         self.account_exhibit.set_profile(profile,self.detail)
         fleet_known=profile.get('ships_status') in ('ok','no_battles')
@@ -1013,7 +1060,9 @@ class QueryCenterPanel(QWidget):
         if self._loading or not self.profile:
             return
         text = self.ship_name.text().strip().casefold()
-        rows = [s for s in self.profile.get('ships',[]) if (s.get('battles') or 0)>=self.min_battles.value()
+        minimum = self.min_battles.value()
+        rows = [s for s in self.profile.get('ships',[]) if ((s.get('battles') or 0) >= minimum
+                or minimum == 1 and (s.get('duel_card') or {}).get('rank_status') == 'confirmed')
                 and (not text or text in s['name'].casefold()) and all(
             box.currentData() is None or s.get(key)==box.currentData()
             for box,key in ((self.ship_class,'species'),(self.ship_tier,'tier'),(self.nation,'nation')))]
@@ -1021,21 +1070,29 @@ class QueryCenterPanel(QWidget):
         self.ranking_note.hide()
         sort = self.sort.currentData()
         if sort == 'ship_battle_power':
-            positive = [s for s in rows if (s.get(sort) or 0)>0]
+            positive = [s for s in rows if (s.get(sort) or 0)>0 or (s.get('duel_card') or {}).get('rank_status') == 'confirmed']
             if rows and not positive:
                 self.ranking_note.setText('当前范围无正战力舰船')
                 self.ranking_note.show()
             rows = positive
-        rows.sort(key=lambda s: (s.get(sort) is None,-(s.get(sort) or 0),s['name']))
+        if sort == 'card_rarity':
+            rows = [s for s in rows if s.get('duel_card')]
+            def grade_order(row):
+                label = CARD_LABELS.get(row['duel_card']['rarity'])
+                return (-(rarity_style(label).rank if label else -1), -(row.get('ship_battle_power') or 0), row['name'])
+            rows.sort(key=grade_order)
+        else:
+            rows.sort(key=lambda s: (s.get(sort) is None,-(s.get(sort) or 0),s['name']))
         rows = rows[:self.limit.value()]
         old = self._ship_id()
         self.ship_table.blockSignals(True)
-        set_rows(self.ship_table,[(r['ship_id'],[r['name'],CLASS_NAMES.get(r.get('species'),'未知'),r.get('tier') or '—',*[value_text(k,r.get(k)) for k in
+        set_rows(self.ship_table,[(r['ship_id'],[r['name'],_card_grade_text(r.get('duel_card')),CLASS_NAMES.get(r.get('species'),'未知'),r.get('tier') or '—',*[value_text(k,r.get(k)) for k in
                  ('battles','win_rate','avg_damage','avg_xp','avg_frags','survival_rate','pr','ship_battle_power')]]) for r in rows])
         for index, row in enumerate(rows):
-            style_rating_item(self.ship_table.item(index, 9), row.get('pr'))
+            _style_card_grade(self.ship_table.item(index, 1), row.get('duel_card'))
+            style_rating_item(self.ship_table.item(index, 10), row.get('pr'))
             if row.get('ship_battle_power') is not None:
-                style_rating_item(self.ship_table.item(index, 10), row.get('pr'))
+                style_rating_item(self.ship_table.item(index, 11), row.get('pr'))
         idx = next((i for i,r in enumerate(rows) if r['ship_id']==old),0)
         if self.ship_table.rowCount():
             self.ship_table.selectRow(idx)

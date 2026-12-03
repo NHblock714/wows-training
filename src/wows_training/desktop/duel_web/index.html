@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="duel_status.css">
+<link rel="stylesheet" href="folio_controls.css">
+<meta name="color-scheme" content="light"><title>舰历对决</title><link rel="stylesheet" href="duel.css"><link rel="stylesheet" href="duel_book.css"><link rel="stylesheet" href="duel_scene.css"><link rel="stylesheet" href="duel_tides.css"><link rel="stylesheet" href="duel_combat.css"><link rel="stylesheet" href="duel_rarity.css"><link rel="stylesheet" href="duel_torpedoes.css"><link rel="stylesheet" href="duel_equipment_icons.css"><link rel="stylesheet" href="duel_ability.css"><link rel="stylesheet" href="duel_finish.css"><link rel="stylesheet" href="duel_field_cards.css"><link rel="stylesheet" href="duel_dispatch.css"><link rel="stylesheet" href="duel_pressroom.css"><link rel="stylesheet" href="duel_terms.css"><link rel="stylesheet" href="duel_lesson.css"></head>
+<body>
+<main id="world" class="home-mode">
+ <div class="worldback"></div><div class="tablewater"></div>
+ <header class="mast"><button id="homeButton" class="brand" title="返回演习港"><img class="division-mark" src="folio_art/division-crest.webp" alt="舰历对决" draggable="false"><span>港口开发部<small>HARBOR DIVISION</small></span></button>
+ <div class="mast-divider"></div><span id="mastLabel">舰桥演习室</span>
+ <nav id="watchSelector" aria-label="观战视角" hidden><span>观战</span><button type="button" data-watch-seat="0" aria-pressed="false"><b>甲席</b><i></i></button><button type="button" data-watch-seat="1" aria-pressed="false"><b>乙席</b><i></i></button></nav>
+ <div class="mast-tools"><button id="lessonStart" type="button" disabled>新手教学局</button><button id="rulesButton" title="对局规则">规则</button><button id="soundButton" aria-expanded="false" aria-controls="soundPanel" title="声音设置">声音</button><button id="roomDesk" type="button" hidden>房间大厅</button><button id="exitMatch" class="exit-match" type="button" aria-haspopup="dialog" hidden>退出本局</button></div></header>
+ <section id="soundPanel" class="sound-panel" hidden aria-label="声音设置">
+   <b>声音设置</b><button id="mute" type="button" aria-pressed="false">静音</button>
+   <label>总音量<input type="range" id="master" min="0" max="100" step="1"></label>
+   <label>按钮音量<input type="range" id="buttonVolume" min="0" max="100" step="1"></label>
+   <label>效果音量<input type="range" id="effectVolume" min="0" max="100" step="1"></label>
+   <label>配乐音量<input type="range" id="musicVolume" min="0" max="100" step="1"></label>
+   <div class="music-line"><button type="button" id="muteMusic" aria-pressed="false">关闭配乐</button><span id="musicTitle" aria-live="polite"></span></div>
+   <label for="previewCue">试听事件<select id="previewCue"></select></label>
+   <p class="sound-local" id="localSoundInfo" aria-live="polite"></p>
+   <div class="sound-actions"><button id="previewSound">试听</button><button id="closeSound">完成</button></div>
+ </section>
+ <section id="home" class="landing">
+   <canvas id="harborWater" aria-hidden="true"></canvas>
+   <div class="landing-ink"></div>
+   <div class="home-title"><div class="home-edition"><i></i> X 级舰队演习</div>
+     <h1><span>舰历</span><em>对决</em></h1><div class="eng-title">FLEET <strong>DUEL</strong></div>
+     <p>风味wows水表卡牌对战小游戏</p>
+     <label class="fleet-label" for="fleet">出战账号</label>
+     <div class="fleet-wrap"><select id="fleet" aria-describedby="fleetMeta"><option value="" disabled selected>请选择映射账号</option></select><button id="fleetPicker" class="light-btn" aria-haspopup="dialog">选择映射账号</button><button id="deckButton" class="light-btn" aria-describedby="fleetMeta" disabled>编成牌库 ↗</button></div>
+     <div id="fleetMeta" class="fleet-meta"></div>
+     <div class="launch-actions"><button class="launch main" id="soloButton" aria-describedby="fleetMeta" disabled><small>SOLO EXERCISE</small><b>单人演习</b><i>↗</i></button><button class="launch alt" id="roomButton" aria-describedby="fleetMeta" disabled><small>PRIVATE MATCH</small><b>好友约战</b><i>↗</i></button></div>
+   </div><div class="hero-deck" role="region" aria-label="舰船预览"><div class="hero-stack"><div class="album-back rear" aria-hidden="true"></div><div class="album-back near" aria-hidden="true"></div>
+     <div class="album" id="album"><div class="album-top"><span id="albumCost">5</span><b id="albumType">X / BB</b></div><span id="albumCorner" class="album-ribbon-mount"></span><div class="album-compass" aria-hidden="true"></div><img id="albumHull" src="hulls/dawn.webp" alt="大和舰体"><div class="album-caption"><h2 id="albumName">大和</h2><p id="albumText">高耐久主力舰，适合守护旗舰或压制敌舰。</p><div id="albumStats">⚔ 5　 ♥ 7</div></div></div>
+   </div></div>
+ </section>
+ <aside id="lessonBar" class="lesson-bar" hidden aria-label="新手教学引导">
+   <span id="lessonIndex" class="lesson-index"></span>
+   <div class="lesson-copy" aria-live="polite" aria-atomic="true"><div class="lesson-heading"><strong id="lessonTitle"></strong><small id="lessonSituation" hidden></small></div><span id="lessonText"></span></div>
+   <div class="lesson-controls"><button id="lessonPrimary" type="button"></button><button id="lessonNextTip" type="button" hidden>换条建议</button><button id="lessonRestart" type="button">重练</button></div>
+ </aside>
+ <section id="battle" class="battle" hidden aria-label="对战牌桌">
+  <div class="battle-inner"><div class="surface"><div class="seabed-print"></div><i class="sea-current"></i></div><div class="water-rules"></div><span class="ring ring1"></span><span class="ring ring2"></span>
+   <div id="opponentHUD" class="admiral enemy"></div>
+   <aside id="unlocatedFleet" aria-label="全海图未定位敌舰" hidden>
+     <div class="unlocated-stack" aria-hidden="true"><i class="unlocated-back"></i><i class="unlocated-back"></i><i class="unlocated-back"></i></div>
+     <div class="unlocated-caption"><strong>未定位敌舰</strong><span>全海图 · <b id="unlocatedCount"></b> 艘</span></div>
+   </aside>
+   <div id="enemyRow" class="row row-enemy"></div>
+   <div class="battle-sector-band"><div id="turnSignal" class="turn-signal"></div>
+     <nav id="sectorBar" class="sector-bar" aria-label="切换战区视角" hidden></nav>
+   </div>
+   <div id="watchChange" hidden aria-hidden="true"><i class="relay-streak"></i><div class="relay-ribbon"><i class="relay-seal"></i><div><small></small><strong></strong></div><em></em></div></div>
+   <button id="chartHud" class="chart-hud" type="button" aria-label="展开海图与比分" hidden></button>
+   <div id="allyRow" class="row row-ally"></div>
+   <div id="playerHUD" class="admiral friendly"></div>
+   <aside class="left-rail"><div class="eyebrow">ACTION TRACK</div><button id="logButton" class="log-link">交战记录 <span>↗</span></button><div id="torpedoContact" role="status" aria-live="polite" aria-atomic="true" hidden><strong></strong><span></span></div><div id="briefLog"></div></aside>
+   <div id="torpedoTrack" hidden aria-label="在途鱼雷" aria-live="polite"></div>
+   <div id="rightRail" class="command-rail"><div id="sectorReceipt" class="sector-receipt" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="commandContents"></div></div>
+   <div class="hand-area"><div class="hand-caption"><span>手牌</span> <b id="handCount"></b></div><div id="hand" class="hand"></div></div>
+   <div id="inspect" class="inspect" hidden></div>
+  </div>
+ </section>
+ <div id="scenePass" class="scene-pass" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+ <aside id="bridgeNotice" class="bridge-notice" hidden>
+   <i aria-hidden="true">!</i><div role="alert" aria-atomic="true"><strong></strong><p></p></div>
+   <button type="button" aria-label="收起提醒">×</button>
+ </aside>
+ <div id="modal" class="modal" hidden></div>
+ <div id="fx" class="fx" aria-hidden="true"></div><canvas id="particles" aria-hidden="true"></canvas>
+</main>
+<script src="duel_smoke.js"></script>
+<script src="duel_sectors.js"></script>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script><script src="duel_music.js"></script><script src="audio/tactile_bank.js"></script><script src="duel_audio.js"></script><script src="duel_terms.js"></script><script src="duel_art_cache.js"></script><script src="duel_book.js"></script><script src="duel_combat.js"></script><script src="duel_chart_contacts.js"></script><script src="duel_tides.js"></script><script src="duel_ability_art.js"></script><script src="duel_torpedoes.js"></script><script src="duel_lesson.js"></script><script src="duel_notices.js"></script><script src="duel.js"></script>
+
+</body></html>

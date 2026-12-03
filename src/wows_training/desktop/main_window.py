@@ -19,11 +19,11 @@ from wows_training.runtime_bundle import load_bundle
 from wows_training.multiview_store import BattleRecordingStore
 from wows_training.version import VERSION
 from .replay_panel import ReplayPanel
-from .theme import STYLE,apply_native_controls
+from .theme import STYLE,apply_native_controls,harbor_finish
 from .workers import ExportWorker, ImportWorker
 from .ui_components import Disclosure,align_cell,style_table
 from .fleet_shell import FleetBackdrop,FleetPageHeader,install_page_header
-from .navigation import FeatureIndex, HOME_PAGE, REVIEW_PAGE, QUERY_PAGE
+from .navigation import FeatureIndex, HOME_PAGE, REVIEW_PAGE, QUERY_PAGE, TACTICAL_BOARD_PAGE
 from .harbor_sidebar import HarborSidebar
 
 
@@ -72,7 +72,7 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(1080, 720)
         from .presentation_fonts import load_presentation_fonts
         fonts=load_presentation_fonts()
-        self.setStyleSheet(STYLE+'\nQLabel#sectionTitle, QLabel#title { font-family:"'+fonts['chinese_tech']+'"; font-weight:400; }')
+        self.setStyleSheet(STYLE + harbor_finish(fonts))
         self.setAcceptDrops(True)
         self.bundle = load_bundle(Path(bundle_root) if bundle_root else None)
         data_root = Path(data_root)
@@ -99,7 +99,7 @@ class MainWindow(QMainWindow):
         from .naval_assets import NavalSound
         self.ui_sound=NavalSound(self.library.root)
         from .motion import MotionController
-        self.motion = MotionController(self, self.library.root)
+        self.motion = MotionController(self, self.library.root, button_materials=True)
         self._build_ui()
         from .archive_canvas import install_archive_canvases
         install_archive_canvases(self)
@@ -118,6 +118,8 @@ class MainWindow(QMainWindow):
         self.updates.changed.connect(self._show_downloaded_update)
         from .combo_effects import install_combo_effects
         self.combo_effects = install_combo_effects(self)
+        from .ui_click_audio import NativeClickFeedback
+        self.click_feedback = NativeClickFeedback(self, self.ui_sound)
         self.refresh_library()
         self.statusBar().clearMessage()
         self.statusBar().setToolTip(str(self.library.root))
@@ -218,14 +220,25 @@ class MainWindow(QMainWindow):
         self.home_panel.page_requested.connect(self._navigate)
         self.home_panel.import_requested.connect(self.choose_files)
         self.pages.addWidget(self.home_panel)
+        from .tactical_board_panel import TacticalBoardPanel
+        self.tactical_board_panel = TacticalBoardPanel(self)
+        self.pages.addWidget(self.tactical_board_panel)
+        from .duel_panel import DuelPanel
+        self.duel_panel = DuelPanel(self)
+        self.duel_panel.query_requested.connect(lambda: self.show_page(QUERY_PAGE))
+        self.pages.addWidget(self.duel_panel)
         for page,title,icon_key in ((self.workbench,'赛训工作室','clans'),
                 (self.multiview_panel,'双边录像','replays'),(self.statistics_panel,'选手与阵容','clans'),
                 (self.dossier_panel,'个人作战档案','profile')):
             install_page_header(page,title,icon_key)
+        for index, stock in ((0, 'archive'), (1, 'analysis'), (3, 'archive'), (4, 'operations'),
+                             (5, 'operations'), (6, 'analysis'), (7, 'archive'), (8, 'analysis'),
+                             (REVIEW_PAGE, 'analysis'), (QUERY_PAGE, 'archive'), (TACTICAL_BOARD_PAGE, 'tactical')):
+            self.pages.widget(index).setProperty('buttonStock', stock)
         self.show_page(HOME_PAGE)
 
     def _navigate(self,index):
-        self.ui_sound.play('navigate');self.show_page(index)
+        self.show_page(index)
 
     def open_client_settings(self):
         if self._settings_dialog is not None:
@@ -867,6 +880,8 @@ class MainWindow(QMainWindow):
     def closeEvent(self, event):
         if not self._closing and hasattr(self,'radar_panel') and not self.radar_panel.can_close():
             event.ignore();return
+        if not self._closing and hasattr(self,'tactical_board_panel') and not self.tactical_board_panel.confirm_discard():
+            event.ignore();return
         if (any(worker and worker.isRunning() for worker in (self.import_worker, self.export_worker))
                 or (hasattr(self, "workbench") and self.workbench.busy)
                 or (hasattr(self, 'multiview_panel') and self.multiview_panel.busy)
@@ -894,6 +909,10 @@ class MainWindow(QMainWindow):
         else:
             if hasattr(self,'radar_panel'):
                 self.radar_panel.pause()
+            if hasattr(self, 'tactical_board_panel'):
+                self.tactical_board_panel.room.leave()
+            if hasattr(self, 'duel_panel'):
+                self.duel_panel.shutdown()
             self.replay_panel.clear()
             event.accept()
 

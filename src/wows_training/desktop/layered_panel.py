@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QWidget
 
 from . import academy_palette as colors
 from .motion import motion_enabled, subscribe_motion
+from .ui_materials import ui_material
 
 
 def _fold_extent(cut, surface_height):
@@ -83,6 +84,19 @@ def _paint_inlay(painter, rect, dark, accent, progress):
         tint.setAlpha(alpha)
         satin.setColorAt(stop, tint)
     painter.fillPath(foil, satin)
+    stock = ui_material('vintage-folio' if dark else 'folio-paper')
+    if not stock.isNull():
+        painter.save()
+        painter.setClipPath(foil, Qt.ClipOperation.IntersectClip)
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        painter.setOpacity(.43 if dark else .64)
+        target = foil.boundingRect()
+        # Preserve the weave at a consistent scale on tiny and high-DPI panels.
+        source_scale = min(2., stock.width() / target.width(), stock.height() / target.height())
+        source = QRectF(0., 0., target.width()*source_scale, target.height()*source_scale)
+        source.moveBottomRight(QPointF(stock.width(), stock.height()))
+        painter.drawImage(target, stock, source)
+        painter.restore()
     tint.setAlpha(38 if dark else 34)
     painter.setPen(QPen(tint, .8))
     painter.drawPath(tracks)
@@ -122,12 +136,12 @@ def paint_layered_panel(painter, rect, *, dark=False, accent=colors.BLUE, progre
     main = panel_path(rect.translated(0, -progress * 1.2), cut)
     shadow = panel_path(rect.translated(4, 5), cut)
     painter.fillPath(shadow, QColor(17, 29, 49, 34 + round(progress * 10)))
-    pink = panel_path(rect.translated(2, 2.7), cut)
-    painter.fillPath(pink, QColor(colors.PINK))
+    backing = panel_path(rect.translated(2, 2.7), cut)
+    painter.fillPath(backing, QColor('#A18D65' if dark else '#88A4A5'))
     surface = QLinearGradient(rect.topLeft(), rect.bottomRight())
-    surface.setColorAt(0, QColor('#274768' if dark else '#FFFFFF'))
-    surface.setColorAt(.55, QColor('#162C44' if dark else '#F5F9FF'))
-    surface.setColorAt(1, QColor('#0F1B2E' if dark else '#E9EFF8'))
+    surface.setColorAt(0, QColor('#29475A' if dark else '#FFFFFA'))
+    surface.setColorAt(.55, QColor('#1D343F' if dark else '#F7F6ED'))
+    surface.setColorAt(1, QColor('#162530' if dark else '#E9E7D6'))
     painter.fillPath(main, surface)
     painter.setPen(QPen(QColor('#526F91' if dark else '#AFC4D9'), 1))
     painter.setBrush(Qt.BrushStyle.NoBrush)
@@ -137,9 +151,10 @@ def paint_layered_panel(painter, rect, *, dark=False, accent=colors.BLUE, progre
     sheen = QLinearGradient(rect.left(), rect.top(), rect.right(), rect.bottom())
     sheen.setColorAt(0, QColor(255, 255, 255, 26 + round(progress * 22)))
     sheen.setColorAt(.37, QColor(255, 255, 255, 5))
-    sheen.setColorAt(1, QColor(240, 87, 166, 8 + round(progress * 15)))
+    sheen.setColorAt(1, QColor(142, 166, 160, 8 + round(progress * 15)))
     painter.fillRect(rect, sheen)
-    detailed = material and rect.width() >= 176 and rect.height() >= 64
+    # Shallow counter strips reserve the entire face for their symbols and values.
+    detailed = material and rect.width() >= 176 and rect.height() >= 72
     if detailed:
         _paint_inlay(painter, rect, dark, accent, progress)
     # Offset drafting lines and an exposed dark corner give the white surface depth.
@@ -159,6 +174,16 @@ def paint_layered_panel(painter, rect, *, dark=False, accent=colors.BLUE, progre
         painter.fillPath(strip, bevel)
         painter.save()
         painter.setClipPath(strip, Qt.ClipOperation.IntersectClip)
+        metal = ui_material('vintage-folio')
+        if not metal.isNull():
+            painter.save()
+            edge = strip.boundingRect()
+            source = QRectF(0., 0., min(metal.width(), extent*2), min(metal.height(), extent*2))
+            source.moveCenter(QRectF(metal.rect()).center())
+            painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+            painter.setOpacity(.53)
+            painter.drawImage(edge, metal, source)
+            painter.restore()
         sheen_ink = QColor(144, 197, 226, 43 + round(29 * progress))
         for inset in (8., 12., 17.):
             painter.setPen(QPen(sheen_ink, .85 if inset == 12. else .6))
@@ -168,7 +193,7 @@ def paint_layered_panel(painter, rect, *, dark=False, accent=colors.BLUE, progre
         painter.restore()
     else:
         painter.fillPath(strip, QColor(colors.NIGHT))
-    painter.setPen(QPen(QColor(colors.PINK), 2))
+    painter.setPen(QPen(QColor('#B29B6B'), 2))
     # A short illuminated segment travels along the bevel during the normal
     # hover transition. Its entire stroke stays on the exposed corner strip.
     rail_span = max(0., extent - 12.)
@@ -191,14 +216,14 @@ def paint_layered_panel(painter, rect, *, dark=False, accent=colors.BLUE, progre
     for offset in (7,11):
         painter.drawLine(QPointF(rect.left()+cut+7,rect.bottom()-offset),
                          QPointF(rect.right()-cut-9,rect.bottom()-offset))
-    painter.setPen(QPen(QColor(240,87,166,47 if dark else 35),1))
+    painter.setPen(QPen(QColor(71,123,132,47 if dark else 35),1))
     painter.drawLine(QPointF(rect.left()+10,rect.top()+38),
                      QPointF(rect.left()+10,min(rect.bottom()-cut-6,rect.top()+74)))
     if progress > 0:
         halo = QLinearGradient(rect.left(), 0, rect.right(), 0)
         halo.setColorAt(0, QColor(68, 219, 243, round(progress*24)))
-        halo.setColorAt(.7, QColor(240, 87, 166, round(progress*12)))
-        halo.setColorAt(1, QColor(240, 87, 166, 0))
+        halo.setColorAt(.7, QColor(174, 151, 106, round(progress*12)))
+        halo.setColorAt(1, QColor(174, 151, 106, 0))
         painter.fillRect(rect, halo)
     painter.restore()
     painter.restore()
@@ -273,7 +298,7 @@ class LayeredPanel(QWidget):
         super().hideEvent(event)
 
     def eventFilter(self, watched, event):
-        if watched is self._observed_window and event.type() in (QEvent.Type.Close, QEvent.Type.Hide, QEvent.Type.WindowStateChange):
+        if watched is getattr(self, '_observed_window', None) and event.type() in (QEvent.Type.Close, QEvent.Type.Hide, QEvent.Type.WindowStateChange):
             if event.type() != QEvent.Type.WindowStateChange or watched.isMinimized():
                 self._finish()
         return False

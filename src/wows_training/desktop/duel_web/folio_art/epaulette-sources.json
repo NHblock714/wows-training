@@ -1,0 +1,34 @@
+{
+  "generator": "OpenAI ImageGen",
+  "assets": {
+    "white": {
+      "source": "exec-183f4966-9ef6-4ac3-b88e-01eaa621c83a.png",
+      "prompt": "One original maritime officer shoulder board, an isolated real embroidered epaulette artefact, perfectly orthographic straight-on macro studio photograph from above. The entire patch is oriented vertically with a shallow pentagonal pointed tip at TOP and a flat wide bottom edge, almost rectangular, width 66% of height. One single shoulder board fills the transparent canvas, with breathing room all around. No people, letters, numerals, national coats of arms, logos, flags, background or cast shadow. Minuscule 30 pixel tall interface icon, extremely BOLD simple luminous large central insignia taking up most of the field. Tight sparse detail, navy tailoring: cool ivory/offwhite wool, blackened nickel edging, a single broad horizontal dark silver bullion bar"
+    },
+    "green": {
+      "source": "exec-f282257d-9801-4ee1-9618-068930199f65.png",
+      "prompt": "One original maritime officer shoulder board, an isolated real embroidered epaulette artefact, perfectly orthographic straight-on macro studio photograph from above. The entire patch is oriented vertically with a shallow pentagonal pointed tip at TOP and a flat wide bottom edge, almost rectangular, width 66% of height. One single shoulder board fills the transparent canvas, with breathing room all around. No people, letters, numerals, national coats of arms, logos, flags, background or cast shadow. Minuscule 30 pixel tall interface icon, extremely BOLD simple luminous large central insignia taking up most of the field. Tight sparse detail, navy tailoring: rich forest green wool, light pewter trim, single broad upward pale chevron"
+    },
+    "blue": {
+      "source": "exec-d0b4ed62-c8ed-4129-bad5-206a872580a0.png",
+      "prompt": "One original maritime officer shoulder board, an isolated real embroidered epaulette artefact, perfectly orthographic straight-on macro studio photograph from above. The entire patch is oriented vertically with a shallow pentagonal pointed tip at TOP and a flat wide bottom edge, almost rectangular, width 66% of height. One single shoulder board fills the transparent canvas, with breathing room all around. No people, letters, numerals, national coats of arms, logos, flags, background or cast shadow. Minuscule 30 pixel tall interface icon, extremely BOLD simple luminous large central insignia taking up most of the field. Tight sparse detail, navy tailoring: deep sapphire blue wool, gleaming silver trim, two broad upward silver chevrons"
+    },
+    "purple": {
+      "source": "exec-ea246bca-4ab2-4048-93c1-8deb2a6b2926.png",
+      "prompt": "One original maritime officer shoulder board, an isolated real embroidered epaulette artefact, perfectly orthographic straight-on macro studio photograph from above. The entire patch is oriented vertically with a shallow pentagonal pointed tip at TOP and a flat wide bottom edge, almost rectangular, width 66% of height. One single shoulder board fills the transparent canvas, with breathing room all around. No people, letters, numerals, national coats of arms, logos, flags, background or cast shadow. Minuscule 30 pixel tall interface icon, extremely BOLD simple luminous large central insignia taking up most of the field. Tight sparse detail, navy tailoring: amethyst plum wool, a silver rope outline, one bold silver eight-point compass star"
+    },
+    "gold": {
+      "source": "exec-f066ac00-11d3-48ca-acfc-42f0caf1a9c9.png",
+      "prompt": "One original maritime officer shoulder board, an isolated real embroidered epaulette artefact, perfectly orthographic straight-on macro studio photograph from above. The entire patch is oriented vertically with a shallow pentagonal pointed tip at TOP and a flat wide bottom edge, almost rectangular, width 66% of height. One single shoulder board fills the transparent canvas, with breathing room all around. No people, letters, numerals, national coats of arms, logos, flags, background or cast shadow. Minuscule 30 pixel tall interface icon, extremely BOLD simple luminous large central insignia taking up most of the field. Tight sparse detail, navy tailoring: midnight charcoal wool framed by double gold bullion braids and golden edging, prominent gilded fouled anchor with a small gold bar below"
+    },
+    "red": {
+      "source": "exec-507b9413-6833-4f69-a679-66067f9919bc.png",
+      "prompt": "One original maritime officer shoulder board, an isolated real embroidered epaulette artefact, perfectly orthographic straight-on macro studio photograph from above. The entire patch is oriented vertically with a shallow pentagonal pointed tip at TOP and a flat wide bottom edge, almost rectangular, width 66% of height. One single shoulder board fills the transparent canvas, with breathing room all around. No people, letters, numerals, national coats of arms, logos, flags, background or cast shadow. Minuscule 30 pixel tall interface icon, extremely BOLD simple luminous large central insignia taking up most of the field. Tight sparse detail, navy tailoring: rich oxblood crimson wool, intricate double warm silver bullion piping, dominant large gold compass rose above widely spread silver laurel branches"
+    },
+    "frame": {
+      "source": "exec-8f84937b-670f-41e4-934b-07ac40c7aa66.png",
+      "prompt": "Create one single luxury archival naval playing card perimeter frame, full frontal orthographic flat scan isolated on transparent background, landscape rectangle 3 wide by 2 high. The outline forms a CLOSED EMPTY ring, its center entirely punched away transparent, the rim very narrow (roughly 3% of the short dimension). A dark petrol blue woven cloth piping wrapped over carefully worn brown leather. Double-line tiny brass foil edging, archival mitred corners with distinctive stitched loops diagonally across each joint; top-right corner can accept a small shoulder patch later, so no existing badge there. Uniform flat-lit parchment-era material, authentic thread and gouged antique metal. No text, no symbols or illustrations, no numbers, no hardware sticking outside square outline, no visible card face, no cast shadows. Ring to be used as a 9-slice frame in a card game at small pixel size."
+    }
+  },
+  "wordmarks": "3x transparent rendering of the project achievement gallery RarityWordmark, with its bundled OFL typefaces."
+}

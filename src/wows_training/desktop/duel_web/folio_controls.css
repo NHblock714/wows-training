@@ -1,0 +1,323 @@
+/* Physical archive fittings. Keep labels as live text; slice the frame so
+   the bevel has the same thickness on a 26 px button and a 700 px input. */
+#world #modal .gallery-dialog {
+  --tab-rest: url("folio_art/tab-idle.webp");
+  --tab-hover: url("folio_art/tab-hover.webp");
+  --tab-down: url("folio_art/tab-down.webp");
+  --tab-open: url("folio_art/tab-open.webp");
+  --vessel-slip: url("folio_art/vessel-slip.webp");
+}
+#world #modal .gallery-dialog :is(.fleet-filters input,select,.file-tabs button,
+  .file-pagination button,footer button,.roster-member,.roster-order,.roster-adjust,.catalog-count) {
+  --face:var(--tab-rest);
+  color:#243a35;
+  border:1px solid #8e825e; border-radius:2px;
+  background:#dfd2ac var(--face) center/auto 100% repeat-x;
+  border-image:var(--face) 22 30 fill / 6px 7px / 0 stretch;
+  box-shadow:0 1px 2px #332f2463;
+}
+#world #modal .gallery-dialog :is(.roster-member,.catalog-count,.fleet-filters input) {
+  --face:var(--vessel-slip);
+}
+#world #modal .gallery-dialog .catalog-count {
+  margin-right:8px; padding:5px 12px 6px;border-image-width:8px 10px;
+}
+#world #modal .gallery-dialog .roster-member {
+  line-height:1.22; padding:4px 9px; text-shadow:0 1px #fff7dbb3;
+  font-family:var(--duel-title);font-size:14px;font-weight:700;overflow-wrap:anywhere;
+}
+#world #modal .gallery-dialog .roster-member small {font:600 10px/1.35 var(--duel-data);color:#455b51}
+#world #modal .gallery-dialog .fleet-filters input::placeholder {color:#625f51;opacity:1}
+#world #modal .gallery-dialog :is(.file-tabs button,footer button) {
+  padding-inline:clamp(9px,1vw,17px); font-weight:750;
+}
+#world #modal .gallery-dialog :is(.roster-order,.roster-adjust,.file-pagination button) {
+  font:750 13px/1.1 var(--duel-data); min-width:0; border-image-width:4px;
+}
+#world #modal .gallery-dialog :is(.roster-order:disabled,.file-pagination button:disabled) {opacity:.53}
+#world #modal .gallery-dialog :is(select,.fleet-filters input){padding:4px 9px; min-height:30px}
+#world #modal .gallery-dialog :where(.file-tabs button[aria-pressed=true],#saveFleet):not(:active):not(:hover):not(:focus-visible) {
+  --face:var(--tab-open);color:#123e38;box-shadow:inset 0 -3px #4e7256,0 1px 3px #4030198c;
+}
+#world #modal .gallery-dialog footer button[data-modal=close] {margin-left:auto}
+#world #modal .gallery-dialog .file-tabs button {clip-path:none}
+@media(hover:hover){
+  #world #modal .gallery-dialog :is(select,input,.file-tabs button,
+    .file-pagination button,footer button,.roster-member,.roster-order,.roster-adjust):hover:not(:disabled) {
+    --face:var(--tab-hover); filter:none; transform:none;
+  }
+}
+#world #modal .gallery-dialog :is(select,.fleet-filters input,.file-tabs button,footer button,
+  .file-pagination button,.roster-member,.roster-order,.roster-adjust):focus-visible {
+  outline:2px solid #28665e;outline-offset:-2px;--face:var(--tab-hover);
+}
+#world #modal .gallery-dialog :is(select,.fleet-filters input,.file-tabs button,footer button,
+  .file-pagination button,.roster-member,.roster-order,.roster-adjust):active:not(:disabled) {
+  --face:var(--tab-down); transform:translateY(1px); box-shadow:none; filter:none;
+}
+
+/* The embedded Chromium supports customizable selects. The platform continues
+   to own type-ahead, arrow, Enter, Escape, focus, and change dispatch. */
+@supports (appearance:base-select) {
+  #world #modal .gallery-dialog select,
+  #world #modal .gallery-dialog select::picker(select) {appearance:base-select}
+  #world #modal .gallery-dialog select {align-items:center;gap:8px}
+  #world #modal .gallery-dialog select::picker-icon {
+    content:"";width:6px;height:6px;flex:none; margin-inline:2px 1px;
+    color:#34554a;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  #world #modal .gallery-dialog select:open {--face:var(--tab-open);box-shadow:none}
+  #world #modal .gallery-dialog select:open::picker-icon {transform:translateY(2px) rotate(225deg)}
+  #world #modal .gallery-dialog select::picker(select) {
+    color:#213d35; margin-block:3px; max-height:min(42vh,300px);
+    min-width:min(anchor-size(width),95vw); max-width:95vw; overflow:auto; padding:5px;
+    border:1px solid #87795e; border-radius:3px;
+    background:#e9dbb3 url("folio_art/tab-open.webp") center/auto 100%;
+    box-shadow:0 6px 15px #102c3559;scrollbar-width:thin;
+  }
+  #world #modal .gallery-dialog option {
+    min-height:28px; padding:4px 9px; gap:7px; border-radius:2px;
+    color:#243a35; font:600 12px/1.3 var(--duel-body);
+  }
+  #world #modal .gallery-dialog option:checked {font-weight:800;background:#30594c20}
+  #world #modal .gallery-dialog option:is(:hover,:focus-visible) {
+    color:#163c32; background:#efdcad url("folio_art/tab-hover.webp") center/100% 100%;outline:1px solid #47725f;
+  }
+}
+#world #modal .gallery-dialog .folio-hardware {
+  width:clamp(27px,3.4vw,51px);height:auto;aspect-ratio:225/219;
+  background:transparent url("folio_art/brass-corner.webp") center/contain no-repeat;
+  filter:drop-shadow(0 1px 1px #18302e8c);
+}
+.folio-hardware.top-left {top:1px;left:1px}
+.folio-hardware.top-right {top:1px;right:1px;transform:scaleX(-1)}
+.folio-hardware.bottom-left {bottom:1px;left:1px;transform:scaleY(-1)}
+.folio-hardware.bottom-right {bottom:1px;right:1px;transform:rotate(180deg)}
+@media(max-width:680px){
+  #world #modal .gallery-dialog .fleet-filters {gap:3px}
+  #world #modal .gallery-dialog select {min-height:26px;padding:3px 6px;gap:4px}
+  #world #modal .gallery-dialog .roster-member {padding-inline:5px;font-size:12px}
+  #world #modal .gallery-dialog .catalog-count {margin-right:3px;padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #world #modal .gallery-dialog button:active:not(:disabled) {transform:none}
+}
+#world.quiet #modal .gallery-dialog button:active:not(:disabled){transform:none}
+
+/* Enamel thumb keys and oxidised metal fasteners are physically separate
+   from the paper records on which the roster and filter names are printed. */
+#world #modal .gallery-dialog :is(.roster-order,.roster-adjust,.file-pagination button,footer .secondary) {
+  border-image:none; border-radius:6px; border:1px solid #7c7b63;
+  color:#f8edce;text-shadow:0 1px 2px #182e2c;
+  background:linear-gradient(145deg,#35494145,#2337318a),url("folio_art/oxide-key.webp") center/cover,#516259;
+  box-shadow:inset 0 1px 1px #ffefc2a3,inset 0 -2px 2px #263d39,0 1px 1px #2c322ec7;
+}
+#world #modal .gallery-dialog :is(.roster-order,.roster-adjust,.file-pagination button,footer .secondary):hover:not(:disabled) {
+  background-image:linear-gradient(145deg,#35494135,#23373170),url("folio_art/oxide-hover.webp");
+  background-position:47% 40%;filter:none;
+}
+#world #modal .gallery-dialog :is(.roster-order,.roster-adjust,.file-pagination button,footer .secondary):active:not(:disabled) {
+  background-image:linear-gradient(145deg,#233b3230,#23373170),url("folio_art/oxide-down.webp");
+  box-shadow:inset 0 2px 3px #182823,inset 0 -1px #c5bb94;filter:none;
+}
+#world #modal .gallery-dialog footer #saveFleet,
+#world #modal .gallery-dialog footer #saveFleet:not(:active):not(:hover):not(:focus-visible){
+  border-image:none;border-radius:6px;color:#fff2cb;border:1px solid #6b8877;
+  background:linear-gradient(105deg,#15494066,#173a2990),url("folio_art/ready-table.webp") center/240px auto,#21493e;
+  box-shadow:inset 0 1px 1px #bad4b490,inset 0 -2px 2px #162e25,0 2px 3px #26362e80;
+}
+#world #modal .gallery-dialog footer #saveFleet:hover:not(:disabled){filter:brightness(1.14)}
+#world #modal .gallery-dialog footer #saveFleet:active:not(:disabled){box-shadow:inset 0 2px 3px #10291f}
+
+/* Draw through the window in the card carrier, then turn the front toward
+   the player. This back is decorative and cannot receive input. */
+.draw-file-back {
+  position:fixed;pointer-events:none;border-radius:5px 9px 5px 5px;border:2px solid #87795a;
+  background:url("card_plates/vintage-folio.webp") center/cover #354c43;
+  box-shadow:inset 0 0 0 3px #e1cca1,inset 0 0 0 5px #254d45,2px 4px 9px #10201f75;
+}
+#world #modal .dialog.mulligan {
+  border:2px solid #876e44; border-radius:6px 14px 7px 9px; padding:clamp(13px,2.2vw,26px);
+  background:linear-gradient(0deg,#12232286,transparent 42%),url("folio_art/ready-table.webp") center/100% 100%,#203e39;
+  color:#f4e8cd;box-shadow:inset 0 0 0 3px #76623d5e,0 21px 55px #102726a6;
+}
+#world #modal .mulligan .ready-heading {
+  display:flex;align-items:baseline;gap:clamp(10px,2vw,22px);padding:0 0 7px;
+  border-bottom:1px dashed #baad86;flex-wrap:wrap;
+}
+#world #modal .mulligan .ready-heading h2 {margin:0;color:#f6dfab;border:none;font-family:var(--duel-title);font-weight:700}
+#world #modal .mulligan .ready-heading p {margin:0;color:#f3e8d1;font:500 13px/1.5 var(--duel-body)}
+#world #modal .mulligan .pick-cards {
+  margin:0;padding:clamp(12px,2.5vh,23px) 0;perspective:950px;
+}
+#world #modal .mulligan .pick-cards .card {
+  box-shadow:2px 3px 1px #ad9768,3px 5px 9px #111e17a3;
+}
+#world #modal .mulligan .pick-cards .picked {
+  transform:translateY(-6px) rotate(-1deg);outline:2px solid #deb269;outline-offset:2px;
+}
+#world #modal .mulligan .pick-cards .picked::before {
+  color:#813e2d;border:2px double #86513c;background:#f2dab0 url("folio_art/tab-hover.webp") center/cover;
+  box-shadow:0 2px 3px #27251d7a;
+}
+#world #modal .mulligan footer {padding-top:9px;margin-top:0;border-top:1px solid #a89a6f9e}
+#world #modal :is(.mulligan,.result-report) footer button.secondary {
+  color:#f5ecd6;background:linear-gradient(120deg,#28392e67,#313b3580),url("folio_art/oxide-key.webp") center/cover,#455347;
+  border:1px solid #9e9272;border-radius:6px;box-shadow:inset 0 1px #ddd2a685,0 2px 2px #10251a6b;
+}
+#world #modal :is(.mulligan,.result-report) footer button:not(.secondary) {
+  color:#fff0cf;background:linear-gradient(150deg,#37695a44,#112c1e66),url("folio_art/ready-table.webp") center/180px auto,#22483f;
+  border:1px solid #99a487;border-radius:6px;
+}
+#world #modal :is(.mulligan,.result-report) footer button.secondary:hover {background-image:linear-gradient(120deg,#28392e50,#313b3560),url("folio_art/oxide-hover.webp")}
+#world #modal :is(.mulligan,.result-report) footer button.secondary:active {
+  background-image:linear-gradient(120deg,#28392e50,#313b3560),url("folio_art/oxide-down.webp");
+  box-shadow:inset 0 2px 3px #182823;
+}
+#world #modal .result-report .report-hero {
+  background:linear-gradient(114deg,var(--ink-base),transparent 65%,var(--ink-deep)),url("folio_art/ready-table.webp") center/cover;
+}
+#world #modal .result-report .report-paper {
+  position:relative;z-index:1;background:linear-gradient(95deg,#e5d3a425,#fff9e838),url("folio_art/dispatch-paper.webp") center/100% 100% #e6d4b1;
+  box-shadow:0 -2px 5px #1b231b6b;
+}
+#world:not(.quiet) #modal .result-report.report-enter .report-paper {
+  transform-origin:50% 0;animation:dispatch-unfold .72s cubic-bezier(.23,.64,.25,1) both;
+}
+#world:not(.quiet) #scenePass.inbound i:first-child {
+  top:0;bottom:0;left:0;width:100%;transform:none;background:url("folio_art/ready-table.webp") center/cover;
+  animation:open-chart-table .66s cubic-bezier(.37,.06,.24,.98) both;
+}
+#world:not(.quiet) #scenePass.inbound i:nth-child(2),
+#world:not(.quiet) #scenePass.inbound i:nth-child(3) {display:none}
+@keyframes open-chart-table {
+  0%{clip-path:polygon(0 0,0 0,0 100%,0 100%);opacity:.35}
+  24%{clip-path:polygon(0 0,85% 0,76% 100%,0 100%);opacity:.88}
+  47%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}
+  100%{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%);opacity:.55}
+}
+@keyframes dispatch-unfold {
+  0%{transform:perspective(900px) translateY(-12%) rotateX(-36deg);filter:brightness(.72);opacity:0}
+  23%{opacity:1}
+  76%{transform:perspective(900px) translateY(-1px) rotateX(-3deg);filter:brightness(.97)}
+  100%{transform:none;filter:none;opacity:1}
+}
+@media(max-width:590px){
+  #world #modal .mulligan .ready-heading{gap:4px 8px}
+  #world #modal .mulligan .pick-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:4px}
+  #world #modal .mulligan .pick-cards .card{width:100%;height:auto;aspect-ratio:.74}
+}
+@media(max-width:420px){
+  #world #modal .mulligan .pick-cards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:250px;margin:auto}
+  #world #modal .mulligan footer{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  #world #modal .result-report.report-enter .report-paper {animation:none}
+}
+
+/* The loose-leaf register and thinner roster slip sit inside one cloth cover. */
+#world #modal .gallery-dialog .folio-body {
+  --binding-gap:clamp(5px,.7vw,10px);
+  gap:var(--binding-gap);
+  padding:0 3px 5px;
+  border:0;border-radius:7px 12px 13px 10px;
+  background:transparent;
+}
+#world #modal .gallery-dialog .fleet-files {
+  position:relative;
+  border:1px solid #a99a76;border-radius:4px 15px 13px 8px;
+  background:linear-gradient(110deg,#f5edcf84,#eee3bf29 70%),
+    url("folio_art/dossier-leaf.webp") center/cover,#e9dbb3;
+  box-shadow:inset 2px 0 3px #fff4d8b3,0 1px #f9eac7,0 2px #95815b,0 3px #cfba91,1px 5px 6px #10292088;
+}
+#world #modal .gallery-dialog .fleet-files::before,
+#world #modal .gallery-dialog .fleet-files::after {
+  content:"";position:absolute;z-index:2;left:calc(100% - 3px);pointer-events:none;
+  width:calc(var(--binding-gap) + 7px);height:3px;border-radius:50%;
+  background:repeating-linear-gradient(55deg,#b8aa83 0 1px,#ddc9a0 1px 2px);
+  box-shadow:0 1px 1px #3d352b;
+}
+#world #modal .gallery-dialog .fleet-files::before {top:19%}
+#world #modal .gallery-dialog .fleet-files::after {bottom:19%}
+#world #modal .gallery-dialog .file-tabs {
+  align-items:flex-end;gap:3px;margin:0 0 -2px;padding:6px 0 0 clamp(12px,1.35vw,22px);
+}
+#world #modal .gallery-dialog .file-tabs button {
+  position:relative;border-radius:8px 12px 0 0;
+  clip-path:inset(0 round 8px 12px 0 0);
+  padding-block:5px 6px;box-shadow:inset 0 2px #faedc95c;
+}
+#world #modal .gallery-dialog .file-tabs button[aria-pressed=true] {
+  z-index:1;padding-block:7px 8px;color:#173d31;
+  box-shadow:inset 0 2px #4b7159,inset 0 -3px #e9d8b3;
+}
+#world #modal .gallery-dialog .fleet-filters {
+  align-items:center;gap:5px;
+  padding:clamp(6px,.65vw,10px) clamp(9px,.9vw,15px) 5px;
+  border:0;border-radius:inherit;background:transparent;
+}
+#world #modal .gallery-dialog .book-stage {
+  margin:4px clamp(7px,.65vw,11px) 3px;
+  border-radius:6px 12px 10px 5px;
+  box-shadow:inset 0 0 0 1px #baa780,0 1px 2px #79623e48,0 2px #faeac4;
+}
+#world #modal .gallery-dialog .file-pagination {
+  margin-inline:clamp(9px,.9vw,15px);padding:5px 0;
+  border:0;background:transparent;color:#504a38;
+}
+#world #modal .gallery-dialog .lineup-folder {
+  display:flex;flex-direction:column;min-height:0;overflow:hidden;
+  margin-block:4px 1px;padding:8px clamp(6px,.7vw,12px) 10px;
+  border:1px solid #ad9870;border-radius:5px 12px 10px 6px;
+  background:linear-gradient(90deg,#78684336,transparent 10px),
+    linear-gradient(#f8efcf60,#efe1ba55),url("folio_art/dossier-leaf.webp") 71% center / auto 102%,#ddcfaa;
+  box-shadow:inset 1px 0 #fff3c9,0 1px #e9d6b0,1px 2px #95845c,2px 4px 5px #12291f82;
+  scrollbar-color:#a08e67 #e5d4aa;
+}
+#world #modal .gallery-dialog #rosterIndex {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:0 0 5px;
+}
+#world #modal .gallery-dialog #rosterIndex button {
+  display:grid;justify-items:center;gap:1px;padding:3px 2px;
+  color:#365445;background:#fff3d97d;border:1px solid #a99267;border-radius:3px;
+  font:700 11px/1.17 var(--duel-body);
+}
+#world #modal .gallery-dialog #rosterIndex button b {
+  color:#204c43;font:800 13px/1.12 var(--duel-data);font-variant-numeric:tabular-nums;
+}
+#world #modal .gallery-dialog #rosterIndex button:hover {
+  background:#fff2ce;border-color:#887250;
+}
+#world #modal .gallery-dialog #swappableRoster {
+  flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#a08e67 #e5d4aa;padding-right:2px;
+}
+#world #modal .gallery-dialog #swappableRoster:focus-visible {
+  outline:2px solid #865f38;outline-offset:-2px;
+}
+#world #modal .gallery-dialog #swappableRoster section+section {
+  margin-top:5px;border-top:1px solid #8c795b85;padding-top:3px;
+}
+#world #modal .gallery-dialog .roster-empty {
+  margin:4px 2px;color:#5b604e;font:550 11px/1.3 var(--duel-body);
+}
+#world #modal .gallery-dialog .lineup-folder h3 {
+  clip-path:none;border-radius:4px 9px 7px 3px;
+  padding:5px 8px;margin:0 0 7px;border:1px solid #68785b;
+  color:#fff0ca;background:linear-gradient(95deg,#314a3d90,#263c3180),
+    var(--folio-linen) 45% 50% / 280px,#375145;
+  box-shadow:inset 0 1px #b8c0985c,0 1px #b8a17a;
+}
+#world #modal .gallery-dialog .roster-row {padding-block:4px;border-bottom:1px dotted #9d896d75}
+#world #modal .gallery-dialog .roster-member {
+  border-radius:4px 8px 6px 3px;clip-path:inset(0 round 4px 8px 6px 3px);
+}
+@media(max-width:760px) {
+  #world #modal .gallery-dialog .folio-body {gap:5px;padding-inline:1px}
+  #world #modal .gallery-dialog .fleet-filters {gap:3px;padding:6px 6px 3px}
+  #world #modal .gallery-dialog .book-stage {margin:3px 4px 2px;border-radius:5px 9px 8px 4px}
+  #world #modal .gallery-dialog .file-pagination {margin-inline:6px;padding-block:3px}
+  #world #modal .gallery-dialog .lineup-folder {padding:6px 5px 8px}
+  #world #modal .gallery-dialog .roster-row {grid-template-columns:18px minmax(0,1fr) 20px;gap:3px}
+}

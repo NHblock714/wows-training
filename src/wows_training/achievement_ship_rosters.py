@@ -89,6 +89,67 @@ _PREMIUM_SPECIAL_IDS = frozenset((
     "3761681872 3549870032 3549869904 3549869840 3759585072"
 ).split())
 
+# Official 15.11 Holiday Convoy releases. These purchases use event tokens,
+# so they are eligible for Premium/Special collection and stay out of Steel.
+_PREMIUM_SPECIAL_IDS |= frozenset({
+    "3518969840",  # New Jersey
+    "3529455312",  # Tōgasa
+    "3539908432",  # Latouche-Tréville
+    "3539940816",  # Rodina
+})
+
+
+# Release-verified Random Battle carriers as of the start of 15.11.
+# Akagi's acquisition opens on December 7. Oswald Boelcke is a test entry.
+# https://wiki.worldofwarships.com/index.php?title=Ship:Aircraft_Carriers&oldid=42931
+# https://worldofwarships.com/en/news/sales-and-events/black-friday-2026/
+# https://worldofwarships.com/en/news/game-updates/update-159-pacific-front/
+# https://worldofwarships.com/en/news/game-updates/update-1510-horror-from-the-abyss/
+_AIRCRAFT_CARRIER_IDS = frozenset({
+    # Tier VIII
+    "4181702640",  # Lexington
+    "4265588720",  # Yorktown
+    "3751786480",  # Enterprise
+    "3741300720",  # Saipan
+    "3667900400",  # Saipan B
+    "3730814960",  # Hornet
+    "3353327600",  # AL Hornet
+    "3332356080",  # Hornet B
+    "4181702448",  # August von Parseval
+    "3751786288",  # Graf Zeppelin
+    "3667900208",  # Graf Zeppelin B
+    "4181702352",  # Shōkaku
+    "3751786192",  # Kaga
+    "3667900112",  # Kaga B
+    "4181702096",  # Pobeda
+    "3762271696",  # Chkalov
+    "3667899856",  # Chkalov B
+    "3762271440",  # Sanzang
+    "4181702608",  # Implacable
+    "3762272208",  # Indomitable
+    "3741300688",  # Colossus
+    "3542071248",  # Theseus
+    "3762271984",  # Aquila
+    # Tier X
+    "4273977328",  # Essex
+    "4179605488",  # Midway
+    "3760175088",  # Franklin D. Roosevelt
+    "4179605296",  # Manfred von Richthofen
+    "3655317296",  # Max Immelmann
+    "4179605200",  # Hakuryū
+    "3550459600",  # Shinano
+    "3330258640",  # AL Shinano
+    "4179604944",  # Admiral Nakhimov
+    "4074747856",  # Audacious
+    "3760175056",  # Malta
+    "3550459856",  # Ocean
+    "3550459216",  # Independencia
+    # Super aircraft carriers
+    "4178556912",  # United States
+    "4178556880",  # Eagle
+    "4178556624",  # Sekiryu
+})
+
 
 # 15.10 vessel roster plus the released Blue Archive submarine omitted by the
 # class index. The pre-0.11.9 German/US test and rental IDs are separate hulls.
@@ -119,6 +180,44 @@ _SUBMARINE_IDS = frozenset({
     "4181112272",  # L-20
     "3761681872",  # S-189
     "4179015120",  # K-1
+})
+
+
+# Fully released Tier XI hulls as of Update 15.10. The supership index omits
+# the two Italian ships. Z-57 (4178458416) is in Early Access until Update 16.0.
+# https://wiki.worldofwarships.com/Ship:Superships
+# https://worldofwarships.eu/en/news_ingame/news/game-updates/update-1211-holiday-season
+# https://worldofwarships.asia/en/news/game-updates/update-159-pacific-front/
+# https://worldofwarships.com/en/news/game-updates/update-1510-horror-from-the-abyss/
+# https://worldofwarships.com/en/news/sales-and-events/salvage-for-victory-z-57/
+_SUPERSHIP_IDS = frozenset({
+    # Super destroyers
+    "4178457808",  # Kunming
+    "4178457904",  # Dalarna
+    "4178458064",  # Zorkiy
+    "4178458320",  # Yamagiri
+    "4178458608",  # Joshua Humphreys
+    # Super cruisers
+    "4178490832",  # Novosibirsk
+    "4178491120",  # Piemonte
+    "4178491184",  # Clausewitz
+    "4178491216",  # Condé
+    "4178491344",  # Edgar
+    "4178491376",  # Annapolis
+    "4272862928",  # Kurama
+    "4283348976",  # Jacksonville
+    # Super battleships
+    "4178523600",  # Admiral Ushakov
+    "4178523856",  # Satsuma
+    "4178523952",  # Hannover
+    "4178523984",  # Patrie
+    "4178524112",  # Devastation
+    "4178524144",  # Maine
+    "4283381488",  # Affondatore
+    # Super aircraft carriers
+    "4178556624",  # Sekiryu
+    "4178556880",  # Eagle
+    "4178556912",  # United States
 })
 
 
@@ -180,7 +279,9 @@ _STEEL_IDS = frozenset({
 
 _ROSTERS = {
     "premium_special": ShipRoster(_PREMIUM_SPECIAL_IDS, complete=False),
+    "aircraft_carrier": ShipRoster(_AIRCRAFT_CARRIER_IDS, complete=True),
     "submarine": ShipRoster(_SUBMARINE_IDS, complete=True),
+    "supership": ShipRoster(_SUPERSHIP_IDS, complete=True),
     "steel": ShipRoster(_STEEL_IDS, complete=False),
 }
 _EMPTY_ROSTER = ShipRoster(frozenset(), complete=False)

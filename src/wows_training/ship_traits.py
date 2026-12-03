@@ -10,13 +10,16 @@ from .replay_loadout import LOADOUT_SCHEMA_VERSION
 
 
 SHIP_TRAIT_KIND = "replay_ship_traits"
+LATEST_SHIP_BUILD = "15.11.0.13699633"
 PROFILE_HASHES = {
     OLD: "97ec2b7ec3e1cd2debbcf8d942bbb9132e008ab34bc0177f6a1f957c962f0644",
     CURRENT: "6b75891658533a17816b42dd597f1c4d5d752eeb2c82ded22340cd10a80205b5",
+    LATEST_SHIP_BUILD: "11b869e3f569d2e005f3a5d4575b2dcddeae2d09a70daf77c4d8a30940bf561b",
 }
 BUILD_PROFILE_HASHES = {
     OLD: "db601268c0ec8645f5e8a405327dbbd131248c8478c30bc48de14bace666c173",
     CURRENT: "b62f5f84f6a35ed678072360760f5f1c6c8d03a02fb1de896a5b5195bd140b37",
+    LATEST_SHIP_BUILD: "153ebe185e6ffe1c840b3014887fc26bdcce5fb28170c692f593cb502073df71",
 }
 CLASSES = {"Cruiser": "巡洋舰", "Destroyer": "驱逐舰", "Battleship": "战列舰",
            "AirCarrier": "航空母舰", "Submarine": "潜艇"}

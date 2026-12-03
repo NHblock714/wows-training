@@ -9,6 +9,7 @@ from shiboken6 import isValid
 from . import academy_palette as colors
 from .item_hover import ItemHover
 from .motion import motion_enabled,subscribe_motion
+from .ui_materials import ui_material
 
 
 class _ArchiveCanvas(QWidget):
@@ -106,6 +107,12 @@ class _ArchiveCanvas(QWidget):
         return False
 
     def _paint_material(self,p,w,h):
+        stock = ui_material('ink-cloth' if self._dark else 'chart-linen')
+        if not stock.isNull():
+            p.save()
+            p.setOpacity(.14 if self._dark else .11)
+            p.drawImage(QRectF(0,0,w,h), stock)
+            p.restore()
         wash=QLinearGradient(QPointF(w*.08,0),QPointF(w*.75,h))
         wash.setColorAt(0,QColor(105,163,222,0))
         wash.setColorAt(.55,QColor(105,163,222,13 if self._dark else 16))

@@ -194,7 +194,6 @@ def build_dataframe(ships_stats, encyclopedia, pr_data=None, mode="pvp", *, mech
     df["n_frags"] = ((df["avg_frags"] / exp_frg - 0.1) / 0.9).clip(lower=0)
     df["n_wr"] = ((df["win_rate"] / exp_wr - 0.7) / 0.3).clip(lower=0)
     df["ship_pr"] = 700 * df["n_dmg"] + 300 * df["n_frags"] + 150 * df["n_wr"]
-    # 单船战力 = sigmoid(ship_pr) × 投入度 sqrt(battles/100)
     df["battle_power"] = df.apply(
         lambda r: compute_ship_battle_power(r["ship_pr"], r["battles"])
                   if pd.notna(r["ship_pr"]) and r["ship_pr"] > 0 else 0,

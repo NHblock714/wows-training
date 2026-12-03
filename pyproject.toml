@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wows-training"
-version = "0.34.3"
+version = "0.40.2"
 description = "Offline WOWS Windows desktop training analysis"
 requires-python = ">=3.11"
 dependencies = []
@@ -14,4 +14,8 @@ wows-training = "wows_training.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"wows_training" = ["duel_hull_metadata.json", "duel_squadron_metadata.json", "duel_aa_metadata.json", "duel_torpedo_metadata.json", "duel_torpedo_protection.json", "duel_smoke_metadata.json", "duel_sector_layouts.json", "duel_shell_metadata.json", "duel_combat_metadata.json", "duel_armor_metadata.json", "duel_weapon_mode_metadata.json", "duel_repair_metadata.json", "duel_sensor_metadata.json", "duel_consumable_startup.json"]
+"wows_training.desktop" = ["duel_web/*", "duel_web/hulls/*", "duel_web/audio/*", "duel_web/maps/*", "duel_web/cards/*", "duel_web/card_plates/*", "duel_web/ability_art/*", "duel_web/folio_art/*", "duel_web/native_fx/*"]
 

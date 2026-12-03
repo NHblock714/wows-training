@@ -1,0 +1,52 @@
+.combat-illustration {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 40; pointer-events: none;
+}
+.combat-readiness {
+  position: fixed; z-index: 42; pointer-events: none; white-space: nowrap;
+  padding: 2px 8px; color: #ffead2; background: #763f34;
+  border-left: 3px solid #ebc289;
+  font: 700 13px/1.35 var(--duel-data),sans-serif;
+}
+#battle .card {
+  --foil-ink: #9dbab4;
+  --foil-edge: #d7ece3;
+}
+#battle .card[data-rarity="绿"] { --foil-ink: #63a396; --foil-edge: #b2ffe0; }
+#battle .card[data-rarity="蓝"] { --foil-ink: #6590bf; --foil-edge: #d0f1ff; }
+#battle .card[data-rarity="紫"] { --foil-ink: #9772ac; --foil-edge: #f7d6ff; }
+#battle .card[data-rarity="金"] { --foil-ink: #b8843d; --foil-edge: #fff2b8; }
+#battle .card[data-rarity="红"] { --foil-ink: #c86770; --foil-edge: #ffdfca; }
+#battle .card .c-art { transition: filter .2s ease-out; }
+#battle .card:is(:hover,:focus-visible,.selected) .c-art { filter: contrast(1.06) saturate(1.12); }
+#world #battle .card:is(:hover,:focus-visible,.selected) .foil-layer {
+  opacity: .85;
+  background: linear-gradient(118deg,transparent 43%,#ffffe82e 46%,var(--foil-edge) 46.5%,transparent 47%,#ffffff21 49%,transparent 53%);
+  background-size: 250% 100%;
+  clip-path: inset(1px 2px 27% 2px);
+}
+#world #battle .card .foil-layer::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at var(--foil-x,38%) var(--foil-y,30%),#fbf3dd42,transparent 45%);
+}
+#battle .board-card[data-state~="boosted"] .attack,
+#battle .board-card[data-state~="signature_boost"] .attack {
+  color: #8b3f17; background: #ffe8ab; box-shadow: inset 0 -2px #be8349;
+}
+#battle .board-card[data-state~="mined"] .c-art,
+#battle .board-card[data-state~="sonar_ping"] .c-art {
+  box-shadow: inset 0 -3px #cc8c57, inset 0 0 0 1px #f2c17c;
+}
+#battle .board-card[data-state~="smoke"] .c-art,
+#battle .board-card[data-state~="fuel_smoke"] .c-art,
+#battle .board-card[data-state~="creeping_smoke"] .c-art {
+  box-shadow: inset 0 -12px 13px -5px #d7edecad;
+}
+#battle .board-card[data-state~="air_cover"] .c-art,
+#battle .board-card[data-state~="hydro"] .c-art { box-shadow: inset 0 -2px #4baca9; }
+#world.quiet #battle .card .c-art { transition: none; }
+#world.quiet #battle .card .foil-layer { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .combat-illustration { display: none; }
+  #battle .card .c-art { transition: none; }
+}

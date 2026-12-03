@@ -1,0 +1,280 @@
+{
+  "generator": "OpenAI ImageGen",
+  "ledger_tab": {
+    "file": "../card_plates/ledger-tab.webp",
+    "source": "exec-519703d7-228b-42a8-9217-d886249abe3a.png",
+    "prompt": "Flatbed macro scan of authentic antique olive-khaki fiberboard ledger tab stock. Horizontal edge-to-edge seamless-feeling material swatch, richly visible long irregular cream and brown paper fibres, gentle vertical press grooves, a few fine diagonal stress creases and speckled cocoa patina. Overall light golden kraft color with enough contrast in the fibre grain to stay legible in a small printed counter. Diffuse flat light, no objects, typography, numerals, borders, badges or cast shadows."
+  },
+  "assets": {
+    "battle_scouting": {
+      "source": "exec-f5c52052-3caa-464a-b43f-69145cfb7943.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Oblique black-and-white aerial contact photographs drying on a cord over a luminous blue photographic tray. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "028b3ce510980c35bc268b3ecda5dc5ce24178a9a601d92348339b884d8c5af5"
+    },
+    "battle_planes": {
+      "source": "exec-8d630f74-eb01-44c0-abf3-3862dfacd86f.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A lookout's gloved hand frames tiny distant glints through a circular optical sight above towering clouds. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "e6b7bc30e6f0bd98f4248b9aa4e178eda6eaed4e5140e90a39316f84077afc17"
+    },
+    "high_tier_low_damage": {
+      "source": "exec-2be561bd-856d-432a-8ae0-22aafb25c27d.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: An untouched stack of shell tally tokens beside a lone splinter on a spotless mess table. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "754549a911b87c289e8f63d73b6556048491383dd727decc6c9aad98e5fa6686"
+    },
+    "main_battery_accuracy": {
+      "source": "exec-025bb405-65e7-4527-bd79-189d5b7647bb.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A tight cluster of holes cutting a single red circle in a damp training target held by binder clips. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "0ddf13de80358a0c9adb04893437f3b1cd2ef49e9916ab200a8d212ae7dc1f71"
+    },
+    "battle_frags": {
+      "source": "exec-f43a3637-c954-4d66-9d7d-80bd2547d471.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Eight punctured brass tally discs cascade onto a scarred signal desk above a chart painted in scarlet ink. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "ae635b3b93ca10d6ff6af04a3fb27bf0256468993094466bb4824c2ebf8f415b"
+    },
+    "carrier_sub_share": {
+      "source": "exec-6b6861c6-1a55-4520-b34d-1b13fadf4b9e.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A flat deck officer's cap and a submariner's wool cap in a little family portrait frame. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "3f849cf9df84ec3ed9c32e6a2c3727873f3e1286600de2df9c7e35159c48fa0a"
+    },
+    "low_tier_share": {
+      "source": "exec-56b903e6-1fd7-42e4-bf50-20671fd9ffe0.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: An instructor lines up worn wooden practice buoys on a shallow turquoise harbor chart. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "fd8fa29f2a7c635e19c85abd385b5d91188a4bf3c83c3d66873a7991737f2970"
+    },
+    "draws": {
+      "source": "exec-e0ab2012-44f5-44b9-913d-a5f8870c3383.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Two exhausted signalmen's gloves on opposite sides of a white handkerchief tied between their mooring ropes at dawn. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "290f1ad4a8af0dd3039da2e5a5037bae853a7d1627ee6ee70ba663b85bca51a8"
+    },
+    "avg_planes_killed": {
+      "source": "exec-818bedab-b8cd-4231-945a-501ec9e8bb07.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Intersecting searchlights over a dark anchorage and distant speckles of black flak in an amber sky. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "10cb58574518f70a0a2ccbc4133c90187ee758bbbeacb950d1f3cf2bf51c3b0d"
+    },
+    "tiger_59_trio": {
+      "source": "exec-77086178-acdd-4811-9b53-5ff09d8a6af7.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A trio of enamel ammunition-room badges and paired long brass cartridge cases on a tartan work cloth. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "a331fe9f025f37280615b7730316f114e5a139afc19e29e4d4dc191bda68eec8"
+    },
+    "black_friday": {
+      "source": "exec-1139ece8-0e07-4e0c-a837-816314c7c770.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A row of black lacquer launch plaques with brass edges glinting in a midnight shipyard window. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "fda8f73204a5386fa1cc974d4b9c4f0fe038b893dbbf6f8139210002700e48fc"
+    },
+    "bb_scouting": {
+      "source": "exec-17edc41f-5664-4345-8b95-075ea15598d3.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: An observer peeks around a rusted bulkhead through a long brass telescope in hard sidelight. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "4fbc5adbb94eb6df3d92cfaa33e48fef5f1c4dc248b22b3577a04ef470c8f4a2"
+    },
+    "devastating_strike": {
+      "source": "exec-49384b11-25a6-4fa5-a6a2-aa7049263a54.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A high white column of sea spray pierced by a flash of vermilion lighting a glass prism on a watch platform. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "bf82c906d460f009e12047dbe52a48bbda10b8d7cef9830a03d7aa5ddd246112"
+    },
+    "ramming": {
+      "source": "exec-0c29201a-40fe-42e8-bed9-911bdb8dd6f7.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Two massive harbor fenders driven together, ripped timber splinters and violently buckling iron rings at water level. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "965d7b6290758adaa258e6abd1d1d715ac991dd1ffc0c30ee787bf9b5b9c95aa"
+    },
+    "azur_lane": {
+      "source": "exec-d1051038-d2e4-4146-9f08-7878d62cda4d.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Cornflower-blue signal ribbons and a small porcelain gull at an azure harbor festival stall. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "42d2b8625c12deea690195c8a58bc77909abc94cf262f11f104b377eba31eee2"
+    },
+    "submarine_free": {
+      "source": "exec-b1d9078a-4e4f-46b4-a454-914b0953f73c.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A silver votive medallion and white lilies floating on undisturbed clear shallow water. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "d1760dada908c8ff88f6b11373660eef40cbff479fd9ee2477a29afca3d8b488"
+    },
+    "solo_2k": {
+      "source": "exec-3219cd05-0204-4cab-ab0a-8f3d1adbb681.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: One pair of salt-whitened boots at the end of a long empty quay before dawn. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "c80893888abd170aca32c7c8b536fd4b796b3c78c3f71a4fd56304f791bc2ce5"
+    },
+    "credit_ship_trio": {
+      "source": "exec-2eae9c37-9c7d-4c2e-9d61-375314206cdb.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A paymaster's brass balance with three canvas purses and loose coins, green felt and warm sunlight. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "53ff08fdf6c0160f732476dba1262461eef67d42bc8e0a7e4afc8527e25c16be"
+    },
+    "arson_combo": {
+      "source": "exec-55628589-68fb-42b1-b673-023b40addbc6.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Twin orange blazes reflected in two dark portholes while smoke washes across wet deck planks. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "56b410b8e7e48461d667032185156a01eb108d7c171657e2024f6b3a98fae12c"
+    },
+    "low_account_damage": {
+      "source": "exec-83e7d3d6-2e26-45af-a284-9902e4970db0.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A sailor peacefully enjoying tea and a dog-eared paperback from a folding chair on the pier. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "4b8664539df06696e24518dc2e761adb0c8d80cbc1d1623c49cc7acc131a9ccb"
+    },
+    "black_storm_damage": {
+      "source": "exec-638b4f55-1d30-492e-be7e-7ac356017c3a.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A dented black sea chest surviving a breaking wave in driving rain, orange rescue line as focal point. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "0a80a44afce11f6dbbd000859188419f53c35c2cf99b8d8ee168464fd01178a0"
+    },
+    "dreadnought_1000": {
+      "source": "exec-84f55a2b-1d65-432b-9b70-86c26312dfe0.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A battered steel breakwater caisson meeting a huge curling wave head-on, low perspective. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "b38fed1f88e20e761a4d2f2cc9ee6e0a418d88ad0d2152df02fc55c9add945dd"
+    },
+    "yodo_100": {
+      "source": "exec-73e9f5ef-666e-4a5e-9513-73c5631a0fdc.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Vintage lacquered Japanese lunch tin open beside a brass watch log in soft noon light. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "fb4cfbe063313524b32a6b9d26ff31ac8d0f458d64f9db9d7ee035f94219ff88"
+    },
+    "die_hard_50": {
+      "source": "exec-b6098faf-4640-4b5a-b54f-6e6a6fd30535.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A soot-darkened emergency hatch opening into dawn light, one gloved elbow pushing up through it. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "dba6d5132d574a1b3d0ffa4c9536894bdbb6039e80e1b5e0fd3c41cac0b1ebb9"
+    },
+    "solo_2k_winrate": {
+      "source": "exec-6a77e536-ace3-4d1c-ab5c-617799c3e3c4.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A single lantern carried down a gale-lashed pier at night, dozens of faint tally marks gouged in its handle. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "a1b3c3c8a9c6f22bb7b1a60269802f22a94bb9efe3e8f39a0546f32698985378"
+    },
+    "sea_star_500": {
+      "source": "exec-8e60eb27-0b1f-4c6f-90d3-f6eae0bba222.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A fisherman's trawl lifting bright starfish from the sea, drops glitter in dawn light above a bucket. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "a52ccbec3f581252222fdc5d2037fddcbc2e8c5d8be7c9611acd1e80658e0b07"
+    },
+    "roussillon_78": {
+      "source": "exec-da212e01-6671-46e5-a214-1be1d33f2559.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A weathered French logbook secured by a tricolour bookmark underneath a brass ship's bell. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "95fb0c0453002c6490da4115488ec8c374b67bde3bc9a4b8b383aa195eedf646"
+    },
+    "low_tier_avg_100k": {
+      "source": "exec-4efe6e09-747c-47fa-b814-96bfed71d495.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: An oily rag and little antique sight resting against a battered junior gunnery cup on a school desk. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "696bf2385595d8a3e3011c714546631384b903a3266ea0ec1879c1c1e5516abc"
+    },
+    "christopher_colombo": {
+      "source": "exec-99629e6a-9880-4467-811f-9a1439047fbf.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Empty Italian harbor theater, open floodlit gate and abandoned admiral's chair, distant gulls and dramatic shadow. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "b4830f88d0562fc223a946d40921e2bbf8e44527650a873f53da458615d1fa57"
+    },
+    "superships_all_80": {
+      "source": "exec-6a85c1a9-52b5-4b48-a476-05eac2a389e7.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Two precious gilded harbor keys suspended over opposite sides of a grand port blueprint. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "eae617cbcca196fdb45d79e504e766155771cb62b9ee4d3af05a0136bbb11973"
+    },
+    "premium_1": {
+      "source": "exec-5033b176-bdd0-4cce-b736-c282c71537a1.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A single ripe red apple and a bright brass launch key on a brown paper wrapper. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "e3b2093eb2ea6e2106e4f0fa9995e24a58acf63b67d42f547eac6c81777cf28d"
+    },
+    "high_tier_submarines_all": {
+      "source": "exec-cf8f8773-18f7-4605-8705-3ebf6696711d.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: An expired rental ticket pinned to a closed submarine access hatch, lines of numbered brass key hooks with no legible lettering. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "f1fcba2411237445e2cfc946dca57944a41ce9956a2dcbec0cd4ed318e03e9b5"
+    },
+    "incomparable_69": {
+      "source": "exec-717c2991-9ed3-4438-a8aa-00db8ec0e306.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A British naval watch officer's pocket chronometer and a long ribbon of repeated duty punches. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "316db57453a506af61f88a5b5cd4be34e27395d0edb568e79b8b844dd17ff73e"
+    },
+    "german_bb_tech": {
+      "source": "exec-bca7a1f8-e2ae-46f3-b0fd-639ded10582b.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: An engineer's cracked leather gloves laid on well-worn black steel plates, rivet heads in dramatic side light. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "8a83d82ef278ede3f5e7a6c4df216d03f24ca7c73d1df8cfda35c5ef978e6f1e"
+    },
+    "premium_10": {
+      "source": "exec-c40cab2e-ee9a-4613-9a37-c1c2ccd07a78.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A wet open money pouch on a harbor staircase, coins sinking out of reach in green water. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "0351c443f7a2d54704bcebc5d466529e270468853689b73cf7a97a08e84af86c"
+    },
+    "premium_10_pct": {
+      "source": "exec-ab8fb0e7-6b56-4154-975a-829e366cd1e0.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A tempting brass fishing lure catching a single coin above a slate-blue pier. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "99f767c9e5ac9afabf3646ed20fd071708e69e025bb67500304373914d1cbf4a"
+    },
+    "high_tier_carriers_all_40": {
+      "source": "exec-6eb7eed1-c9d6-4c57-bc41-4dccea8a8e52.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Parallel flight-deck signal flags drying under a hangar roof and a row of chalk aircraft parking marks. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "d4ca27d071eeb44a39ec46bf4c79e91eafc1a7c15fff0ecd0e4a0a86978bcccd"
+    },
+    "premium_25_pct": {
+      "source": "exec-dfbbe447-ab70-4453-9c60-35cae4c30c19.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A port purser sliding a purple wax-sealed invitation under a brass service wicket. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "91740df895b2ee242f2f71d330fed3cfdc1c8c7ec70fb7119684bbc45c877e54"
+    },
+    "steel_5": {
+      "source": "exec-c43fb769-95f6-4ce0-bda5-f50bc09679e3.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Five metal samples showing successive temper colors beside a worn smith's hammer. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "4368549269dd085fdc0dc28b50a72ee553ed6dd44b404571bfa9676a9bc837a1"
+    },
+    "german_bb_mecklenburg": {
+      "source": "exec-8be3b2c9-9250-4258-a5c9-ff2f34fb138b.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A brass builder's plaque emerging from wood shavings on a Mecklenburg dockyard workbench. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "dc0db6efc1784c402eb216aa7f4c6eab73e0e6fb145e690ffe78554fb6051567"
+    },
+    "steel_1": {
+      "source": "exec-576c7198-a3af-42a8-ac28-5b03fe02f2cd.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A single glowing billet gripped by tongs at a dark steelworks furnace mouth. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "42143f825eb308f584ad45fdeb329dc70effc281553d51944a5dac78b3112439"
+    },
+    "steel_10": {
+      "source": "exec-24112251-8109-4cf5-9416-03d60575c607.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: White-hot ribbons of molten steel pouring through a foundry trough in sweeping perspective. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "3a271e66c1c6f6541f01af9c0a2615aefb13d4b842666530dbb7e3a43e333e2c"
+    },
+    "premium_75_pct": {
+      "source": "exec-4161be5f-b7bd-467c-9bc8-6180d4fa24f0.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Golden brass scrap being cast back into bright new ingots, dramatic orange furnace reflected in goggles. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "7e674082fe0627e6eea25d36d040dccfb3b05f0cd57dd370ec26d2b7fadc2c82"
+    },
+    "steel_15": {
+      "source": "exec-7005874b-9d09-4b21-a95d-3165b3b4dd97.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A gray work jacket with a temporary brass badge hooked beside the foundry time clock at shift change. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "1ded3fda35d717c1ab95894355307b2741596f320e5cd5271f7aa5f6c96a630b"
+    },
+    "account_age_2": {
+      "source": "exec-4de7fad0-c55a-4d38-b21e-bf97cb24c86a.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Quietly abandoned radio headphones on a stool by a rain-spattered dawn porthole. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "75024896a84972b242617f7bc36f14e4df461f2c6a1328d9583945d6b112521a"
+    },
+    "account_age_6": {
+      "source": "exec-369e08ec-3e12-4711-8584-f5609b5173c7.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A pale abandoned lantern emerging from green fog at a deserted mooring, ghostly reflection. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "2e50aefcb1cba6eb216d712a824f758e4844851c60675c771f2b2c75eaf4674a"
+    },
+    "hildebrand_38": {
+      "source": "exec-57cf9c82-81a6-4d8a-925a-dc5b5698c2c5.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A folded flight-deck plan beneath a catapult trolley wheel, several experimental tracing-paper studies overlap. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "21b47d63fc19c9c2f2d2bcf397d198ce30a247e0bd7c59ba250595438150cc37"
+    },
+    "account_age_8": {
+      "source": "exec-aa2b6eee-7148-4fae-9b36-66968f71cc11.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A veteran's creased deck cap beside a tower of well-used tin mugs in a cramped cabin. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "fe8546621eceb4d2b2ecb77bf2e92aa6fec9ea80027a3407ce539ae3af9bbaae"
+    },
+    "premium_50_pct": {
+      "source": "exec-2b621878-95e6-4cc6-90be-6c994e25baf9.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A chunky hand-carved wooden piggy bank lined with brass tokens in a chandler's shop. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "eb3695fcb4a8bb2dfa3852cd5c3fb917876210001041abad49c9e41c1af87627"
+    },
+    "account_age_4": {
+      "source": "exec-8531d502-95a2-46c5-a4f1-1f2f339a797c.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A once pristine sign-up document curled and coffee-stained under a stubby pencil in late amber light. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "df6847afa3d4cbaf8c991b975277cb12f4039fc3b06339f3507e64077bbc39e1"
+    },
+    "thunderer_kurfurst": {
+      "source": "exec-9e61b6c2-46dc-45bd-8ae6-832fbc5835d1.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Two battered contrasting officers' cups lashed together with signal halyard on a stormy dock. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "a0b8c249c649c5269ca2ba1e844d2116176d9be6aff8facaa099fdf0f14e5651"
+    },
+    "unsinkable_10": {
+      "source": "exec-73783236-438b-4486-a3ec-905a8ae9618a.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: Bright red manual bilge pump expelling water across flooded deck planks, shafts of cold daylight. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "721c863834c8c5c9f7ecc508df0824c0e6846349d068b1dfab7718393e037165"
+    },
+    "flesh_wound_200": {
+      "source": "exec-29f4ef31-a6e2-4950-b69d-dc20f7bbfe6a.png",
+      "prompt": "Original historical naval collectible card illustration, horizontal 3:2 full bleed, single strong silhouette, vintage 1940s gouache and layered lithographic ink, muted petrol blue, aged ochre, charcoal, warm paper grain, deliberate edges and natural light. Draw this distinct scene: A torn navy signal flag still flying above a flooded mast bracket after a storm. Design for a tight crop on a small playing card. No legible lettering, numbers, brand logos, frames, card mockup or identifiable ship models.",
+      "sha256": "137e62673c61e58d34da8c5a38e9f6787edf63eac08081fa3aca660deca8bed0"
+    }
+  },
+  "smoke": {
+    "file": "../sea-smoke.webp",
+    "source": "exec-d5b0f594-b536-4adb-9316-2e9bc2c0572b.png",
+    "prompt": "A single low and broad bank of drifting blue-grey naval fog, isolated on a fully transparent canvas with ample transparent margin on every side. Soft irregular billows, semi-transparent fine wisps, film-grain silver highlights, side lighting and charcoal shadows in period photographic tones. Landscape sprite for layering over a vintage paper playing card. No horizon, sea, silhouettes, objects, typography, frame or cast shadow."
+  }
+}

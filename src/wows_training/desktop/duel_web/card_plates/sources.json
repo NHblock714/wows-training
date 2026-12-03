@@ -1,0 +1,40 @@
+{
+  "generator": "ImageGen",
+  "assets": {
+    "fleet-base.webp": {
+      "source": "exec-f87effed-50c8-499b-a37b-f0d236b5cbf9.png",
+      "prompt": "A single portrait 2:3 blank material backplate texture for a premium original naval tactical trading card's illustration well. Entire full bleed physical sheet, subtle grayscale warm-gray cartographic linen / cotton-rag paper illuminated straight overhead, old technical engraving of wide spaced bathymetric contour arcs only in top corners and along the sides. A calm matte evenly lit central horizontal 72% with low contrast carefully left clear where a real grayscale ship render will be composited in software. Beautiful microscopic fibres and intricate restrained edge lines, graceful clean long sweeps, direct orthographic scan, neutral hue. Texture only, no apparent printed card border, no frame, no text, no numbers, no grids of cards, no scenery, no objects, no ships, no bevel.",
+      "sha256": "e7c8be466a4cce4e131febc3d4817b5703646d6308754798818b4a829d606104"
+    },
+    "fleet-white.webp": {
+      "source": "exec-4704bdab-15ff-4757-9d8d-8e9c730039b9.png",
+      "prompt": "Portrait 2:3 full bleed scanned surface swatch for an original naval card design, luminous ivory and pearl-gray laid paper. Authentic subtle letterpress cross-hatching over tightly woven cotton fibres, tiny dry embossed construction lines and three small alignment notches confined to edges. Extremely calm bright centre for readable UI. Uniform overhead illumination, neutral desaturated white. No symbols in the centre, text, numbers, vessels, objects, frame, interfaces or watermark.",
+      "sha256": "d58b3ecf2d83d1ff6e8e27f5c2b3af0bbdbd44b886f999b211ec04956e2e2d9e"
+    },
+    "fleet-green.webp": {
+      "source": "exec-62169002-e6de-4161-903f-a221d52a7ea9.png",
+      "prompt": "Portrait 2:3 full bleed premium archival surface swatch. Pale sage and sea-glass zinc plate with raised gentle looped bundles of tidal depth contours, selective verdigris speckles along the outer corners, fine parallel curved lines receding into a clean pale center. Technical ocean cartography and wood-block print rather than noisy fantasy. Neutral bright field for overprinting. No text, letters, numbers, symbols, ship, border or UI.",
+      "sha256": "35fe0c7064977f8f9767f3d41ebad333336c2cf11b54e808ea007fc2d0b4d7ca"
+    },
+    "fleet-blue.webp": {
+      "source": "exec-9c353abb-d7c0-4c14-84c2-181e213ceb8e.png",
+      "prompt": "Portrait 2:3 full bleed pale powder-blue naval technical cyanotype printing surface with fine grids within intricate wavefront rings, sporadic drafting crosses and depth traces confined to edges, bright clear centre. Subtle photographic fibres and visible cyanographic process, blue-gray tone-on-tone. No writing, numbers, subjects, objects, ships, interface, or rendered border. Straight overhead reference texture.",
+      "sha256": "c82a8ae42dc68842e8dba7684e9d199bd5f66a0d9158e04e488383e37e002710"
+    },
+    "fleet-purple.webp": {
+      "source": "exec-b4082f3e-2098-4bf1-b182-49df83042f02.png",
+      "prompt": "Portrait 2:3 full bleed pale lavender laid paper with smooth guilloché curls and staggered wide interlocking arcs printed as secure-document engraving, restrained violet iridescence aimed toward opposing corners, bright pale non-cluttered central field. Finely detailed sophisticated intaglio and believable fibres, precise straight overhead photo texture. No logos, icons, letters, numbers, objects, graphic layout, ship, border or interface.",
+      "sha256": "24b34fe03086166de57aca6a03b59e192b417bdaad86b64f32d3e7cbd2ecf0d2"
+    },
+    "fleet-gold.webp": {
+      "source": "exec-f360550a-0143-493e-bada-ada2fe848a8c.png",
+      "prompt": "Portrait 2:3 full bleed pale warm parchment with a fine pale-gold radar-rosette and compass bearing spokes engraved across the outer third, subtly stamped antique brass pinstripe and layered pressed metallic leaf, visible ivory centre field left quiet for card data. Quiet contemporary premium naval archives. No nautical ship, no numbers, no words, no logo, no frame, no UI, no hard border; top-down flat material swatch.",
+      "sha256": "c503a4dd634aafd18bd04485bde1a9c527489400fa0891e2bb76603cd185af29"
+    },
+    "fleet-red.webp": {
+      "source": "exec-46953263-bf12-4cdc-a10c-e20be555a011.png",
+      "prompt": "Portrait 2:3 full bleed pearl pink-red card stock with delicate copper-red foil moiré spooling into diagonal wave facets, refined red lacquer hairlines interweaving at the outer corners, occasional ultra-fine ruby metallic glint in thin lamination. Bright neutral rose centre left clear. Futuristic rare naval material treated as a flat photographed print sample. No words, text, numbers, emblems, ships, objects, border, or interface.",
+      "sha256": "0ab66e6bd56d2e36f159831a1601b975b90fe6c9b085e8c2ecc5271665dbe56b"
+    }
+  }
+}

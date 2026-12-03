@@ -177,12 +177,16 @@ class ConstellationBackdrop(QWidget):
 class InteractiveDonut(QWidget):
     """A selectable, animated distribution with a labelled legend."""
     activated = Signal(object)
+    hoverChanged = Signal(object)
 
-    def __init__(self, kind, parent=None, *, heading=None, unit='场', colors=None, compact=False):
+    def __init__(self, kind, parent=None, *, heading=None, unit='场', colors=None, compact=False, total_caption=None,
+                 center_summary=None):
         super().__init__(parent)
         self.kind = kind
         self.heading = heading or ('舰种场次' if kind == 'class' else '等级场次')
         self.unit, self.colors, self.compact = unit, colors, compact
+        self.total_caption = total_caption or ('成员' if compact else '场次')
+        self.center_summary = center_summary
         self.rows = []
         self.total = 0
         self.selected = None
@@ -253,6 +257,7 @@ class InteractiveDonut(QWidget):
         else:
             self._hover_weights = {key:float(key==identity) for key,_,_ in self.rows}
             self.update()
+        self.hoverChanged.emit(identity)
 
     def _highlight_frame(self, progress):
         self._hover_weights = {key:self._hover_start.get(key,0.)+(float(key==self.hovered)-self._hover_start.get(key,0.))*float(progress) for key,_,_ in self.rows}
@@ -406,7 +411,10 @@ class InteractiveDonut(QWidget):
         active = next((row for row in self.rows if row[0] == self.hovered and self.hovered is not None), None)
         if active is None and self.selected is not None:
             active = next((row for row in self.rows if row[0] == self.selected), None)
-        number=share_text(active[2],self.total) if active else f'{self.total:,.0f}'
+        if active:
+            number, caption = share_text(active[2],self.total), active[1]
+        else:
+            number, caption = self.center_summary or (f'{self.total:,.0f}', self.total_caption)
         font=face(self._fonts['tech'], min(17, max(11, round(inner*.65))))
         p.setFont(font)
         while p.fontMetrics().horizontalAdvance(number)>inner*2-4 and font.pixelSize()>10:
@@ -415,7 +423,6 @@ class InteractiveDonut(QWidget):
         number_box = QRectF(center.x()-inner+1, center.y()-min(20.,inner*.87), 2*inner-2, min(24.,inner*.98))
         p.drawText(number_box,Qt.AlignmentFlag.AlignCenter,number)
         p.setFont(face(self._fonts['chinese_tech'], min(13, max(9, round(inner*.49)))));p.setPen(QColor(tone.MUTED))
-        caption = active[1] if active else '成员' if self.compact else '场次'
         caption = p.fontMetrics().elidedText(caption,Qt.TextElideMode.ElideRight,max(1,int(2*inner-3)))
         caption_box = QRectF(center.x()-inner, center.y()+min(4.,inner*.06), 2*inner, min(20.,inner*.80))
         p.drawText(caption_box,Qt.AlignmentFlag.AlignCenter,caption)

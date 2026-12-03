@@ -39,6 +39,14 @@ def _layout(version):
     return weapon_damage_fields(fields)
 
 
+def verified_result_profile(report, version):
+    if version == CURRENT:
+        return (report.get("ordinary") or {}).get("profile_sha256") == HASHES[CURRENT + ".json"]
+    stats = report.get("statistics") or {}
+    return (version == OLD and stats.get("profile_sha256") == _OLD_PROFILE_SHA
+            and stats.get("schema_version") == 1 and stats.get("client_version") == OLD)
+
+
 def _settlements(report, version, player):
     arena = report.get("arena_id")
     common = report.get("post_battle_common") or {}
@@ -470,9 +478,9 @@ def build_performance_evidence(report, review, focus_entity_id=None, *, focus_te
     player = players[focus]
     name = participants[focus]["name"]
     ordinary, stats = report.get("ordinary") or {}, report.get("statistics") or {}
-    is_current = version == CURRENT and ordinary.get("profile_sha256") == HASHES[CURRENT + ".json"]
-    is_old = (version == OLD and stats.get("profile_sha256") == _OLD_PROFILE_SHA and stats.get("schema_version") == 1
-              and stats.get("client_version") == OLD)
+    result_profile = verified_result_profile(report, version)
+    is_current = version == CURRENT and result_profile
+    is_old = version == OLD and result_profile
     old_combat = version == OLD and (report.get("combat") or {}).get("schema_version") == 1
     rows = []
     unknown = []

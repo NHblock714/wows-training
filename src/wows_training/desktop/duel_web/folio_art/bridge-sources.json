@@ -1,0 +1,70 @@
+{
+  "generator": "Built-in ImageGen",
+  "assets": {
+    "launch-solo.webp": {
+      "source": "exec-efea3ed8-2610-4965-89cc-78056c1fbf0c.png",
+      "source_crop": [
+        14,
+        47,
+        2066,
+        706
+      ],
+      "width": 640,
+      "height": 206,
+      "prompt": "Front-on orthographic macro photograph of ONE completely blank historical naval desk push button faceplate, horizontal wide rectangular proportions approximately 2.75:1 width to height, genuinely transparent background around the entire button, closely framed, whole outline included. Shape is a softly rounded rectangle with all four corners gently rounded; a modest raised lip follows all four sides and turns continuously around all four corners as one well-crafted manufactured piece, including both lower corners. A shallow edge bevel and a hint of underside thickness, flat even illumination from upper left. Keep middle 83% clear to overlay two lines of typography. Edges narrow and calm. Inspired by a vintage naval chart table. No text, lines of writing, numbers, symbols, emblems, arrow, cut-paper angles, holes, or tabs. Do not depict a scene, cast shadow outside the button, multiple buttons or UI. Surface: deep bottle-green subtly grained naval enamel, pale worn nickel-brass rim and discreet satin burnish at the grip edges. Dark face field suitable for warm ivory lettering.",
+      "sha256": "96e81f246559f5a88c1194119316386566413569c029042b5f93763c25b3e7d0"
+    },
+    "launch-room.webp": {
+      "source": "exec-0a711dfa-f72c-4c7a-a22a-e52963e1b851.png",
+      "source_crop": [
+        22,
+        31,
+        2052,
+        724
+      ],
+      "width": 640,
+      "height": 218,
+      "prompt": "Front-on orthographic macro photograph of ONE completely blank historical naval desk push button faceplate, horizontal wide rectangular proportions approximately 2.75:1 width to height, genuinely transparent background around the entire button, closely framed, whole outline included. Shape is a softly rounded rectangle with all four corners gently rounded; a modest raised lip follows all four sides and turns continuously around all four corners as one well-crafted manufactured piece, including both lower corners. A shallow edge bevel and a hint of underside thickness, flat even illumination from upper left. Keep middle 83% clear to overlay two lines of typography. Edges narrow and calm. Inspired by a vintage naval chart table. No text, lines of writing, numbers, symbols, emblems, arrow, cut-paper angles, holes, or tabs. Do not depict a scene, cast shadow outside the button, multiple buttons or UI. Surface: warm pale ivory-tan satin enamel, a finely oxidised dark bronze perimeter and two miniature flush flat rivets near opposite edges. Muted cream with a hint of champagne, subtle enamel crazing near the edge; center of the ivory face is quiet for dark lettering. An actual physical button, not a file tab or a piece of paper.",
+      "sha256": "1a0a9d4d9fe11f39779629dafc24a710a99f04da31df992431c09d41644d1fd0"
+    },
+    "flagship-friendly.webp": {
+      "source": "exec-f4fa6243-63a5-480a-a871-b900ea4d0cdd.png",
+      "source_crop": [
+        5,
+        175,
+        2168,
+        545
+      ],
+      "width": 1400,
+      "height": 239,
+      "prompt": "A SINGLE very wide, low-profile rectangular status plaque for the bridge of an authentic 1940s naval vessel. Product asset: front-on perfectly flat orthographic scan, landscape panorama with the plate AT LEAST nine times wider than tall. Entire outline fully visible, tightly cropped with a small transparent margin. A full finished perimeter, shallow rounded corners, thin raised satin metal beading continuous around each side, a narrow inner line, hints of dark patina at joints and small screw heads in only the four outer corners. The inset centre is one quiet continuous undivided field, tone-on-tone understated woven/hammered grain, use-worn finish concentrated at the rim, 85 percent of interior left open for live data to be printed on top. Gentle upper-left illumination. No text, writing, numerals, icons, devices, gauges, no painted slots/panels/windows/segments, badges, separators, knobs, shadows outside plaque, or decorative furniture. Not a mockup. Only one bar. Material treatment: dark maritime bottle-green enamel mounted on blackened brass with a fine warm brass lip. Tone of the surface is patinated deep green/teal, subtly lighter toward far left. Eye-level navigation instrument nameplate, classic, utilitarian, premium.",
+      "sha256": "5c2a1e00057986111eb2a69c2d4f8086bc89ca3bb1f4fd6d4eac4308c9a3f691"
+    },
+    "flagship-enemy.webp": {
+      "source": "exec-d9637866-ddef-4752-8e28-8d2448f0765b.png",
+      "source_crop": [
+        7,
+        164,
+        2166,
+        557
+      ],
+      "width": 1400,
+      "height": 255,
+      "prompt": "A SINGLE very wide, low-profile rectangular status plaque for the bridge of an authentic 1940s naval vessel. Product asset: front-on perfectly flat orthographic scan, landscape panorama with the plate AT LEAST nine times wider than tall. Entire outline fully visible, tightly cropped with a small transparent margin. A full finished perimeter, shallow rounded corners, thin raised satin metal beading continuous around each side, a narrow inner line, hints of dark patina at joints and small screw heads in only the four outer corners. The inset centre is one quiet continuous undivided field, tone-on-tone understated woven/hammered grain, use-worn finish concentrated at the rim, 85 percent of interior left open for live data to be printed on top. Gentle upper-left illumination. No text, writing, numerals, icons, devices, gauges, no painted slots/panels/windows/segments, badges, separators, knobs, shadows outside plaque, or decorative furniture. Not a mockup. Only one bar. Material treatment: dark oxblood and soot-brown lacquer mounted on blackened bronze, reddish-brown on far left grading very gently towards charcoal/brown on the right. Dim warm copper high points on edges; subtle grained oxidized metal and deep wine tones, matte background for bright type.",
+      "sha256": "85e8bfc7501cae59b13b677c8614d34f145e71086e8d0728df045ac82c719f59"
+    },
+    "flagship-readout.webp": {
+      "source": "exec-9df6161b-efff-4c63-b6ea-e390b5116ab3.png",
+      "source_crop": [
+        9,
+        14,
+        2163,
+        710
+      ],
+      "width": 460,
+      "height": 149,
+      "prompt": "One single frosted instrument readout inset from a 1940s ship's bridge, a small blank dark charcoal inset glass over subtly grained near-black graphite with a slim soft-edged rubbed graphite bezel, front on macro photo, rectangular about three times wider than tall, gently rounded 4mm corners, cast light minimal, human craftsmanship, matte with a barely visible diagonal satin reflection only near the top left corner. Restrained worn warm-gunmetal inner lip. Neutral smoke-grey dark surface which will accept overlaid pale legible numbers and labels in a historical maritime card game. Transparent around complete outline. No text, markings, meter, icons, corner screws or hardware. Entire polished frame fully visible without cropping. No objects outside the frame.",
+      "sha256": "f9316e5aa08349b0754e551a3c88d6d370224ccf9f7deea9729bda07f72d8c09"
+    }
+  }
+}

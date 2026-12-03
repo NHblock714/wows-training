@@ -1,6 +1,7 @@
 """Public career projections using the F1 WOWS calculations and dated account snapshots."""
 
 from .f1_ratings import analysis, battle_style, challenges, clan, personal_rating, ships
+from .f1_ratings.achievement_catalog import highest_earned_achievement_rows
 from .f1_ratings.models import PlayerStats
 
 
@@ -91,7 +92,7 @@ def player_ratings(career, profile, *, species=None, tier=None, achievements=Non
         result['styles'] = battle_style.infer_battle_style(full_scores, stats, frame)
     pr = profile.get('rating') or {}
     if pr.get('battle_power') is not None and not frame.empty:
-        earned_ids = {row['id'] for row in gallery if row['status'] == 'earned'}
+        earned_ids = {row['id'] for row in highest_earned_achievement_rows(gallery)}
         earned_rarities = {rule.id: rule.rarity for rule in challenges.CHALLENGES if rule.id in earned_ids}
         ship_battle_records = ((row.get('ship_id'), (row.get('statistics') or {}).get('battles'))
                                for row in fleet.get('ships') or ())

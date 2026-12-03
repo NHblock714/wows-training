@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from copy import deepcopy
 from dataclasses import asdict
 import hashlib
 from io import BytesIO
@@ -167,6 +168,7 @@ def probe(args):
     death_sources = []
     cap_states = {}
     score_limits = []
+    hold_mission_samples = []
 
     class Collector(TimelineCollectorPlayer):
         def _get_definitions(self, version):
@@ -364,6 +366,12 @@ def probe(args):
                     state = props.get("state")
                     missions = state.get("missions") if isinstance(state, dict) else None
                     if isinstance(missions, dict):
+                        holds = missions.get("hold")
+                        if isinstance(holds, list) and (not hold_mission_samples or hold_mission_samples[-1]["rules"] != holds):
+                            hold_mission_samples.append({"rules": deepcopy(holds), "source": {
+                                "field": "BattleLogic.state.missions.hold", "packet_type": frame.type,
+                                "packet_offset": frame.offset, "packet_clock": frame.clock,
+                                "entity_id": logic_entity.id}})
                         fields = score_limit_fields(missions)
                         if not score_limits or any(score_limits[-1][key] != value for key, value in fields.items()):
                             score_limits.append({"packet_clock":frame.clock, **fields})
@@ -391,7 +399,7 @@ def probe(args):
     roster = []
     for avatar_id, p in players.items():
         roster.append({"avatar_id": avatar_id, **{k: p.get(k) for k in (
-            "name", "accountDBID", "shipId", "shipParamsId", "teamId", "maxHealth", "_player_kind")}})
+            "name", "accountDBID", "shipId", "shipParamsId", "teamId", "maxHealth", "clanTag", "_player_kind")}})
     participants = [p for p in roster if p.get("_player_kind") != 3 and p.get("shipParamsId")]
     observers = [p for p in roster if p.get("_player_kind") == 3]
     combat = combat_capture.finish(participants, packet_clock_max or 0.0) if combat_capture is not None else None
@@ -601,6 +609,7 @@ def probe(args):
         "cap_team_changes": collector.cap_team_change_samples,
         "team_score_samples": collector.team_score_samples,
         "team_score_limit_samples": score_limits,
+        "hold_mission_samples": hold_mission_samples,
         "cap_state_samples": cap_states,
         "battle_state_schema_version": BATTLE_STATE_SCHEMA_VERSION,
         "event_counts": {"shots": len(collector.shots), "torpedoes": len(collector.torpedoes),

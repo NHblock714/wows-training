@@ -1,4 +1,5 @@
 """Read selected combat messages using the installed 13533378 client's wire definitions."""
+from copy import deepcopy
 from functools import lru_cache
 import hashlib
 from io import BytesIO
@@ -28,6 +29,7 @@ _TIMER_MODULES = {
 }
 _CAP_LOGIC_FIELD = 'InteractiveZone.componentsState.captureLogic'
 _SCORE_FIELD = 'BattleLogic.state.missions.teamsScore'
+_HOLD_FIELD = 'BattleLogic.state.missions.hold'
 
 
 class _NestedBits(BitReader):
@@ -133,6 +135,7 @@ class CurrentCombat(CombatCapture):
         self.cap_states = {}
         self.team_scores = {}
         self.score_limits = []
+        self.hold_mission_samples = []
         self.logic_evidence = BattleLogicEvidence()
         self._zone_positions = {}
 
@@ -182,6 +185,9 @@ class CurrentCombat(CombatCapture):
         if field not in (None, 'state'):
             return
         missions = (props.get('state') or {}).get('missions')
+        holds = missions.get('hold') if missions else None
+        if isinstance(holds, list) and (not self.hold_mission_samples or self.hold_mission_samples[-1]['rules'] != holds):
+            self.hold_mission_samples.append({'rules': deepcopy(holds), 'source': self.source(_HOLD_FIELD)})
         teams = missions.get('teamsScore') if missions else None
         if isinstance(teams, list):
             scores = {row['teamId']: row['score'] for row in teams
@@ -344,6 +350,7 @@ class CurrentCombat(CombatCapture):
             'cap_state_samples': self.cap_states,
             'team_score_samples': self.team_scores,
             'team_score_limit_samples': self.score_limits,
+            'hold_mission_samples': self.hold_mission_samples,
             'time_analysis': timing,
         }
 

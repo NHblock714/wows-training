@@ -1,0 +1,3973 @@
+{
+  "build": "13699633",
+  "region": "ASIA",
+  "gameparams_sha256": "132bef89be7b90a0ff0122bef9f656feec09b6b371b446e8ca4b829a474443a6",
+  "index_sha256": "5618573c7124bcb204e78a53b1ae9fc1a3ec4d692d09c1b961ec301169ecbcf6",
+  "ships": {
+    "3550459600": [
+      {
+        "key": "PJAB211_SHINANO",
+        "index": "PJAB211",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "B7A Ryūsei",
+        "module": "PJUB910_TB_SHINANO",
+        "component": "A_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Shinano",
+                "type": "healForsage",
+                "seconds": 15.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "JAP_8_10",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 100.0,
+                "charges": 4
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PJAD509_SHINANO",
+        "index": "PJAD509",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "J5N Tenrai",
+        "module": "PJUD910_DB_SHINANO",
+        "component": "A_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Shinano",
+                "type": "healForsage",
+                "seconds": 15.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "Shinano_Default",
+                "type": "planeSmokeGenerator",
+                "seconds": 10.0,
+                "cooldown": 90.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PJAL910_SHINANO",
+        "index": "PJAL910",
+        "type": "Skip",
+        "type_label": "跳弹轰炸机",
+        "name": "B7A Ryūsei",
+        "module": "PJUL910_SB_SHINANO",
+        "component": "A_SkipBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Shinano",
+                "type": "healForsage",
+                "seconds": 15.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "JAP_8_10",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 100.0,
+                "charges": 4
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "4179605488": [
+      {
+        "key": "PAAB110_Midway_stock",
+        "index": "PAAB110",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "AD-1 Skyraider",
+        "module": "PAUB905_CV10_TB_STOCK",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PAAB210_Midway_top",
+        "index": "PAAB210",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "BTD Destroyer",
+        "module": "PAUB906_CV10_TB_TOP",
+        "component": "A2_TorpedoBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAD110_Midway_stock",
+        "index": "PAAD110",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "AD-1 Skyraider",
+        "module": "PAUD905_CV10_DB_STOCK",
+        "component": "A1_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PAAD210_Midway_top",
+        "index": "PAAD210",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "BTD Destroyer",
+        "module": "PAUD906_CV10_DB_TOP",
+        "component": "A2_DiveBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAF110_Midway_stock",
+        "index": "PAAF110",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F4U Corsair",
+        "module": "PAUI904_CV10_F_STOCK",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PAAF210_Midway_top",
+        "index": "PAAF210",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F8F Bearcat",
+        "module": "PAUI905_CV10_F_TOP",
+        "component": "A2_Fighter",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PAAF310_Midway_top",
+        "index": "PAAF310",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F8F Bearcat",
+        "module": "PAUI906_CV10_F_TOP",
+        "component": "A3_Fighter",
+        "module_depth": 2,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3760175056": [
+      {
+        "key": "PBAB310_TB_MALTA",
+        "index": "PBAB310",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Blackburn Firebrand",
+        "module": "PBUB902_TB_MALTA",
+        "component": "A_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PBAD310_DB_MALTA",
+        "index": "PBAD310",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "Blackburn Firebrand",
+        "module": "PBUD902_DB_MALTA",
+        "component": "A_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PBAF310_F_MALTA",
+        "index": "PBAF310",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Blackburn Firebrand",
+        "module": "PBUI902_F_MALTA",
+        "component": "A_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3340744400": [
+      {
+        "key": "PJAB920_TAIHO_TOP",
+        "index": "PJAB920",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "C6N Saiun",
+        "module": "PJUB906_TB_TAIHO",
+        "component": "A_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "JAP_8_10",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 100.0,
+                "charges": 4
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PJAD920_TAIHO_TOP",
+        "index": "PJAD920",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "J5N Tenrai",
+        "module": "PJUD905_DB_TAIHO",
+        "component": "A_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PJAF920_TAIHO_TACT",
+        "index": "PJAF920",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "A8M Rikufū",
+        "module": "PJUI905_F_TAIHO",
+        "component": "A_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "JP_Lvl_10",
+                "type": "planeSmokeGenerator",
+                "seconds": 9.0,
+                "cooldown": 120.0,
+                "charges": 6
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "4279220208": [
+      {
+        "key": "PAAB052_Grumman_TBM3",
+        "index": "PAAB052",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Grumman TBM-3",
+        "module": "PAUB904_CV10_TB_STOCK",
+        "component": "PAUB904_CV10_TB_STOCK",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAD110_Midway_stock",
+        "index": "PAAD110",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "AD-1 Skyraider",
+        "module": "PAUD904_CV10_DB_STOCK",
+        "component": "PAUD010_Douglas_BTD_1",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAF110_Midway_stock",
+        "index": "PAAF110",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F4U Corsair",
+        "module": "PAUI901_CV10_F_STOCK",
+        "component": "PAUI029_Vought_F4U_1A",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "4179605200": [
+      {
+        "key": "PJAB110_Hakuryu_stock",
+        "index": "PJAB110",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "C6N Saiun",
+        "module": "PJUB903_CV10_TB_STOCK",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "JAP_8_10",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 100.0,
+                "charges": 4
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "JAP_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 5.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PJAB210_Hakuryu_top",
+        "index": "PJAB210",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "J5N Tenrai",
+        "module": "PJUB904_CV10_TB_TOP",
+        "component": "A2_TorpedoBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "JAP_8_10",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 100.0,
+                "charges": 4
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "JAP_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 5.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PJAD110_Hakuryu_stock",
+        "index": "PJAD110",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "A7M Reppū",
+        "module": "PJUD903_CV10_DB_STOCK",
+        "component": "A1_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PJAD210_Hakuryu_top",
+        "index": "PJAD210",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "J5N Tenrai",
+        "module": "PJUD904_CV10_DB_TOP",
+        "component": "A2_DiveBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PJAF110_Hakuryu_stock",
+        "index": "PJAF110",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "A7M Reppū",
+        "module": "PJUI903_CV10_F_STOCK",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "JAP_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 5.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PJAF210_Hakuryu_top",
+        "index": "PJAF210",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "A8M Rikufū",
+        "module": "PJUI904_CV10_F_TOP",
+        "component": "A2_Fighter",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "JAP_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 5.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "4179604944": [
+      {
+        "key": "PRAB901_A_NAKHIMOV_STOCK",
+        "index": "PRAB901",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Chyetverikov PT-1 (M-82)",
+        "module": "PRUB901_CV10_TB_STOCK",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USSR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PRAB902_A_NAKHIMOV_TOP",
+        "index": "PRAB902",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Polikarpov VIT-2 (VK-107)",
+        "module": "PRUB902_CV10_TB_TOP",
+        "component": "A2_TorpedoBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USSR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PRAF901_A_NAKHIMOV_STOCK",
+        "index": "PRAF901",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Lavochkin La-5FN",
+        "module": "PRUI901_CV10_F_STOCK",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USSR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PRAF902_A_NAKHIMOV_TOP",
+        "index": "PRAF902",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Lavochkin La-9",
+        "module": "PRUI902_CV10_F_TOP",
+        "component": "A2_Fighter",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USSR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PRAL901_A_NAKHIMOV_STOCK",
+        "index": "PRAL901",
+        "type": "Skip",
+        "type_label": "跳弹轰炸机",
+        "name": "Kochyerigin OPB (M-82)",
+        "module": "PRUL901_CV10_SB_STOCK",
+        "component": "A1_SkipBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USSR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PRAL902_A_NAKHIMOV_TOP",
+        "index": "PRAL902",
+        "type": "Skip",
+        "type_label": "跳弹轰炸机",
+        "name": "Sukhoi Su-6 (AM-42)",
+        "module": "PRUL902_CV10_SB_TOP",
+        "component": "A2_SkipBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USSR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3760174896": [
+      {
+        "key": "PGAB951_W_Voss_top",
+        "index": "PGAB951",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Ta 152C-1/R14",
+        "module": "PGUB951_TB_CV10_TOP",
+        "component": "A_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PGAF951_W_Voss_top",
+        "index": "PGAF951",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Me 155G",
+        "module": "PGUI950_F_CV10_STOCK",
+        "component": "A_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PGAL951_W_Voss_top",
+        "index": "PGAL951",
+        "type": "Skip",
+        "type_label": "跳弹轰炸机",
+        "name": "Ta 152C-1/R14",
+        "module": "PGUL901_CV10_SB_STOCK",
+        "component": "PGUL902_CV10_SB_TOP",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "4277122768": [
+      {
+        "key": "PJAB003_Aichi_B7A",
+        "index": "PJAB003",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Aichi B7A2",
+        "module": "PJUB901_CV10_TB_STOCK",
+        "component": "PJUB003_Aichi_B7A",
+        "module_depth": 0,
+        "slots": [],
+        "selected": false
+      },
+      {
+        "key": "PJAB010_Nakajima_C6N5_1b",
+        "index": "PJAB010",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Nakajima C6N1-B",
+        "module": "PJUB902_CV10_TB_TOP",
+        "component": "PJUB010_Nakajima_C6N5_1b",
+        "module_depth": 1,
+        "slots": [],
+        "selected": true
+      },
+      {
+        "key": "PJAD009_Aichi_B7A",
+        "index": "PJAD009",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "Aichi B7A2",
+        "module": "PJUD901_CV10_DB_STOCK",
+        "component": "PJUD009_Aichi_B7A",
+        "module_depth": 0,
+        "slots": [],
+        "selected": false
+      },
+      {
+        "key": "PJAD008_Wakusei",
+        "index": "PJAD008",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "Wakusei",
+        "module": "PJUD902_CV10_DB_TOP",
+        "component": "PJUD008_Wakusei",
+        "module_depth": 1,
+        "slots": [],
+        "selected": true
+      },
+      {
+        "key": "PJAF110_Hakuryu_stock",
+        "index": "PJAF110",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "A7M Reppū",
+        "module": "PJUI902_CV10_F_TOP",
+        "component": "PJUI008_Mitsubishi_A8M",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "JAP_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 5.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3256858416": [
+      {
+        "key": "PGAB990_O_LILIENTHAL",
+        "index": "PGAB990",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Ta 152C-1/R14",
+        "module": "PGUB900_CV10_TB_STOCK",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PGAD990_O_LILIENTHAL",
+        "index": "PGAD990",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "Ta 152C-1/R14",
+        "module": "PGUD900_CV10_DB_STOCK",
+        "component": "A1_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PGAF990_O_LILIENTHAL",
+        "index": "PGAF990",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Me 155G",
+        "module": "PGUI900_CV10_F_STOCK",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3550459856": [
+      {
+        "key": "PBAB122_OCEAN",
+        "index": "PBAB122",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Westland Wyvern",
+        "module": "PBUB730_TB_OCEAN",
+        "component": "A_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Forsage_Ocean",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10_Ocean",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 4
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "Ocean",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 4
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PBAD122_OCEAN_JET",
+        "index": "PBAD122",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "de Havilland Sea Vampire",
+        "module": "PBUD730_DB_OCEAN",
+        "component": "A_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "UK_Ocean",
+                "type": "planeSmokeGenerator",
+                "seconds": 6.0,
+                "cooldown": 90.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PBAF122_OCEAN_JET",
+        "index": "PBAF122",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "de Havilland Sea Vampire",
+        "module": "PBUI730_F_OCEAN",
+        "component": "A_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "UK_Ocean",
+                "type": "planeSmokeGenerator",
+                "seconds": 6.0,
+                "cooldown": 90.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10_Ocean",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 4
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3340744688": [
+      {
+        "key": "PAAB920_ESSEX_TOP",
+        "index": "PAAB920",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "AD-1 Skyraider",
+        "module": "PAUB901_TB_ESSEX",
+        "component": "A_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAD920_ESSEX_TOP",
+        "index": "PAAD920",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "BTD Destroyer",
+        "module": "PAUD910_DB_ESSEX",
+        "component": "A_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAF920_ESSEX_TOP",
+        "index": "PAAF920",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F8F Bearcat",
+        "module": "PAUI909_F_ESSEX",
+        "component": "A_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3760175088": [
+      {
+        "key": "PAAB610_Roosevelt_stock",
+        "index": "PAAB610",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "TB2D Skypirate",
+        "module": "PAUB907_TB_ROOSEVELT",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_Roosevelt",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAD610_Roosevelt_stock",
+        "index": "PAAD610",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "TB2D Skypirate",
+        "module": "PAUD907_DB_ROOSEVELT",
+        "component": "A1_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_Roosevelt",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAF510_Roosevelt_stock",
+        "index": "PAAF510",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "TB2D Skypirate",
+        "module": "PAUI907_F_ROOSEVELT",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3340744496": [
+      {
+        "key": "PGAB902_M_Richthofen_top",
+        "index": "PGAB902",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Ta 152C-1/R14",
+        "module": "PGUB923_TB_PINATA_RICHTOFEN",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "GER_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 20.0,
+                "cooldown": 140.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PGAD902_M_Richthofen_top",
+        "index": "PGAD902",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "Ta 152C-1/R14",
+        "module": "PGUD923_DB_PINATA_RICHTOFEN",
+        "component": "A1_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PGAF903_M_Richthofen_top",
+        "index": "PGAF903",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Me 155G",
+        "module": "PGUI923_F_PINATA_RICHTOFEN",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "GER_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 20.0,
+                "cooldown": 140.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "4284462352": [
+      {
+        "key": "PXAB210_Midway_modern",
+        "index": "PXAB210",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "BTD Destroyer",
+        "module": "PXUB800_TB",
+        "component": "A_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [],
+        "selected": true
+      },
+      {
+        "key": "PXAD210_Midway_modern",
+        "index": "PXAD210",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "BTD Destroyer",
+        "module": "PXUD800_DB",
+        "component": "A_DiveBomber",
+        "module_depth": 0,
+        "slots": [],
+        "selected": true
+      },
+      {
+        "key": "PXAF310_Midway_modern",
+        "index": "PXAF310",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F8F Bearcat",
+        "module": "PXUI800_F",
+        "component": "A_Fighter",
+        "module_depth": 0,
+        "slots": [],
+        "selected": true
+      }
+    ],
+    "3330258640": [
+      {
+        "key": "PJAB211_SHINANO",
+        "index": "PJAB211",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "B7A Ryūsei",
+        "module": "PJUB907_TB_AZUR_SHINANO",
+        "component": "A_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Shinano",
+                "type": "healForsage",
+                "seconds": 15.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "JAP_8_10",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 100.0,
+                "charges": 4
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PJAD509_SHINANO",
+        "index": "PJAD509",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "J5N Tenrai",
+        "module": "PJUD906_DB_AZUR_SHINANO",
+        "component": "A_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Shinano",
+                "type": "healForsage",
+                "seconds": 15.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "Shinano_Default",
+                "type": "planeSmokeGenerator",
+                "seconds": 10.0,
+                "cooldown": 90.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PJAL910_SHINANO",
+        "index": "PJAL910",
+        "type": "Skip",
+        "type_label": "跳弹轰炸机",
+        "name": "B7A Ryūsei",
+        "module": "PJUL901_SB_AZUR_SHINANO",
+        "component": "A_SkipBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Shinano",
+                "type": "healForsage",
+                "seconds": 15.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "JAP_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "JAP_8_10",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 100.0,
+                "charges": 4
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "4179605296": [
+      {
+        "key": "PGAB901_M_Richthofen_stock",
+        "index": "PGAB901",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Fw 190G8",
+        "module": "PGUB901_TB_CV10_STOCK",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "GER_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 20.0,
+                "cooldown": 140.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PGAB902_M_Richthofen_top",
+        "index": "PGAB902",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Ta 152C-1/R14",
+        "module": "PGUB902_TB_CV10_TOP",
+        "component": "A2_TorpedoBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "GER_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 20.0,
+                "cooldown": 140.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PGAD901_M_Richthofen_stock",
+        "index": "PGAD901",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "Fw 190G8",
+        "module": "PGUD901_DB_CV10_STOCK",
+        "component": "A1_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PGAD902_M_Richthofen_top",
+        "index": "PGAD902",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "Ta 152C-1/R14",
+        "module": "PGUD902_DB_CV10_TOP",
+        "component": "A2_DiveBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PGAF902_M_Richthofen_stock",
+        "index": "PGAF902",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Fw 190A8",
+        "module": "PGUI901_F_CV10_STOCK",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "GER_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 20.0,
+                "cooldown": 140.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PGAF903_M_Richthofen_top",
+        "index": "PGAF903",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Me 155G",
+        "module": "PGUI902_F_CV10_TOP",
+        "component": "A2_Fighter",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY085_SupportFireExtinguishing",
+                "variant": "GER_CV_10",
+                "type": "tacticalFireExtinguishing",
+                "seconds": 20.0,
+                "cooldown": 140.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "4273977328": [
+      {
+        "key": "PAAB930_ESSEX_STOCK",
+        "index": "PAAB930",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "AD-1 Skyraider",
+        "module": "PAUB910_CV10_TB_STOCK",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_SCV_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 5.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PAAB931_ESSEX_TOP",
+        "index": "PAAB931",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "BTD Destroyer",
+        "module": "PAUB911_CV10_TB_TOP",
+        "component": "A2_TorpedoBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_SCV_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 5.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAD930_ESSEX_STOCK",
+        "index": "PAAD930",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "TB2D Skypirate",
+        "module": "PAUD920_CV10_DB_STOCK",
+        "component": "A1_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_SCV_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 5.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "US_SCV_Default",
+                "type": "planeSmokeGenerator",
+                "seconds": 10.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PAAD931_ESSEX_TOP",
+        "index": "PAAD931",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "TB2D Skypirate",
+        "module": "PAUD921_CV10_DB_TOP",
+        "component": "A2_DiveBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_SCV_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 5.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "US_SCV_Default",
+                "type": "planeSmokeGenerator",
+                "seconds": 10.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAF930_ESSEX_STOCK",
+        "index": "PAAF930",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F8F Bearcat",
+        "module": "PAUI918_CV10_F_STOCK",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_SCV_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 5.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "US_SCV_Default",
+                "type": "planeSmokeGenerator",
+                "seconds": 10.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PAAF932_ESSEX_TOP",
+        "index": "PAAF932",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F8F Bearcat",
+        "module": "PAUI920_CV10_F_TOP",
+        "component": "A2_Fighter",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_SCV_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 5.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "US_SCV_Default",
+                "type": "planeSmokeGenerator",
+                "seconds": 10.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3330258928": [
+      {
+        "key": "PAAB931_ESSEX_TOP",
+        "index": "PAAB931",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "BTD Destroyer",
+        "module": "PAUB935_TB_PINATA_ESSEX",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_SCV_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 5.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAD931_ESSEX_TOP",
+        "index": "PAAD931",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "TB2D Skypirate",
+        "module": "PAUD935_DB_PINATA_ESSEX",
+        "component": "A1_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_SCV_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 5.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "US_SCV_Default",
+                "type": "planeSmokeGenerator",
+                "seconds": 10.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PAAF932_ESSEX_TOP",
+        "index": "PAAF932",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F8F Bearcat",
+        "module": "PAUI935_F_PINATA_ESSEX",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USA_SCV_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 5.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY049_PlaneSmokeGenerator",
+                "variant": "US_SCV_Default",
+                "type": "planeSmokeGenerator",
+                "seconds": 10.0,
+                "cooldown": 90.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3550459216": [
+      {
+        "key": "PVAB710_INDEPENDENCIA_STOCK",
+        "index": "PVAB710",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "BTD Destroyer",
+        "module": "PVUB720_TB_INDEPENDENCIA",
+        "component": "A_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "PAM_ARG10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PVAF710_INDEPENDENCIA_STOCK",
+        "index": "PVAF710",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F8F Bearcat",
+        "module": "PVUI720_F_INDEPENDENCIA",
+        "component": "A_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "PAM_ARG10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PVAF720_INDEPENDENCIA_TACT",
+        "index": "PVAF720",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "F8F Bearcat",
+        "module": "PVUI720_F_INDEPENDENCIA",
+        "component": "A_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "PAM_ARG10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3655317296": [
+      {
+        "key": "PGAB950_M_IMMELMANN_STOCK",
+        "index": "PGAB950",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Fw 190G8",
+        "module": "PGUB950_TB_CV10_STOCK",
+        "component": "A_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PGAL952_M_IMMELMANN_STOCK",
+        "index": "PGAL952",
+        "type": "Skip",
+        "type_label": "跳弹轰炸机",
+        "name": "Ta 152C-1/R14",
+        "module": "PGUL951_CV10_SB_STOCK",
+        "component": "A_SkipBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "GER_Fighters",
+                "type": "healForsage",
+                "seconds": 10.0,
+                "cooldown": 80.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "GER_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "4074747856": [
+      {
+        "key": "PBAB110_Audacious_stock",
+        "index": "PBAB110",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Blackburn Firebrand",
+        "module": "PBUB901_CV10_TB_STOCK",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "choices": [
+              {
+                "id": "PCY086_SupportHeal",
+                "variant": "BR_CV_10",
+                "type": "tacticalBuffHeal",
+                "seconds": 20.0,
+                "cooldown": 180.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PBAB210_Audacious_top",
+        "index": "PBAB210",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Westland Wyvern",
+        "module": "PBUB911_CV10_TB_TOP",
+        "component": "A2_TorpedoBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY081_ActiveManeuvering",
+                "variant": "AllPlanes",
+                "type": "activeManeuvering",
+                "seconds": 12.0,
+                "cooldown": 160.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "choices": [
+              {
+                "id": "PCY086_SupportHeal",
+                "variant": "BR_CV_10",
+                "type": "tacticalBuffHeal",
+                "seconds": 20.0,
+                "cooldown": 180.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PBAD110_Audacious_stock",
+        "index": "PBAD110",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "Blackburn Firebrand",
+        "module": "PBUD901_CV10_DB_STOCK",
+        "component": "A1_DiveBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PBAD210_Audacious_top",
+        "index": "PBAD210",
+        "type": "Dive",
+        "type_label": "轰炸机",
+        "name": "Westland Wyvern",
+        "module": "PBUD911_CV10_DB_TOP",
+        "component": "A2_DiveBomber",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PBAF110_Audacious_stock",
+        "index": "PBAF110",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Blackburn Firebrand",
+        "module": "PBUI901_CV10_F_STOCK",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY086_SupportHeal",
+                "variant": "BR_CV_10",
+                "type": "tacticalBuffHeal",
+                "seconds": 20.0,
+                "cooldown": 180.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": false
+      },
+      {
+        "key": "PBAF210_Audacious_top",
+        "index": "PBAF210",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Westland Wyvern",
+        "module": "PBUI911_CV10_F_TOP",
+        "component": "A2_Fighter",
+        "module_depth": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "BR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "choices": [
+              {
+                "id": "PCY086_SupportHeal",
+                "variant": "BR_CV_10",
+                "type": "tacticalBuffHeal",
+                "seconds": 20.0,
+                "cooldown": 180.0,
+                "charges": 2
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ],
+    "3256858064": [
+      {
+        "key": "PRAB904_ORLOV_TOP",
+        "index": "PRAB904",
+        "type": "Bomber",
+        "type_label": "鱼雷机",
+        "name": "Polikarpov VIT-2 (VK-107)",
+        "module": "PRUB903_CV10_TB_STOCK",
+        "component": "A1_TorpedoBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USSR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PRAF905_ORLOV_TOP",
+        "index": "PRAF905",
+        "type": "Fighter",
+        "type_label": "攻击机",
+        "name": "Lavochkin La-9",
+        "module": "PRUI903_CV10_F_STOCK",
+        "component": "A1_Fighter",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USSR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      },
+      {
+        "key": "PRAL904_ORLOV_TOP",
+        "index": "PRAL904",
+        "type": "Skip",
+        "type_label": "跳弹轰炸机",
+        "name": "Sukhoi Su-6 (AM-42)",
+        "module": "PRUL903_CV10_SB_STOCK",
+        "component": "A1_SkipBomber",
+        "module_depth": 0,
+        "slots": [
+          {
+            "slot": 0,
+            "choices": [
+              {
+                "id": "PCY034_ForsageBooster",
+                "variant": "Allplanes",
+                "type": "healForsage",
+                "seconds": 5.0,
+                "cooldown": 80.0,
+                "charges": 2
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "choices": [
+              {
+                "id": "PCY078_PlaneTacticalFighters",
+                "variant": "USSR_10",
+                "type": "planeTacticalFighters",
+                "seconds": 60.0,
+                "cooldown": 10.0,
+                "charges": 3
+              }
+            ]
+          }
+        ],
+        "selected": true
+      }
+    ]
+  }
+}

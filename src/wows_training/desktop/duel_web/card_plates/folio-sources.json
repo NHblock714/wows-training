@@ -1,0 +1,35 @@
+{
+  "generator": "ImageGen",
+  "assets": {
+    "achievement-common.webp": {
+      "source": "exec-cd0985e1-bf74-4cdb-bf0e-d313b67e3bd6.png",
+      "prompt": "Wide horizontal 3:2 analogue material print for an original navy collectible achievement, full bleed plain off-white hand-laid parchment, subtle gray paper suede and faded pencil bearing traces at far right, gentle cotton fibres, crisp fine folded-paper striations in corners and visibly calm center for dark Chinese typography. Restrained pencil sketch engraved steel readiness archive, no boats or objects, no actual UI, no readable characters or numbers and no vignette frame.",
+      "sha256": "23c022511b40d66fa335568b460c9c4b5da4a5b1b6f25d074d3ae247208a8211"
+    },
+    "achievement-uncommon.webp": {
+      "source": "exec-0a0f5624-8cec-405d-affc-fc16155fd5ea.png",
+      "prompt": "Wide horizontal 3:2 analogue material print for an original navy collectible achievement. Pale sea-glass green varnished vellum with mint verdigris, pressed marine cross-bathymetry curling at lower right and subtle assay woven patches, an organic gently glowing sea green material. Central and left zones clear and quiet for black text, slightly worn fiber paper on actual plate. No objects or vessels, neither typography nor card frame, avoid concentric medal.",
+      "sha256": "f1bae0adf589e310296158d5e90f2f647f0849b46f72ad25fd351320089d9131"
+    },
+    "achievement-rare.webp": {
+      "source": "exec-75bd0a37-c41e-4a6c-8515-7f1526b74d2f.png",
+      "prompt": "Wide 3:2 blue navy cyanotype archivist material, pale cerulean coated rag paper, elegant repeating small diamond meshes and sparse etched radar marks around right edge, absorbing true indigo tint and faint phosphorescent turquoise mottling. Calm clean pale centre and left for dark overprint. Texture only, no text numbers or graphics of vessels, no drawn UI, no border frame.",
+      "sha256": "1cab1c4ba40d3e74d324cd6021784276fd063022ce2ffeb56eb027de35ef672c"
+    },
+    "achievement-epic.webp": {
+      "source": "exec-10bdd7c9-3934-4911-9638-feed9efa07a5.png",
+      "prompt": "Wide 3:2 cool lavender powder-metal ink laminated over pearl paper with mildly iridescent purple engraved guilloche knots concentrated at right, embossed intersecting plum flourishes and structured silk cross-grain, distinct from blue cyanotype and red lacquer. Left and middle clear enough for dark long labels, enrich the physical texture. No typography, numbers, logo, boats or frame.",
+      "sha256": "6524d6532b327e50730a59d3b9190a5b0a7a9908add765f7f27cd682045e9e24"
+    },
+    "vintage-folio.webp": {
+      "source": "exec-cd27044d-d543-478a-911d-e14a7b68e8b6.png",
+      "prompt": "Wide landscape 16:9 overhead texture swatch of a late-1930s navy records folder cover. Dense rugged dark petrol teal buckram and waxed canvas with real salt abrasion, tiny fading, black-green copper verdigris along lower and right edges, small quiet lamination of bronze and oxidized brass fragments softly worked into background insubstantially. Rhythm of real textile, deep readable ink field. Flat full-bleed material only, no visible buckles, typography, emblems, card slots, ships, buttons, border, no book depicted.",
+      "sha256": "ba0e5b6fa70a232ed40657592452009e136731c987a72f79122a1842fa540313"
+    },
+    "folio-paper.webp": {
+      "source": "exec-a55dfe55-dc65-4c49-86f9-248043c63811.png",
+      "prompt": "Wide horizontal 16:9 uninterrupted vintage paper material for the inside of a naval archive book. Warm pale cream linen laid paper with quiet mottled foxing around outer third, delicately inconsistent fine paper grain, rust-brown and pale bronze wear at the very outer edges, broad bright clean center where UI information will be placed. Original tactile overhead image, no formal frame, no text or graphics, no objects, no ships, no folds down the center, no rendered UI.",
+      "sha256": "22046c2476e90c04e580f781b70dfd3e63fbf517b450c03aa14dc9ec9ee7a9e2"
+    }
+  }
+}

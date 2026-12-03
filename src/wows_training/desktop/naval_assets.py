@@ -1,16 +1,23 @@
 """Portable native ship art and quiet optional UI feedback for the operations room."""
 from __future__ import annotations
 
+from array import array
 from functools import lru_cache
 import hashlib
+import io
 import json
 import os
 from pathlib import Path,PurePosixPath
 import sys
+from tempfile import TemporaryDirectory
 import time
+import wave
 
 from PySide6.QtCore import QByteArray,QBuffer,QIODevice,Qt
 from PySide6.QtGui import QColor,QImage,QImageReader,QPainter
+
+from ..client_preferences import DEFAULT_UI_VOLUME, validate_ui_volume
+from .duel_local_audio import pacific_button_path, valid_pcm_wave
 
 
 PALETTE={'canvas':'#12191C','panel':'#1C272B','line':'#405052','text':'#E1DED0',
@@ -130,9 +137,21 @@ def default_naval_assets():return NavalAssets()
 
 
 class NavalSound:
-    """Original PCM cues, muted by default; no game soundbank or system-sound fallback."""
-    def __init__(self,data_root,assets=None):
-        self.assets=assets or default_naval_assets();self.path=Path(data_root)/'naval_sound.json';self.enabled=False;self._last_play=-float('inf')
+    """Local event clicks and the packaged tactile fallback."""
+    _CUES = {'navigate': 'button.wav', 'confirm': 'confirm.wav', 'cancel': 'cancel.wav'}
+    _DUEL_BUTTON_CUES = {'click': 'navigate', 'confirm': 'confirm', 'cancel': 'cancel', 'card_select': None}
+    _MAX_CLIP_BYTES = 80_000
+    # Card-game defaults: total gain .72, button event gain .65, clip gain .82.
+    _BUTTON_REFERENCE_GAIN = .72 * .65 * .82
+    _DUEL_BUTTON_GAIN = .69 * .82
+
+    def __init__(self, data_root, *, asset_root=None):
+        self.path = Path(data_root) / 'naval_sound.json'
+        self._asset_root = Path(asset_root or default_asset_root()).resolve()
+        self.enabled = False
+        self.volume = DEFAULT_UI_VOLUME
+        self._last_play = -float('inf')
+        self._playback_directory = None
         try:
             if self.path.is_file() and self.path.stat().st_size<=16384:
                 value=json.loads(self.path.read_text(encoding='utf8'))
@@ -150,34 +169,118 @@ class NavalSound:
         temporary.write_text(json.dumps({'schema_version':1,'sound_enabled':enabled}),encoding='utf8');temporary.replace(self.path)
         self.enabled = enabled
 
+    def set_volume(self, percent):
+        self.volume = validate_ui_volume(percent)
+
+    def _scaled_cue(self, path, volume):
+        return self._wave_at_gain(path, self._BUTTON_REFERENCE_GAIN * (volume / 100))
+
+    def _wave_at_gain(self, path, gain):
+        with path.open('rb') as source:
+            raw = source.read(self._MAX_CLIP_BYTES + 1)
+        if len(raw) > self._MAX_CLIP_BYTES or not valid_pcm_wave(raw, .4):
+            raise ValueError('界面音效文件无效')
+        if self._playback_directory is None:
+            self._playback_directory = TemporaryDirectory(prefix='wows-ui-sound-', ignore_cleanup_errors=True)
+        target = Path(self._playback_directory.name) / f'{hashlib.sha256(raw).hexdigest()}-{gain:.9f}.wav'
+        if target.is_file():
+            return target
+        with wave.open(io.BytesIO(raw), 'rb') as source:
+            params = source.getparams()
+            samples = array('h', source.readframes(params.nframes))
+        if sys.byteorder != 'little':
+            samples.byteswap()
+        adjusted = array('h', (round(sample * gain) for sample in samples))
+        if sys.byteorder != 'little':
+            adjusted.byteswap()
+        try:
+            with wave.open(str(target), 'wb') as result:
+                result.setparams(params)
+                result.writeframes(adjusted.tobytes())
+        except OSError:
+            target.unlink(missing_ok=True)
+            raise
+        return target
+
+    def _play_file(self, path, volume):
+        self._play_wav(self._scaled_cue(path, volume))
+
     @staticmethod
-    def _play_file(path):
+    def _play_wav(path):
         import winsound
-        winsound.PlaySound(str(path),winsound.SND_FILENAME|winsound.SND_ASYNC|winsound.SND_NODEFAULT|winsound.SND_NOSTOP)
+        winsound.PlaySound(str(path), winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+
+    def play_duel_button(self, cue, level):
+        """Send game buttons through the same Windows audio session as desktop buttons."""
+        if (sys.platform != 'win32' or os.environ.get('QT_QPA_PLATFORM', '').casefold() == 'offscreen'
+                or type(level) not in (int, float) or not 0 < level <= 1 or cue not in self._DUEL_BUTTON_CUES):
+            return False
+        level = round(level, 3)
+        if not level:
+            return False
+        try:
+            native_cue = self._DUEL_BUTTON_CUES[cue]
+            source = (self.source_path(native_cue) if native_cue is not None
+                      else pacific_button_path(self.path.parent, cue))
+            if source is None:
+                return False
+            self._play_wav(self._wave_at_gain(source, self._DUEL_BUTTON_GAIN * level))
+            return True
+        except (OSError, ValueError, RuntimeError):
+            return False
 
     def play(self,cue='navigate'):
-        if (not self.enabled or sys.platform!='win32' or os.environ.get('QT_QPA_PLATFORM','').casefold()=='offscreen'
-                or cue not in ('navigate','confirm')):return False
+        if (not self.enabled or not self.volume or sys.platform!='win32'
+                or os.environ.get('QT_QPA_PLATFORM','').casefold()=='offscreen'
+                or cue not in self._CUES):return False
         now=time.monotonic()
         if now-self._last_play<.15:return False
-        try:
-            relative=self.assets.manifest.get('sounds',{}).get(cue)
-            path=self.assets.checked_path(relative) if relative else None
-            if path is None:return False
-            self._play_file(path);self._last_play=now;return True
-        except (OSError,ValueError,RuntimeError):return False
+        if not self.preview(cue):
+            return False
+        self._last_play=now
+        return True
 
-    def preview(self, cue='confirm'):
+    def source_path(self, cue='navigate'):
+        filename = self._CUES.get(cue)
+        if filename is None:
+            return None
+        event_path = pacific_button_path(self.path.parent, 'click' if cue == 'navigate' else cue)
+        if event_path is not None:
+            return event_path
+        try:
+            directory = (self._asset_root / 'ui_audio').resolve()
+            if directory.parent != self._asset_root:
+                return None
+            manifest = (directory / 'sources.json').resolve()
+            path = (directory / filename).resolve()
+            if manifest.parent != directory or path.parent != directory or manifest.stat().st_size > 65_536:
+                return None
+            source = json.loads(manifest.read_text(encoding='utf8'))
+            if not isinstance(source, dict) or source.get('license') != 'CC0-1.0':
+                return None
+            files = source.get('files')
+            if not isinstance(files, dict) or filename not in files:
+                return None
+            with path.open('rb') as clip:
+                pcm = clip.read(self._MAX_CLIP_BYTES + 1)
+            if (len(pcm) <= self._MAX_CLIP_BYTES and
+                    hashlib.sha256(pcm).hexdigest() == files[filename] and valid_pcm_wave(pcm, .35)):
+                return path
+        except (OSError, ValueError, RecursionError, RuntimeError):
+            pass
+        return None
+
+    def preview(self, cue='navigate', *, volume=None):
         if sys.platform!='win32' or os.environ.get('QT_QPA_PLATFORM','').casefold()=='offscreen':
             return False
-        if cue not in ('navigate','confirm'):
-            return False
         try:
-            relative=self.assets.manifest.get('sounds',{}).get(cue)
-            path=self.assets.checked_path(relative) if relative else None
+            percent = self.volume if volume is None else validate_ui_volume(volume)
+            if not percent:
+                return False
+            path=self.source_path(cue)
             if path is None:
                 return False
-            self._play_file(path)
+            self._play_file(path, percent)
             return True
         except (OSError,ValueError,RuntimeError):
             return False

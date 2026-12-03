@@ -10,10 +10,11 @@ from PySide6.QtWidgets import (
     QBoxLayout, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel, QScrollArea, QSpacerItem, QVBoxLayout, QWidget,
 )
 
+from ..f1_ratings.achievement_catalog import highest_earned_achievement_rows
 from ..f1_ratings.challenges import CHALLENGES
 from . import academy_palette as tone
 from .achievement_banner_seal import paint_gallery_seal
-from .achievement_expanded_art import expanded_art_width, paint_expanded_achievement
+from .achievement_expanded_art import achievement_print, expanded_art_width, paint_achievement_print, paint_expanded_achievement
 from .achievement_rarity import rarity_style
 from .achievement_texture import paint_achievement_texture
 from .achievement_wordmark import RarityWordmark
@@ -38,6 +39,7 @@ _HISTORICAL_NAMES = {
     "亡牌飞行员": "battle_planes",
     "观察模式": "battle_scouting",
     "碰碰船": "ramming",
+    "老资历": "account_age",
 }
 
 # Engravings are drawn in medal-radius units so that the shield and ribbon
@@ -105,12 +107,12 @@ def earned_achievements(detail):
         challenge = by_id.get(source_id) if source_id else by_name.get(name)
         earned.append({
             **row,
-            "id": row.get("id") or (challenge.id if challenge else name),
+            "id": source_id or (challenge.id if challenge else name),
             "name": challenge.name if challenge else name,
             "group": row.get("group") or (challenge.group if challenge else "战绩"),
             "rarity": rarity_style(challenge.rarity if challenge else row.get("rarity")).label,
         })
-    return earned
+    return highest_earned_achievement_rows(earned)
 
 
 def _measure(entry):
@@ -296,6 +298,7 @@ class _MedalCard(LayeredPanel):
         style = rarity_style(entry.get("rarity"))
         super().__init__(accent=style.accent, cut=15)
         self.rarity = style
+        self._illustration = achievement_print(entry.get("id"))
         self._background_enabled = True
         self._texture_pointer = None
         self._texture_motion = QVariantAnimation(self)
@@ -573,7 +576,7 @@ class _MedalCard(LayeredPanel):
             surface = QRectF(self.rect())
             paint_expanded_achievement(painter, surface, self.rarity,
                                        progress=max(depth, .66 * self._detail_progress), phase=self._ornament_phase,
-                                       background_enabled=self._background_enabled)
+                                       background_enabled=self._background_enabled, illustration=self._illustration)
             painter.end()
             return
         rank = self.rarity.rank
@@ -619,6 +622,10 @@ class _MedalCard(LayeredPanel):
         if self._background_enabled:
             paint_achievement_texture(painter, face, outline, self.rarity, depth, self._texture_pointer,
                                       phase=self._ornament_phase)
+            painter.save()
+            painter.setClipPath(outline, Qt.ClipOperation.IntersectClip)
+            paint_achievement_print(painter, face.adjusted(0, 3, -3, -3), self._illustration, .61 + depth * .19)
+            painter.restore()
         rim = QColor(ink)
         rim.setAlpha(130 + round(125 * depth))
         painter.setPen(QPen(rim, 1 + (.2 + .16 * rank) * depth))

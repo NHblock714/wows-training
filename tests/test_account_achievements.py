@@ -2,9 +2,10 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
 
-from wows_training.achievement_ship_rosters import ShipRoster
+from wows_training.achievement_ship_rosters import ShipRoster, historical_ship_roster
 from wows_training.career_catalog import current_ship_catalog
 from wows_training.f1_ratings.challenges import evaluate_challenges
+from wows_training.f1_ratings.achievement_catalog import highest_earned_achievement_rows
 
 
 def _ship(ship_id, battles, **stats):
@@ -27,7 +28,7 @@ class AccountAchievementTests(unittest.TestCase):
         self.assertTrue(by_id["black_friday"]["complete"])
         self.assertEqual(by_id["azur_lane"]["ships"], 1)
         self.assertEqual(current_ship_catalog()["3340678352"]["species"], "Cruiser")
-        self.assertEqual(len(rows), 66)
+        self.assertEqual(len(rows), 72)
 
     def test_incomplete_classes_prevent_false_pending_rates_or_false_completion(self):
         account = {"battles": 20, "max_frags_battle": 8}
@@ -178,6 +179,66 @@ class AccountAchievementTests(unittest.TestCase):
         self.assertEqual(rules["premium_all"]["rarity"],"神话")
         self.assertEqual(rules["high_tier_submarines_all"]["status"],"earned")
 
+    def test_carrier_collection_requires_15_distinct_qualifying_ships(self):
+        carriers = historical_ship_roster("aircraft_carrier", "asia")
+        self.assertTrue(carriers.complete)
+        qualifying_ids = sorted(carriers.ship_ids - {"3762271984"})[:15]
+        last_carrier = qualifying_ids[-1]
+        others = [_ship(ship_id, 160) for ship_id in qualifying_ids[:-1]]
+        # A nonmember cannot cover for a qualifying ship, regardless of its battle count.
+        others.append(_ship("3542070992", 500))
+
+        cases = (
+            (40, "ok", "earned", 15),
+            (39, "ok", "pending", 14),
+            (10, "ok", "pending", 14),
+            (0, "ok", "pending", 14),
+            (None, "ok", "pending", 14),
+            (None, "unavailable", "unknown", 14),
+            (40, "unavailable", "earned", 15),
+        )
+        for battles, coverage, expected_status, expected_value in cases:
+            with self.subTest(battles=battles, coverage=coverage):
+                ships = others if battles is None else [*others, _ship(last_carrier, battles)]
+                account = {"battles": sum(ship["statistics"]["battles"] for ship in ships)}
+                gallery, _ = evaluate_challenges(account, {"status": coverage, "ships": ships}, region="asia")
+                rows = {row["id"]: row for row in gallery}
+                carrier = rows["high_tier_carriers_all_40"]
+                self.assertEqual((carrier["name"], carrier["group"], carrier["rarity"]),
+                                 ("Tier_X_CV_Aquila", "collection", "史诗"))
+                self.assertEqual(carrier["description"], "没的说兄弟们这个是真没马")
+                self.assertEqual((carrier["status"], carrier["value"]), (expected_status, expected_value))
+                self.assertEqual((carrier["target"], carrier["unit"]), (15, "艘"))
+                submarine = rows["high_tier_submarines_all"]
+                self.assertEqual(submarine["requirement"],
+                                 "全部正式实装的全部 8 级及以上潜艇，每艘随机战累计场次均 ≥ 10 场")
+                self.assertEqual(submarine["target"], 10)
+
+    def test_guanzhong_king_needs_80_random_battles_on_each_released_supership(self):
+        ship_ids = historical_ship_roster("supership", "asia").ship_ids
+        last_ship = "4178556912"
+        fleet = [_ship(ship_id, 180) for ship_id in sorted(ship_ids - {last_ship})]
+        fleet.append(_ship("3360634576", 200))  # The special hull cannot replace a released ship.
+
+        for count, coverage, expected_status, expected_value in (
+            (80, "ok", "earned", 80),
+            (79, "ok", "pending", 79),
+            (0, "ok", "pending", 0),
+            (None, "ok", "pending", 0),
+            (None, "unavailable", "unknown", None),
+        ):
+            with self.subTest(count=count, coverage=coverage):
+                rows = list(fleet)
+                if count is not None:
+                    rows.append(_ship(last_ship, count))
+                account_battles = sum(row["statistics"]["battles"] for row in rows)
+                gallery, _ = evaluate_challenges({"battles": account_battles},
+                                                 {"status": coverage, "ships": rows}, region="asia")
+                achievement = next(row for row in gallery if row["id"] == "superships_all_80")
+                self.assertEqual((achievement["name"], achievement["rarity"]), ("关中王", "史诗"))
+                self.assertEqual(achievement["description"], "我有两艘宝船：一艘是沉舰者，一艘是合众国")
+                self.assertEqual((achievement["status"], achievement["value"]), (expected_status, expected_value))
+
     def test_anniversary_and_rankings_use_confirmed_same_region_evidence(self):
         tiers = {sid:{"tier":tier} for sid,tier in zip(("42","43","44","45","46"), (9,10,11,9,10))}
         fleet = {"status":"ok","ships":[_ship(sid,80) for sid in tiers]}
@@ -187,15 +248,35 @@ class AccountAchievementTests(unittest.TestCase):
         rows,_ = evaluate_challenges(account,fleet,created_at=created,as_of="2026-11-24T00:00:00Z",
                                      region="asia",encyclopedia=tiers,numbers_rankings=ranks)
         rules = {r["id"]:r["status"] for r in rows}
-        self.assertEqual(rules["account_age"],"pending")
+        self.assertEqual(rules["account_age_10"],"pending")
         self.assertEqual(rules["numbers_top10"],"unknown")
         ranks["region"] = "asia"
         rows,_ = evaluate_challenges(account,fleet,created_at=created,as_of="2026-11-25T00:00:00Z",
                                      region="asia",encyclopedia=tiers,numbers_rankings=ranks)
         rules = {r["id"]:r for r in rows}
-        self.assertEqual(rules["account_age"]["status"],"earned")
+        self.assertEqual(rules["account_age_10"]["status"],"earned")
         result = rules["numbers_top10"]
         self.assertEqual((result["status"],result["value"],result["target"]),("earned",5,5))
+
+    def test_account_anniversary_progression_keeps_only_the_latest_earned_stage(self):
+        created = int(datetime(2016, 11, 25, tzinfo=timezone.utc).timestamp())
+        titles = {
+            2: "沉默的大多数", 4: "窝P", 6: "海上幽灵", 8: "牢船长", 10: "活化石",
+        }
+        dates = ((2018, 24, None), (2018, 25, 2), (2020, 24, 2), (2020, 25, 4),
+                 (2022, 25, 6), (2024, 25, 8), (2026, 24, 8), (2026, 25, 10), (2027, 25, 10))
+        for year, day, level in dates:
+            with self.subTest(year=year, day=day):
+                gallery, _ = evaluate_challenges({}, {}, created_at=created,
+                                                  as_of=f"{year}-11-{day:02}T00:00:00Z")
+                age_rows = [row for row in gallery if row["id"].startswith("account_age_")]
+                earned = highest_earned_achievement_rows(age_rows)
+                expected = [(f"account_age_{level}", titles[level])] if level is not None else []
+                self.assertEqual([(row["id"], row["name"]) for row in earned], expected)
+
+        gallery, _ = evaluate_challenges({}, {})
+        age_rows = [row for row in gallery if row["id"].startswith("account_age_")]
+        self.assertEqual({row["status"] for row in age_rows}, {"unknown"})
 
     def test_numbers_rankings_exclude_tier_eight_and_keep_unknown_tiers_unresolved(self):
         tiers = {sid:{"tier":tier} for sid,tier in zip(("42","43","44","45","46","47"), (8,9,10,11,9,10))}

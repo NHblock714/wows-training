@@ -12,7 +12,7 @@ from .ship_traits import SHIP_TRAIT_KIND, equipped_traits, recorded_build, revie
 from .ai_analysis import SINGLE_BATTLE_CONTRACT
 
 
-REPORT_EVIDENCE_REVISION = 6
+REPORT_EVIDENCE_REVISION = 7
 
 
 def display(value):
@@ -65,16 +65,27 @@ def _model_observation(point):
 
 
 def replay_context_rows(report, review, battle_id, *, focus_entity_id=None,
-                        focus_team_entity_ids=None, recording_id=None):
+                        focus_team_entity_ids=None, recording_id=None, catalog=None):
     """Give source-derived context facts stable references on their actual clock."""
     from .replay_context_evidence import build_replay_context_evidence
     from .replay_battle_evidence import battle_state_facts
+    from .battle_trend_evidence import battle_trend_fact, settlement_breakdown_fact
     from .map_terrain import terrain_profile_fact
     from .performance_evidence import build_performance_evidence
     sha = report['sha256']
     facts = build_replay_context_evidence(report, review, focus_entity_id,
                                           focus_team_entity_ids=focus_team_entity_ids)
     facts.extend(battle_state_facts(report))
+    trend_focus = focus_entity_id
+    if trend_focus is None and focus_team_entity_ids:
+        chosen = {p['entity_id']: p['team_id'] for p in review['participants']
+                  if p['entity_id'] in focus_team_entity_ids}
+        if set(chosen.values()) in ({0}, {1}):
+            trend_focus = next(iter(chosen))
+    if trend := battle_trend_fact(report, review, trend_focus):
+        facts.append(trend)
+    if settlement := settlement_breakdown_fact(report, review, focus_entity_id, catalog):
+        facts.append(settlement)
     if terrain := terrain_profile_fact(report):
         facts.append(terrain)
     facts.extend(build_performance_evidence(report, review, focus_entity_id,
@@ -301,7 +312,7 @@ def build_battle_evidence(report,catalog=None,*,decision=None,random_focus=False
                          'score':point['score'], 'clock':point['clock']})
     if decision is not None or random_focus or focus_entity is not None:
         rows.extend(replay_context_rows(report, model, battle, focus_entity_id=focus_entity,
-                                        recording_id=recording_id))
+                                        recording_id=recording_id, catalog=catalog))
     if not report.get('multiview'):
         from .replay_storyboard import build_replay_storyboard_rows
         sheets = build_replay_storyboard_rows(report, focus_entity_id=focus_entity)

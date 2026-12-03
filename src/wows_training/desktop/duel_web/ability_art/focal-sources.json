@@ -1,0 +1,26 @@
+{
+  "generator": "ImageGen",
+  "assets": {
+    "battle_damage.webp": {
+      "source": "exec-95db8d0f-79e7-4afc-bcc7-8950a7dea21e.png",
+      "prompt": "Original landscape 3:2 full-bleed collectible naval card illustration. Archival color lithograph with cinematic detail and strong central readability at tiny size. No text, numbers, brands, rendered UI, border or identifiable vessel/aircraft. Three brightly incandescent orange impact geysers bursting across ocean, a tall middle burst, golden fragments skimming low, dramatic long black-blue dusk shadows. The central area captures the force of repeated shell hits on anonymous armored steel at a distance, no hull silhouette.",
+      "sha256": "bf5205bbf57b61da078fa15ad07723dd660fe5cf2371d854f5c06e17055c9382"
+    },
+    "ship_damage_114514.webp": {
+      "source": "exec-bec97672-8ee9-48bf-9125-b57c4797ea91.png",
+      "reference": "OIP.webp supplied by the user",
+      "prompt": "Create a specific replacement original naval achievement-card cover painting using the supplied image as a visual reference. Respect the reference sitter's recognizable facial proportions, reserved half-smile, side-eye, bizarre diagonally perched brown cloth cap, tie and self-serious brown jacket. Reimagine as a fictional vintage fleet quartermaster in an original visual joke. Tactile warm navy archival lithograph, strongly legible bust at thumbnail size. Main subject comfortably centered, medium-close three-quarter portrait, looking straight out with the same comically deadpan expression and slight head tilt. Faded slate-blue stripes in background echo the source, with an intriguing worn brass ballistic alignment plate (abstract four holes, no diagrams or labels) on the far right as a very small game effect clue. Highly polished hand painted halftone, warm sepia and dark teal. Horizontal 3:2 full bleed. Remove any recognizable service insignia, flags, badges and brands. No writing, numbers, sexually suggestive elements, weapons in his hands, frame or UI. Keep it humorous and archival.",
+      "sha256": "8c8f4f167ba10790b713879e4070df108c167135c60092f89952da05524cfe32"
+    },
+    "account_age_10.webp": {
+      "source": "exec-a2ba5b7e-6f2e-4b1e-ba6a-634ce9f3c0d0.png",
+      "prompt": "Original landscape 3:2 full-bleed collectible naval card illustration. Archival color lithograph with cinematic detail and strong central readability at tiny size. No text, numbers, brands, rendered UI, border or identifiable vessel/aircraft. Veteran naval archive: a worn leather-bound service book with its dog-eared pages visibly weathered by a decade of salt, a plain brass pocket watch resting open at the center, no digits or writing anywhere. Lit by a narrow late afternoon shaft of golden light. Nostalgic rather than fantastical.",
+      "sha256": "fd66e0f6d8ef9ee6b38e83324b5b37b88132da0900881f00efdf8ea1f861d37e"
+    },
+    "premium_all.webp": {
+      "source": "exec-50631fe4-5a54-4a72-9833-29dc936d5f07.png",
+      "prompt": "Original landscape 3:2 full-bleed collectible naval card illustration. Archival color lithograph with cinematic detail and strong central readability at tiny size. No text, numbers, brands, rendered UI, border or identifiable vessel/aircraft. Three rows of carefully conserved blank naval collection folders with muted burgundy linen and fine gold bands, a single gloved hand slides the final protective tab into the last precisely cut pocket in the center. An elegant completeness shot, no lettering or symbols. Distinct wine-red archival light.",
+      "sha256": "e132c012e2e00393b44a6cfab04779fed71f5182c8a5a3eb8e3a1b1c7f73b25c"
+    }
+  }
+}

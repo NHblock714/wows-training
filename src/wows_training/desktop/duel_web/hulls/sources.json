@@ -1,0 +1,5368 @@
+{
+  "build": "13533378",
+  "index": "gui.idx",
+  "index_sha256": "9d45d369286c5ef1d35c54c811a308405842a578c4db18073fe8cf9e5ae1f5ca",
+  "source": "WoWS client model preview, CRC32 verified",
+  "hulls": {
+    "ship_4279220208": {
+      "ship_id": "4279220208",
+      "name": "中途岛（旧）",
+      "path": "gui/ship_previews/medium/PASA015.png",
+      "art_status": "render",
+      "ship_index": "PASA015",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        1,
+        49,
+        433,
+        256
+      ],
+      "crc32": "1a9c195b",
+      "sha256": "c678f588009fae4183512c0118af558ba67b100679823a1345bcb82e3a0220e5",
+      "webp_sha256": "64990a5cde806fd1b29369d1cadebe4705a8c212927d5788deb8872ae1288b29"
+    },
+    "ship_4273977328": {
+      "ship_id": "4273977328",
+      "name": "埃塞克斯",
+      "path": "gui/ship_previews/medium/PASA020.png",
+      "art_status": "render",
+      "ship_index": "PASA020",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        63,
+        418,
+        248
+      ],
+      "crc32": "12863ada",
+      "sha256": "70a85b2c0652a33885bd4aee513a8201b91cf5cff33806ab7f91788431f8e372",
+      "webp_sha256": "b92b2da43e55cac221b3ba74f8600fa3f1b49bed22eca3ac1418860dc2edd189"
+    },
+    "ship_4179605488": {
+      "ship_id": "4179605488",
+      "name": "中途岛",
+      "path": "gui/ship_previews/medium/PASA110.png",
+      "art_status": "render",
+      "ship_index": "PASA110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        15,
+        63,
+        420,
+        256
+      ],
+      "crc32": "288e6e2d",
+      "sha256": "5ea144e17c74718fcd7570fb532c43a0a79946001cfee72490d6e7f397c9174a",
+      "webp_sha256": "3c4e5c7cc1d93cbe2db4748d9aa70dda9de5414511e2111e3aac4d4b411c0047"
+    },
+    "ship_3760175088": {
+      "ship_id": "3760175088",
+      "name": "富兰克林·罗斯福",
+      "path": "gui/ship_previews/medium/PASA510.png",
+      "art_status": "render",
+      "ship_index": "PASA510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        66,
+        417,
+        256
+      ],
+      "crc32": "e936db34",
+      "sha256": "2a024eb96beb61da64ebb4d3670ccb4d84024841728c253225578346ef306be6",
+      "webp_sha256": "55ea42714473339d315ef7df1d1307bf098967c45c5aae9433b81f893eea3ab7"
+    },
+    "ship_3340744688": {
+      "ship_id": "3340744688",
+      "name": "埃塞克斯",
+      "path": "gui/ship_previews/medium/PASA910.png",
+      "art_status": "render",
+      "ship_index": "PASA910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        63,
+        418,
+        248
+      ],
+      "crc32": "12863ada",
+      "sha256": "70a85b2c0652a33885bd4aee513a8201b91cf5cff33806ab7f91788431f8e372",
+      "webp_sha256": "b92b2da43e55cac221b3ba74f8600fa3f1b49bed22eca3ac1418860dc2edd189"
+    },
+    "ship_3330258928": {
+      "ship_id": "3330258928",
+      "name": "皮纳塔波利斯",
+      "path": "gui/ship_previews/medium/PASA920.png",
+      "art_status": "render",
+      "ship_index": "PASA920",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        64,
+        417,
+        248
+      ],
+      "crc32": "b1cf8845",
+      "sha256": "457f472959ba68bdf12060e0d22d67a112a1ad86e40f6a2af1266c31b3691c3e",
+      "webp_sha256": "9e6bb441788201e42fbd89eabef02a4b54785183f4d324a44a4a19b2524aef26"
+    },
+    "citadel": {
+      "ship_id": "4277090288",
+      "name": "蒙大拿",
+      "path": "gui/ship_previews/medium/PASB017.png",
+      "art_status": "render",
+      "ship_index": "PASB017",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        10,
+        63,
+        425,
+        256
+      ],
+      "crc32": "d1a3c545",
+      "sha256": "51216d5fb22b99eb59df676af3abd0b5f08c0a058135fcc476913e78f72afe23",
+      "webp_sha256": "71e08ec4d8fc5eca66c1edfd796de957fb07b28c39c8c01c0b539daee68d64a2"
+    },
+    "solstice": {
+      "ship_id": "4179572720",
+      "name": "佛蒙特",
+      "path": "gui/ship_previews/medium/PASB110.png",
+      "art_status": "render",
+      "ship_index": "PASB110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        11,
+        57,
+        416,
+        256
+      ],
+      "crc32": "91c2de97",
+      "sha256": "6feeea78736424323b84387e56c99cbfe668c7fa6d60bcd6e4d971e45c1b55e4",
+      "webp_sha256": "5da47d872ebba1d6c630eb480cb146057772b9ad57f8761b67fdb0d76f469f61"
+    },
+    "flight": {
+      "ship_id": "4074715120",
+      "name": "路易斯安那",
+      "path": "gui/ship_previews/medium/PASB210.png",
+      "art_status": "render",
+      "ship_index": "PASB210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        82,
+        417,
+        249
+      ],
+      "crc32": "2ab11ea2",
+      "sha256": "97a3787d6e2806e43f527afc9419490f6668cb23f2f5a0af354774d31b4e477c",
+      "webp_sha256": "0438fab599ccfd83ad84719811d7a43a88330b14b403f44cc406d059b0b4d79e"
+    },
+    "ship_3760142320": {
+      "ship_id": "3760142320",
+      "name": "俄亥俄",
+      "path": "gui/ship_previews/medium/PASB510.png",
+      "art_status": "render",
+      "ship_index": "PASB510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        0,
+        70,
+        416,
+        256
+      ],
+      "crc32": "706c2c95",
+      "sha256": "654f94174a6359984eb4312eca445494eb74788a75430207c79beee6baf240a1",
+      "webp_sha256": "2110411432c75bce6858aca77b4b9644056e3af4090f7d0dc366b73b65f49d9c"
+    },
+    "ship_3550427120": {
+      "ship_id": "3550427120",
+      "name": "俄勒冈",
+      "path": "gui/ship_previews/medium/PASB710.png",
+      "art_status": "render",
+      "ship_index": "PASB710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        16,
+        45,
+        417,
+        256
+      ],
+      "crc32": "71ea58f9",
+      "sha256": "204c5c8beaf4f485e8d98b21452400c35900cf7bd1aebdbb59b9f4e00aa539d9",
+      "webp_sha256": "de10389434b59269416c9fd19c0012ccb1686d7382615f743f53f9a10ca8e1a8"
+    },
+    "ship_3539941360": {
+      "ship_id": "3539941360",
+      "name": "罗德岛",
+      "path": "gui/ship_previews/medium/PASB720.png",
+      "art_status": "render",
+      "ship_index": "PASB720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        39,
+        417,
+        249
+      ],
+      "crc32": "673936d1",
+      "sha256": "47f4af79a3254d37081ee6d0fe187b17515f3769715050dbb0a9bbc915ccff07",
+      "webp_sha256": "1c44048b65bda1d42c9102f744f23867e7dd2248bacbf88ae94da6f212a1af51"
+    },
+    "ship_3529455600": {
+      "ship_id": "3529455600",
+      "name": "威斯康星",
+      "path": "gui/ship_previews/medium/PASB730.png",
+      "art_status": "render",
+      "ship_index": "PASB730",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        12,
+        65,
+        421,
+        249
+      ],
+      "crc32": "8f121b76",
+      "sha256": "40045518b4883cc685d038995f6335870c5585f7a7d6c67e817251e8310a5c06",
+      "webp_sha256": "6b3bca9a2a4d173a7d3a00536143673552fbf72c5dab30cfe15ab9e0d938f20e"
+    },
+    "ship_3518969840": {
+      "ship_id": "3518969840",
+      "name": "新泽西",
+      "path": "gui/ship_previews/medium/PASB740.png",
+      "art_status": "render",
+      "ship_index": "PASB740",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        83,
+        418,
+        246
+      ],
+      "crc32": "b7defb4f",
+      "sha256": "a5e2fd94c377eb7a6c97822304516d17ba78b0937c7ec39dfabb346ffea31558",
+      "webp_sha256": "c47e0f2a71b694319aa9d8bb4edcfad548c9ceb654d7584a9b4fb68fd44808cd"
+    },
+    "ship_3445569520": {
+      "ship_id": "3445569520",
+      "name": "蒙大拿P",
+      "path": "gui/ship_previews/medium/PASB810.png",
+      "art_status": "render",
+      "ship_index": "PASB810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        34,
+        14,
+        400,
+        256
+      ],
+      "crc32": "c19992ef",
+      "sha256": "59adf32f78cb21a3743608555828bf79c37a925416c79cf8cfa270204ebe7ce4",
+      "webp_sha256": "30d603646fb1bf576ad8fa29a89c36999c2687119bce973e479052746852ad0d"
+    },
+    "ship_3435083760": {
+      "ship_id": "3435083760",
+      "name": "BA蒙大拿",
+      "path": "gui/ship_previews/medium/PASB820.png",
+      "art_status": "render",
+      "ship_index": "PASB820",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        15,
+        50,
+        418,
+        250
+      ],
+      "crc32": "8e34f0d6",
+      "sha256": "2dacc383793517ad2943492a5b574c88c6f15120289e2a175447a71137acd107",
+      "webp_sha256": "25c95354a0b30a01b114662e26ae07957c407e926a3f30b6a5cbd8b42f9a33d3"
+    },
+    "ship_3340711920": {
+      "ship_id": "3340711920",
+      "name": "康涅狄格",
+      "path": "gui/ship_previews/medium/PASB910.png",
+      "art_status": "render",
+      "ship_index": "PASB910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        11,
+        57,
+        416,
+        256
+      ],
+      "crc32": "91c2de97",
+      "sha256": "6feeea78736424323b84387e56c99cbfe668c7fa6d60bcd6e4d971e45c1b55e4",
+      "webp_sha256": "5da47d872ebba1d6c630eb480cb146057772b9ad57f8761b67fdb0d76f469f61"
+    },
+    "ship_3330226160": {
+      "ship_id": "3330226160",
+      "name": "蒙大拿2",
+      "path": "gui/ship_previews/medium/PASB920.png",
+      "art_status": "render",
+      "ship_index": "PASB920",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        10,
+        63,
+        425,
+        256
+      ],
+      "crc32": "d1a3c545",
+      "sha256": "51216d5fb22b99eb59df676af3abd0b5f08c0a058135fcc476913e78f72afe23",
+      "webp_sha256": "71e08ec4d8fc5eca66c1edfd796de957fb07b28c39c8c01c0b539daee68d64a2"
+    },
+    "ship_3319740400": {
+      "ship_id": "3319740400",
+      "name": "罗德岛B",
+      "path": "gui/ship_previews/medium/PASB930.png",
+      "art_status": "render",
+      "ship_index": "PASB930",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        36,
+        416,
+        246
+      ],
+      "crc32": "bd1ca00e",
+      "sha256": "db65f58ba5f63b81ddd836d47339d5da548d255b6f64edfe875136045fbef892",
+      "webp_sha256": "fce281ec41795f65b30b844a1dd8ab6e4aa42cedcd1137c9c83b6de269537fd4"
+    },
+    "ship_3309254640": {
+      "ship_id": "3309254640",
+      "name": "金色威斯康星",
+      "path": "gui/ship_previews/medium/PASB940.png",
+      "art_status": "render",
+      "ship_index": "PASB940",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        15,
+        81,
+        418,
+        247
+      ],
+      "crc32": "da7d7545",
+      "sha256": "fc366a6a199ea36a13435382baa491fef4c62cdccc94171c6f86eeaac668f310",
+      "webp_sha256": "fe501764b41ba40e9b42cb71f397c8de297df9b80022f575dd07edb1a1229014"
+    },
+    "ship_3256825840": {
+      "ship_id": "3256825840",
+      "name": "犹他",
+      "path": "gui/ship_previews/medium/PASB990.png",
+      "art_status": "render",
+      "ship_index": "PASB990",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        11,
+        57,
+        416,
+        256
+      ],
+      "crc32": "91c2de97",
+      "sha256": "6feeea78736424323b84387e56c99cbfe668c7fa6d60bcd6e4d971e45c1b55e4",
+      "webp_sha256": "5da47d872ebba1d6c630eb480cb146057772b9ad57f8761b67fdb0d76f469f61"
+    },
+    "ship_4278106096": {
+      "ship_id": "4278106096",
+      "name": "伍斯特",
+      "path": "gui/ship_previews/medium/PASC016.png",
+      "art_status": "render",
+      "ship_index": "PASC016",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        10,
+        15,
+        425,
+        240
+      ],
+      "crc32": "48918d69",
+      "sha256": "5aa42641e99f499b3d57733829e71022426efc00c1112d481b4ebd74510a76e6",
+      "webp_sha256": "4a5757c91118d6d4e63f6d7050d1b453f8a9e21345ca5608e1736c8d5bfe5aa2"
+    },
+    "ship_4274960368": {
+      "ship_id": "4274960368",
+      "name": "水牛城",
+      "path": "gui/ship_previews/medium/PASC019.png",
+      "art_status": "render",
+      "ship_index": "PASC019",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        15,
+        11,
+        421,
+        244
+      ],
+      "crc32": "98c4cb09",
+      "sha256": "5a249c072c80e19af07d8e0e312fec976a4898651edf6ac341c7f246d0bc7394",
+      "webp_sha256": "bc94d4bab0b7b1c3284e87ad5425fce3d052447a8d7412dc71cea60b50babda6"
+    },
+    "reef": {
+      "ship_id": "4273911792",
+      "name": "得梅因",
+      "path": "gui/ship_previews/medium/PASC020.png",
+      "art_status": "render",
+      "ship_index": "PASC020",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        50,
+        54,
+        399,
+        249
+      ],
+      "crc32": "e8019621",
+      "sha256": "4bc069840f279a1544a54be51ace6ec6586cb188899fcffb149c4f424fbe42c9",
+      "webp_sha256": "45ab32021ccb404ff6ad84637c17b3ffaf0bef1f0efc5cfe296041825930eda7"
+    },
+    "shoal": {
+      "ship_id": "4074682352",
+      "name": "伍斯特",
+      "path": "gui/ship_previews/medium/PASC210.png",
+      "art_status": "render",
+      "ship_index": "PASC210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        46,
+        48,
+        380,
+        249
+      ],
+      "crc32": "8402d8e2",
+      "sha256": "f6f8a7492e7a6c7a78d7e0d181b2e8b0bf9845b8d394f7795f320e0405e5e5d1",
+      "webp_sha256": "ebf0b6fac5c33442f73137868b4d80fadd3b62064420c7854db6b95a2d83b9a5"
+    },
+    "ship_3655251952": {
+      "ship_id": "3655251952",
+      "name": "波多黎各",
+      "path": "gui/ship_previews/medium/PASC610.png",
+      "art_status": "render",
+      "ship_index": "PASC610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        54,
+        83,
+        382,
+        248
+      ],
+      "crc32": "e45fdcc7",
+      "sha256": "8aae7554eea6319c2fd33e43fe3935b0e44793b89db0fcc554ce7c3fc9991e97",
+      "webp_sha256": "5d600c94cf1dfd8321185d7e6699c07c7a309b4c41a12dcdaa328a9ea66c7e5c"
+    },
+    "ship_3550394352": {
+      "ship_id": "3550394352",
+      "name": "塞勒姆",
+      "path": "gui/ship_previews/medium/PASC710.png",
+      "art_status": "render",
+      "ship_index": "PASC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        49,
+        46,
+        383,
+        249
+      ],
+      "crc32": "1f3f35d0",
+      "sha256": "84cc21cee4531ffe4d010825b5ab9c77db98e15c5062eb936e11911d726d5318",
+      "webp_sha256": "eab3e1d9cd9eaf63628de3111687c36006b619fd03c70787faf41c2ccc3241f0"
+    },
+    "ship_3539908592": {
+      "ship_id": "3539908592",
+      "name": "夏威夷",
+      "path": "gui/ship_previews/medium/PASC720.png",
+      "art_status": "render",
+      "ship_index": "PASC720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        28,
+        86,
+        398,
+        249
+      ],
+      "crc32": "c84bb7ca",
+      "sha256": "9788c45ec7c964fe370f372ac5569e0f3c6159e80b2af4907b1326e788e0fac6",
+      "webp_sha256": "e46c3a72884b8e6629ff2d4adc4585f2f71c83c09143797ee6b178e291be16ce"
+    },
+    "ship_3445536752": {
+      "ship_id": "3445536752",
+      "name": "奥斯汀",
+      "path": "gui/ship_previews/medium/PASC810.png",
+      "art_status": "render",
+      "ship_index": "PASC810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        30,
+        398,
+        249
+      ],
+      "crc32": "2f324b3c",
+      "sha256": "2fede455d05c5416e3066de533f1d8ea28c624475f270aba4f343ab84a65fb96",
+      "webp_sha256": "aa8d382dd5f6dc7be7e63d6f20303c53fb6119b12867d50ef38e59e106c52f8c"
+    },
+    "ship_3340679152": {
+      "ship_id": "3340679152",
+      "name": "波多黎各B",
+      "path": "gui/ship_previews/medium/PASC910.png",
+      "art_status": "render",
+      "ship_index": "PASC910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        34,
+        74,
+        402,
+        249
+      ],
+      "crc32": "f67e38be",
+      "sha256": "e494ba38c427bef47c474851ff338720523c9840b6b874d56a098cd00bc5b0f4",
+      "webp_sha256": "0dfd735b8e1a7616d3a1dc799399db616ca48c71484454b802b9c8b150d74062"
+    },
+    "ship_3330193392": {
+      "ship_id": "3330193392",
+      "name": "金色夏威夷",
+      "path": "gui/ship_previews/medium/PASC920.png",
+      "art_status": "render",
+      "ship_index": "PASC920",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        87,
+        398,
+        250
+      ],
+      "crc32": "69c53837",
+      "sha256": "26bfdae63e48fa21f17bc9f799454a22813b064e7ccc2c9d32aec40c81c9ea86",
+      "webp_sha256": "244e3a608b84be576413e7ee1ea3facca2b6035769ccbff804419805ab3e937b"
+    },
+    "tide": {
+      "ship_id": "4281219056",
+      "name": "基林",
+      "path": "gui/ship_previews/medium/PASD013.png",
+      "art_status": "render",
+      "ship_index": "PASD013",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        71,
+        41,
+        367,
+        247
+      ],
+      "crc32": "4a05cfe1",
+      "sha256": "de25c7b733684ce54604e119d376e0bfa672c76d4bb56d8ab8cae4c067fa79ce",
+      "webp_sha256": "80ccecef44d143b592b09ad3a7aee2543d4433892b7de2429a57bde6f09424cd"
+    },
+    "ship_4252907504": {
+      "ship_id": "4252907504",
+      "name": "布洛士",
+      "path": "gui/ship_previews/medium/PASD040.png",
+      "art_status": "render",
+      "ship_index": "PASD040",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        72,
+        66,
+        365,
+        249
+      ],
+      "crc32": "9c412a26",
+      "sha256": "fd887b7501175828b42927942855f76f82d63f53c75f51306c84724b18f25491",
+      "webp_sha256": "1ac687ca638d51a9d6b62d370e7d70a2d07a6a4b93f68d4bb05c7312ea606083"
+    },
+    "ship_3760076784": {
+      "ship_id": "3760076784",
+      "name": "萨默斯",
+      "path": "gui/ship_previews/medium/PASD510.png",
+      "art_status": "render",
+      "ship_index": "PASD510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        70,
+        0,
+        367,
+        243
+      ],
+      "crc32": "ccb204c7",
+      "sha256": "504f6e561e600cf19203efbee944b51e1518e3a8ebfb2e36b839c1d4092cd8a9",
+      "webp_sha256": "6a6bc3f89de620f5a83a0d1a59312935057d141dc4edcb373ed80bfc56486c9b"
+    },
+    "ship_3655219184": {
+      "ship_id": "3655219184",
+      "name": "福雷斯特·谢尔曼",
+      "path": "gui/ship_previews/medium/PASD610.png",
+      "art_status": "render",
+      "ship_index": "PASD610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        78,
+        41,
+        359,
+        245
+      ],
+      "crc32": "50c9dd2b",
+      "sha256": "c6cbc941949a6c932658f18e3b48721d4e831e00ff4d0649bbfe7f62908d0b93",
+      "webp_sha256": "467c6e9420d2a260144c00663d03f34ce479d83a7d34fea28cdea1bde3d21844"
+    },
+    "ship_3550361584": {
+      "ship_id": "3550361584",
+      "name": "拉菲",
+      "path": "gui/ship_previews/medium/PASD710.png",
+      "art_status": "render",
+      "ship_index": "PASD710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        72,
+        35,
+        364,
+        248
+      ],
+      "crc32": "00f32b09",
+      "sha256": "b8a7aa393c1ff7edba185913734bc895906997e1fb8ded7777011c0e915af146",
+      "webp_sha256": "d00df08df9fd0d8f4a31a737d9033d7e26efc906489b270fa0bba6c0827d9c35"
+    },
+    "ship_3539875824": {
+      "ship_id": "3539875824",
+      "name": "赫尔",
+      "path": "gui/ship_previews/medium/PASD720.png",
+      "art_status": "render",
+      "ship_index": "PASD720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        72,
+        39,
+        361,
+        247
+      ],
+      "crc32": "783652de",
+      "sha256": "29b167119ccccdf54898a1936cce73d8611528c2664a1bbb4183064f5ce46c06",
+      "webp_sha256": "4074f88b63db8039ebc36efa3743902add1d11e15a17e9b28daca9859d90d6b1"
+    },
+    "ship_3445503984": {
+      "ship_id": "3445503984",
+      "name": "基林P",
+      "path": "gui/ship_previews/medium/PASD810.png",
+      "art_status": "render",
+      "ship_index": "PASD810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        34,
+        14,
+        400,
+        256
+      ],
+      "crc32": "c19992ef",
+      "sha256": "59adf32f78cb21a3743608555828bf79c37a925416c79cf8cfa270204ebe7ce4",
+      "webp_sha256": "30d603646fb1bf576ad8fa29a89c36999c2687119bce973e479052746852ad0d"
+    },
+    "ship_4179015664": {
+      "ship_id": "4179015664",
+      "name": "巴劳鱵 (old)",
+      "path": "gui/ship_previews/medium/PASS110.png",
+      "art_status": "render",
+      "ship_index": "PASS110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        46,
+        103,
+        377,
+        249
+      ],
+      "crc32": "457c4310",
+      "sha256": "378a27810327f2531e09d2e787de662450d39d679211b06224a3d1149629792c",
+      "webp_sha256": "2940851e9aab87fb9b28dfb84ebb3985b2e516ab5c011fcda200c9f57beb650c"
+    },
+    "ship_4074158064": {
+      "ship_id": "4074158064",
+      "name": "巴劳鱵",
+      "path": "gui/ship_previews/medium/PASS210.png",
+      "art_status": "render",
+      "ship_index": "PASS210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        45,
+        111,
+        377,
+        255
+      ],
+      "crc32": "c0e1828c",
+      "sha256": "7c94e8ef5186fc7eddceed98ec6829649c4f60e5cd6702c209a7f53bd20da39b",
+      "webp_sha256": "4270a2e9833d9fc1c7b0c8a7d3bcba8abb2a3e95b80a75a0b54d5aa185baab34"
+    },
+    "ship_3759585264": {
+      "ship_id": "3759585264",
+      "name": "猫鲨",
+      "path": "gui/ship_previews/medium/PASS510.png",
+      "art_status": "render",
+      "ship_index": "PASS510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        46,
+        63,
+        380,
+        248
+      ],
+      "crc32": "bc45ccf7",
+      "sha256": "d38b63bf0d16682cfd9999fb8f20755cbf7f9161966f79975771f3d28ee4e834",
+      "webp_sha256": "1e74bb426c01d281bce250550637f0604f5d88493dff3ce31a52b47c0c890c66"
+    },
+    "ship_3549870064": {
+      "ship_id": "3549870064",
+      "name": "射水鱼",
+      "path": "gui/ship_previews/medium/PASS710.png",
+      "art_status": "render",
+      "ship_index": "PASS710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        53,
+        115,
+        380,
+        249
+      ],
+      "crc32": "4f76a614",
+      "sha256": "b1e4c2322f9b9d1ee806a25254c6f9e072a6b216a8d262f2e206510ded4dba09",
+      "webp_sha256": "0f032c2bd51b2fd796d6c3fc7fe31442356f93aca89d4a907c81b3b36df35ee0"
+    },
+    "ship_3340154864": {
+      "ship_id": "3340154864",
+      "name": "巴劳鱵2",
+      "path": "gui/ship_previews/medium/PASS910.png",
+      "art_status": "render",
+      "ship_index": "PASS910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        45,
+        111,
+        377,
+        255
+      ],
+      "crc32": "c0e1828c",
+      "sha256": "7c94e8ef5186fc7eddceed98ec6829649c4f60e5cd6702c209a7f53bd20da39b",
+      "webp_sha256": "4270a2e9833d9fc1c7b0c8a7d3bcba8abb2a3e95b80a75a0b54d5aa185baab34"
+    },
+    "ship_4074747856": {
+      "ship_id": "4074747856",
+      "name": "大胆",
+      "path": "gui/ship_previews/medium/PBSA210.png",
+      "art_status": "render",
+      "ship_index": "PBSA210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        12,
+        30,
+        419,
+        256
+      ],
+      "crc32": "2ba48f6e",
+      "sha256": "baf3aa80f6f47c8e5c803f053c0942fc71e4d3cc2d017da0f83385d0c2af3e9e",
+      "webp_sha256": "87692bdc9a307d5f606efd1d0fa638450302dcccf344b5107040acf5ad1910c7"
+    },
+    "ship_3760175056": {
+      "ship_id": "3760175056",
+      "name": "马耳他",
+      "path": "gui/ship_previews/medium/PBSA510.png",
+      "art_status": "render",
+      "ship_index": "PBSA510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        82,
+        418,
+        248
+      ],
+      "crc32": "8d62e26e",
+      "sha256": "22f99fa5640e895d59fab189b6d14e0bffb162522ce85554ef1425e11bbc0416",
+      "webp_sha256": "9a6297c46e51cedf09891df6b3973f84bcefbc2704f98c0b72865db635aa9a0d"
+    },
+    "ship_3550459856": {
+      "ship_id": "3550459856",
+      "name": "海洋",
+      "path": "gui/ship_previews/medium/PBSA710.png",
+      "art_status": "render",
+      "ship_index": "PBSA710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        42,
+        418,
+        250
+      ],
+      "crc32": "aaf321ad",
+      "sha256": "2fee1ed14131c9681a5eb77ec1eaf003f4026c7573811de085cbbcf6a31e14c5",
+      "webp_sha256": "6c0c702c95a27210104a315634c3c575f7505fbdcb967eea0c12688f1cbffdca"
+    },
+    "ship_4179572688": {
+      "ship_id": "4179572688",
+      "name": "征服者",
+      "path": "gui/ship_previews/medium/PBSB110.png",
+      "art_status": "render",
+      "ship_index": "PBSB110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        15,
+        68,
+        417,
+        256
+      ],
+      "crc32": "c21e4f5a",
+      "sha256": "1dc96d766691d6fa93436482fd4b0465deb584f600e64d9cfed49049c03fc64c",
+      "webp_sha256": "20115f8f6fd5240b872faa69846fce2a10aa2127cd0e4a8fb0d09eaa477545e0"
+    },
+    "ship_4074715088": {
+      "ship_id": "4074715088",
+      "name": "圣文森特",
+      "path": "gui/ship_previews/medium/PBSB210.png",
+      "art_status": "render",
+      "ship_index": "PBSB210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        57,
+        417,
+        249
+      ],
+      "crc32": "97f0eaa1",
+      "sha256": "c25cef0709703cadda4fcf3fc5150ec446dc8b779ed02a22431a42ee44112d7c",
+      "webp_sha256": "c8a473956b05953255871756aa3e94e9d4b3c0618304ceca9c9aa940d2f07e97"
+    },
+    "ship_3760142288": {
+      "ship_id": "3760142288",
+      "name": "雷神",
+      "path": "gui/ship_previews/medium/PBSB510.png",
+      "art_status": "render",
+      "ship_index": "PBSB510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        61,
+        416,
+        256
+      ],
+      "crc32": "987cb4cb",
+      "sha256": "68cdaba9e6b4a88d20dd09fb1eddbd806987131252b51cfb6cfd9964a30fdb94",
+      "webp_sha256": "8c92bf5f0beb8e5bae985c77a3e8d153aaf429816440394378b29b692bc68789"
+    },
+    "ship_3655284688": {
+      "ship_id": "3655284688",
+      "name": "无比",
+      "path": "gui/ship_previews/medium/PBSB610.png",
+      "art_status": "render",
+      "ship_index": "PBSB610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        22,
+        87,
+        416,
+        256
+      ],
+      "crc32": "08a90ce0",
+      "sha256": "f8b9d4284f4b45ed0df65fd7958b3612ad284c62b44887d898c3c5a94f7f8a47",
+      "webp_sha256": "7d35cd327b043d15e93d5f469cc78d7487d77a425b5677dd1f6ca4d112c1644d"
+    },
+    "ship_3445569488": {
+      "ship_id": "3445569488",
+      "name": "坎伯兰",
+      "path": "gui/ship_previews/medium/PBSB810.png",
+      "art_status": "render",
+      "ship_index": "PBSB810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        65,
+        417,
+        256
+      ],
+      "crc32": "fdb3900c",
+      "sha256": "6feec6e1dd4144a63a9480328dda631582cb075138ed7e0a125373d6af6cc7f7",
+      "webp_sha256": "2a375fe9144483ff003697991b132d53a3bc0a18015b293836aaf377c32f9132"
+    },
+    "ship_3330226128": {
+      "ship_id": "3330226128",
+      "name": "征服者CLR",
+      "path": "gui/ship_previews/PBSB920.png",
+      "art_status": "render",
+      "ship_index": "PBSB920",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        2,
+        33,
+        208,
+        120
+      ],
+      "crc32": "daf554f7",
+      "sha256": "ebef4c62b613b1b48887e6780c0360f52da3155f79c928762fc38e1f487639fa",
+      "webp_sha256": "d1a32c6e9f54ffef339793fcfd170c2cec68137c6841fbb2914da5b42c1b2b0f"
+    },
+    "ship_3248437200": {
+      "ship_id": "3248437200",
+      "name": "圣劳伦斯",
+      "path": "gui/ship_previews/medium/PBSB998.png",
+      "art_status": "render",
+      "ship_index": "PBSB998",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        57,
+        417,
+        249
+      ],
+      "crc32": "97f0eaa1",
+      "sha256": "c25cef0709703cadda4fcf3fc5150ec446dc8b779ed02a22431a42ee44112d7c",
+      "webp_sha256": "c8a473956b05953255871756aa3e94e9d4b3c0618304ceca9c9aa940d2f07e97"
+    },
+    "ship_4273911760": {
+      "ship_id": "4273911760",
+      "name": "蒙茅斯",
+      "path": "gui/ship_previews/medium/PBSC020.png",
+      "art_status": "render",
+      "ship_index": "PBSC020",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        40,
+        399,
+        249
+      ],
+      "crc32": "0bf6392a",
+      "sha256": "0761d252b6e02c54d5818fd782ad8c924b21411528738d94bd68312df310b298",
+      "webp_sha256": "9f07156607084807e20f995d5b546da5fa3f1e95fa8c7f3a2cb246042dafc160"
+    },
+    "ship_4179539920": {
+      "ship_id": "4179539920",
+      "name": "米诺陶",
+      "path": "gui/ship_previews/medium/PBSC110.png",
+      "art_status": "render",
+      "ship_index": "PBSC110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        22,
+        27,
+        414,
+        256
+      ],
+      "crc32": "73e0ae7e",
+      "sha256": "933074ea21833ff3bf9af2c1a1478187a182088f1d069e76ff4b9c198774c8b5",
+      "webp_sha256": "66a589a918a5ba78b3766ae4ba6dfe38d2df901aa00ad3f99375ec54de79371b"
+    },
+    "ship_4074682320": {
+      "ship_id": "4074682320",
+      "name": "哥利亚",
+      "path": "gui/ship_previews/medium/PBSC210.png",
+      "art_status": "render",
+      "ship_index": "PBSC210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        55,
+        52,
+        380,
+        248
+      ],
+      "crc32": "6622af4f",
+      "sha256": "2e4a56ca55cddf99f609c62de57458b3f55686cd8a88275cea383051fb48cecf",
+      "webp_sha256": "84e2a5480cbe375f57c4617226675c21bc694f92fe2a8f596ed9169105361175"
+    },
+    "ship_3760109520": {
+      "ship_id": "3760109520",
+      "name": "普利茅斯",
+      "path": "gui/ship_previews/medium/PBSC510.png",
+      "art_status": "render",
+      "ship_index": "PBSC510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        49,
+        8,
+        395,
+        248
+      ],
+      "crc32": "4dee8efd",
+      "sha256": "79af532815e9c37fb30c06cd44484f6c327ca8803c9885539dc4c1fd3a279d87",
+      "webp_sha256": "882a13fecb3bf008f3e8473afc0465aae83301550d5dcf809c3c116a154ee9e5"
+    },
+    "ship_3655251920": {
+      "ship_id": "3655251920",
+      "name": "直布罗陀",
+      "path": "gui/ship_previews/medium/PBSC610.png",
+      "art_status": "render",
+      "ship_index": "PBSC610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        39,
+        25,
+        396,
+        249
+      ],
+      "crc32": "4800d9cd",
+      "sha256": "2318129ba0705bcd7b15a4b650bd2f2943bb487cdb23887b47b08185d974e19c",
+      "webp_sha256": "ca9c77e9cc1cb6b912ccf07876a710be0493fb136d5af23365b96cbdbdde33ad"
+    },
+    "ship_3445536720": {
+      "ship_id": "3445536720",
+      "name": "防卫",
+      "path": "gui/ship_previews/medium/PBSC810.png",
+      "art_status": "render",
+      "ship_index": "PBSC810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        51,
+        398,
+        256
+      ],
+      "crc32": "82e09091",
+      "sha256": "94566ecc3f8d996caa5ae4b77b1077e2d344d7171a10307a2ff4b9043fec5576",
+      "webp_sha256": "3c25604d22fa53c4cf8ac164cd9225dfba4f692f388e1b4db69b0269592c5255"
+    },
+    "ship_3340679120": {
+      "ship_id": "3340679120",
+      "name": "独眼巨人",
+      "path": "gui/ship_previews/medium/PBSC910.png",
+      "art_status": "render",
+      "ship_index": "PBSC910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        55,
+        52,
+        380,
+        248
+      ],
+      "crc32": "33f93c90",
+      "sha256": "63636dd2099e3f9dc051402eec79eeabbbae402b3778b132f5dcb2daac4a1947",
+      "webp_sha256": "d68910b5ea7bf5de09c017ce34f7973e449b6401af3e242a7d2dffbcfef43961"
+    },
+    "ship_3330193360": {
+      "ship_id": "3330193360",
+      "name": "恐噬",
+      "path": "gui/ship_previews/medium/PBSC920.png",
+      "art_status": "render",
+      "ship_index": "PBSC920",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        34,
+        34,
+        399,
+        249
+      ],
+      "crc32": "c94c7cd0",
+      "sha256": "d7476b8fa0b3404c966324816d1541578d78c70109b682ada427766543e94f81",
+      "webp_sha256": "127311c96d61713381c249af743381937d21507efff078b00a31afb267ebd227"
+    },
+    "daring": {
+      "ship_id": "4179507152",
+      "name": "果敢",
+      "path": "gui/ship_previews/medium/PBSD110.png",
+      "art_status": "render",
+      "ship_index": "PBSD110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        74,
+        16,
+        367,
+        245
+      ],
+      "crc32": "8a92840c",
+      "sha256": "b9f691e0563736dc94d5749533cff2e84051fb7f29907b2574247a94f67b1a50",
+      "webp_sha256": "cc8279901018398a2f41120f8ff012e2cecee24df482056bd5f7d21d73f94631"
+    },
+    "ship_3760076752": {
+      "ship_id": "3760076752",
+      "name": "德鲁伊",
+      "path": "gui/ship_previews/medium/PBSD510.png",
+      "art_status": "render",
+      "ship_index": "PBSD510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        58,
+        15,
+        376,
+        244
+      ],
+      "crc32": "8029aff7",
+      "sha256": "8937aaec0cdff696ce63411328ff557b36b321afd06eb6d688ff5480183f1f5d",
+      "webp_sha256": "b67f2843e60992aecd0cd36737d64e60062e5061874a5bfde63da563c77057ea"
+    },
+    "ship_4179015632": {
+      "ship_id": "4179015632",
+      "name": "连枷",
+      "path": "gui/ship_previews/medium/PBSS110.png",
+      "art_status": "render",
+      "ship_index": "PBSS110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        46,
+        89,
+        378,
+        248
+      ],
+      "crc32": "c0311a41",
+      "sha256": "1ed1a3193e681064ee16710bd46278a09873fa3cd5db805cb809d89944bbd5f8",
+      "webp_sha256": "0b8506653010514ff8ab6486ae3991a18b9367ed7919502e3f5c692882d1a769"
+    },
+    "ship_3549870032": {
+      "ship_id": "3549870032",
+      "name": "海豹",
+      "path": "gui/ship_previews/medium/PBSS710.png",
+      "art_status": "render",
+      "ship_index": "PBSS710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        51,
+        74,
+        380,
+        247
+      ],
+      "crc32": "155aca5e",
+      "sha256": "6462f83eaf77b9a3144a0c5911217b4ad8a73cb49666d7101d30af8ef484aefe",
+      "webp_sha256": "c4bdfa34b334084f7a11b6ae99eeae20b2f912c9361a34303bcd96a6e5b4127a"
+    },
+    "ship_3340154832": {
+      "ship_id": "3340154832",
+      "name": "海豹人",
+      "path": "gui/ship_previews/medium/PBSS910.png",
+      "art_status": "render",
+      "ship_index": "PBSS910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        56,
+        137,
+        379,
+        249
+      ],
+      "crc32": "ab6b0e9f",
+      "sha256": "d0e6307e06043ee5eac4cb1fcfce6a173ad79b2476e79ba25bcfb4a08e793569",
+      "webp_sha256": "4c4e2704256c840ff213b0174531295590b79e667198a31117573c57cb3ccad3"
+    },
+    "ship_4179572560": {
+      "ship_id": "4179572560",
+      "name": "共和国",
+      "path": "gui/ship_previews/medium/PFSB110.png",
+      "art_status": "render",
+      "ship_index": "PFSB110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        14,
+        40,
+        418,
+        256
+      ],
+      "crc32": "9cf5b358",
+      "sha256": "62e7df825eb79f02cf9623ab9d83dcde83a98ebd9eafcdf83b537087aa50ac85",
+      "webp_sha256": "8bbb1750546f0e31861aaf8f7a5dc080e656356f63ee7e7b0247ec6bad0dca4e"
+    },
+    "ship_3760142160": {
+      "ship_id": "3760142160",
+      "name": "勃艮第",
+      "path": "gui/ship_previews/medium/PFSB510.png",
+      "art_status": "render",
+      "ship_index": "PFSB510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        15,
+        58,
+        418,
+        256
+      ],
+      "crc32": "9bda95b1",
+      "sha256": "ac474e368d5a916a14803ec89a36227fafe0685f447cdfe7b507fab6c369abe8",
+      "webp_sha256": "67a751719e09718b2361639f7f068aaf8da81af1811c45957a8273f0b4cd669f"
+    },
+    "ship_4179539792": {
+      "ship_id": "4179539792",
+      "name": "亨利四世",
+      "path": "gui/ship_previews/medium/PFSC110.png",
+      "art_status": "render",
+      "ship_index": "PFSC110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        54,
+        65,
+        385,
+        246
+      ],
+      "crc32": "43658662",
+      "sha256": "da3f9b66a071dba319f68cc6ecc0d411c88363137d33f3e97bf380172a465d6c",
+      "webp_sha256": "3c3f1c1f267af6d943124b97371146ec5b041f336eb3a5f7b2e40f8635c8fa6a"
+    },
+    "cape": {
+      "ship_id": "4074682192",
+      "name": "马赛",
+      "path": "gui/ship_previews/medium/PFSC210.png",
+      "art_status": "render",
+      "ship_index": "PFSC210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        76,
+        400,
+        247
+      ],
+      "crc32": "38c5c797",
+      "sha256": "676af3d82c437b49af9f57146fc1c255c5143f2656dbca7f0fab3dcb9f45dadc",
+      "webp_sha256": "a3be9e727a144b856f3c52948d88cf2346bee7e5e9cbae0c9c5fdda61acd1611"
+    },
+    "ship_3760109392": {
+      "ship_id": "3760109392",
+      "name": "科尔伯特",
+      "path": "gui/ship_previews/medium/PFSC510.png",
+      "art_status": "render",
+      "ship_index": "PFSC510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        54,
+        21,
+        380,
+        245
+      ],
+      "crc32": "25664852",
+      "sha256": "364f96cda3630509a92fdb38e89a133f61d59de08e3657766ba8890985d29f47",
+      "webp_sha256": "8989e71e9854d0390f575fe823207a9a6837ea1180723f0285127378343f0914"
+    },
+    "ship_3550394192": {
+      "ship_id": "3550394192",
+      "name": "布伦努斯",
+      "path": "gui/ship_previews/medium/PFSC710.png",
+      "art_status": "render",
+      "ship_index": "PFSC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        38,
+        23,
+        402,
+        244
+      ],
+      "crc32": "f4d8113f",
+      "sha256": "a5aff07cc3e1e26477af8f4e9c15e9f706053bd5a708c52e3bae9ecb5b61da5e",
+      "webp_sha256": "8d93ce28b64b91627b57ccf89cb8e61210d679402657ab0f03fe6ea6e013d033"
+    },
+    "ship_3539908432": {
+      "ship_id": "3539908432",
+      "name": "拉图什·特雷维尔",
+      "path": "gui/ship_previews/medium/PFSC720.png",
+      "art_status": "render",
+      "ship_index": "PFSC720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        33,
+        54,
+        400,
+        248
+      ],
+      "crc32": "3d3e64f3",
+      "sha256": "82eafe8975a7d637515759d84402ef6551fb153a2247db2c76659e8a6dffc523",
+      "webp_sha256": "38b4b76f7c911c0d3d36a3d88fa4a8a14859e39e05251b5a0af8b9b9b38b1424"
+    },
+    "ship_3529422672": {
+      "ship_id": "3529422672",
+      "name": "拉蒂格上将",
+      "path": "gui/ship_previews/medium/PFSC730.png",
+      "art_status": "render",
+      "ship_index": "PFSC730",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        75,
+        400,
+        248
+      ],
+      "crc32": "af0e70ff",
+      "sha256": "4bd4e5d3d7e10de3a6001636ef7070d4c2e0e372e13941eb4660c71d314ef323",
+      "webp_sha256": "e3f7997c04342b976b15fb27f802ef0b0934dda5a8f6655a7a8c4bf409a5baf0"
+    },
+    "ship_3445536592": {
+      "ship_id": "3445536592",
+      "name": "布伦努斯",
+      "path": "gui/ship_previews/medium/PFSC810.png",
+      "art_status": "render",
+      "ship_index": "PFSC810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        54,
+        65,
+        385,
+        246
+      ],
+      "crc32": "43658662",
+      "sha256": "da3f9b66a071dba319f68cc6ecc0d411c88363137d33f3e97bf380172a465d6c",
+      "webp_sha256": "3c3f1c1f267af6d943124b97371146ec5b041f336eb3a5f7b2e40f8635c8fa6a"
+    },
+    "ship_4284364624": {
+      "ship_id": "4284364624",
+      "name": "卡萨尔",
+      "path": "gui/ship_previews/medium/PFSD010.png",
+      "art_status": "render",
+      "ship_index": "PFSD010",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        74,
+        47,
+        364,
+        247
+      ],
+      "crc32": "abca4096",
+      "sha256": "74a274ae9b047f441c740c2f7d3c562096d07d1f794eece53eb62146b3e95e28",
+      "webp_sha256": "a5b68148d2eb4737c63e95c6d08ab18a93a7607208b789de0a27c84560e1d028"
+    },
+    "wake": {
+      "ship_id": "4179507024",
+      "name": "克莱贝尔",
+      "path": "gui/ship_previews/medium/PFSD110.png",
+      "art_status": "render",
+      "ship_index": "PFSD110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        66,
+        84,
+        365,
+        239
+      ],
+      "crc32": "8f3ea8f5",
+      "sha256": "ffd1d2d04ade7e806d010c874986157451357fa25d611554e27efc70e405f4d4",
+      "webp_sha256": "c209b1007e42f517c85842399f3b25d36d3f237fed97d518025ed2c6e145fa86"
+    },
+    "squall": {
+      "ship_id": "4074649424",
+      "name": "玛索",
+      "path": "gui/ship_previews/medium/PFSD210.png",
+      "art_status": "render",
+      "ship_index": "PFSD210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        73,
+        361,
+        237
+      ],
+      "crc32": "c0e35303",
+      "sha256": "57a347aee17e2bbdf623aaca488378ac3061849d7a38480776ac76e59fa7a240",
+      "webp_sha256": "2a819b3edc2134c2ba6dc782c9f97acd46996c0c3260c3056b20cf5a1ad00348"
+    },
+    "ship_3550361424": {
+      "ship_id": "3550361424",
+      "name": "雷诺堡",
+      "path": "gui/ship_previews/medium/PFSD710.png",
+      "art_status": "render",
+      "ship_index": "PFSD710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        69,
+        17,
+        361,
+        242
+      ],
+      "crc32": "e043b051",
+      "sha256": "06c90cee47a469693d9cd70da557cf374be1757e367f63fe40f422540e7e7ede",
+      "webp_sha256": "8edfb6bd0fc865aedece490f59f0f37cca097c900effae8b9f81f8e31f67d701"
+    },
+    "ship_3445503824": {
+      "ship_id": "3445503824",
+      "name": "克莱贝尔CLR",
+      "path": "gui/ship_previews/medium/PFSD810.png",
+      "art_status": "render",
+      "ship_index": "PFSD810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        74,
+        90,
+        362,
+        238
+      ],
+      "crc32": "1adebfa1",
+      "sha256": "8e1a29c0f5d20adaa0c9da287d897373dc7228e6cef98a8dc6843e829393a52f",
+      "webp_sha256": "60204ee05a702577aba7793549be8194d863b91e095202f8406fc8f6e2159a5e"
+    },
+    "ship_3435018064": {
+      "ship_id": "3435018064",
+      "name": "克莱贝尔TE",
+      "path": "gui/ship_previews/medium/PFSD820.png",
+      "art_status": "render",
+      "ship_index": "PFSD820",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        66,
+        84,
+        365,
+        239
+      ],
+      "crc32": "8f3ea8f5",
+      "sha256": "ffd1d2d04ade7e806d010c874986157451357fa25d611554e27efc70e405f4d4",
+      "webp_sha256": "c209b1007e42f517c85842399f3b25d36d3f237fed97d518025ed2c6e145fa86"
+    },
+    "ship_3549869904": {
+      "ship_id": "3549869904",
+      "name": "絮库夫",
+      "path": "gui/ship_previews/medium/PFSS710.png",
+      "art_status": "render",
+      "ship_index": "PFSS710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        52,
+        59,
+        380,
+        248
+      ],
+      "crc32": "19ce19b7",
+      "sha256": "e73ee8cb444a005db6205e2a68bdb5a5a6922c8797616b278026a1d392653009",
+      "webp_sha256": "190cb6dd1002ba1f01ef6c5b086d81b2babc602411ef6061928b5aa847f92ea2"
+    },
+    "ship_4179605296": {
+      "ship_id": "4179605296",
+      "name": "M.里希特霍芬",
+      "path": "gui/ship_previews/medium/PGSA110.png",
+      "art_status": "render",
+      "ship_index": "PGSA110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        6,
+        78,
+        416,
+        256
+      ],
+      "crc32": "cddecbcd",
+      "sha256": "cff7537e3ac05f2c9e4d30cdd04d01b04eec3d7fd2dea7d3c96fb4f80ad3ad32",
+      "webp_sha256": "f2c4b770d8ce67f499c860da7e35333cfec177e52fa84bba06ae5c43c993be76"
+    },
+    "ship_3760174896": {
+      "ship_id": "3760174896",
+      "name": "沃纳·沃斯",
+      "path": "gui/ship_previews/medium/PGSA510.png",
+      "art_status": "render",
+      "ship_index": "PGSA510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        6,
+        78,
+        416,
+        256
+      ],
+      "crc32": "cddecbcd",
+      "sha256": "cff7537e3ac05f2c9e4d30cdd04d01b04eec3d7fd2dea7d3c96fb4f80ad3ad32",
+      "webp_sha256": "f2c4b770d8ce67f499c860da7e35333cfec177e52fa84bba06ae5c43c993be76"
+    },
+    "ship_3655317296": {
+      "ship_id": "3655317296",
+      "name": "马克斯·殷麦曼",
+      "path": "gui/ship_previews/medium/PGSA610.png",
+      "art_status": "render",
+      "ship_index": "PGSA610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        8,
+        77,
+        416,
+        256
+      ],
+      "crc32": "2f6ef269",
+      "sha256": "6ef7ca43684dd6d172e0c3bae542271483231e2fb24183a3726beeebb54c8f02",
+      "webp_sha256": "b1f0f0c4701f390cae171a9f75261bd45ad921d52f6a5fb08b782cfbb5b35618"
+    },
+    "ship_3340744496": {
+      "ship_id": "3340744496",
+      "name": "苏斯霍芬",
+      "path": "gui/ship_previews/medium/PGSA910.png",
+      "art_status": "render",
+      "ship_index": "PGSA910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        4,
+        85,
+        420,
+        249
+      ],
+      "crc32": "bdc35f9d",
+      "sha256": "f8985ec79ad5958539f8e0e08d4888704d87008a6126e7b1defebe59e9c16a51",
+      "webp_sha256": "57496d9836c3a3f2e683300e7cdd35be8e48cb717ec976171c33ca63d044fde3"
+    },
+    "ship_3256858416": {
+      "ship_id": "3256858416",
+      "name": "奥托·李林塔尔",
+      "path": "gui/ship_previews/medium/PGSA990.png",
+      "art_status": "render",
+      "ship_index": "PGSA990",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        6,
+        78,
+        416,
+        256
+      ],
+      "crc32": "cddecbcd",
+      "sha256": "cff7537e3ac05f2c9e4d30cdd04d01b04eec3d7fd2dea7d3c96fb4f80ad3ad32",
+      "webp_sha256": "f2c4b770d8ce67f499c860da7e35333cfec177e52fa84bba06ae5c43c993be76"
+    },
+    "ship_4179572528": {
+      "ship_id": "4179572528",
+      "name": "大选帝侯",
+      "path": "gui/ship_previews/medium/PGSB110.png",
+      "art_status": "render",
+      "ship_index": "PGSB110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        13,
+        89,
+        423,
+        249
+      ],
+      "crc32": "e0c32247",
+      "sha256": "f9e1a88b4f13d29dc69a71850409153192e8fa96866c17089fd735f937ecede5",
+      "webp_sha256": "449cf75a73e8aa55a43cb91ba0af3eec81f5be1fbe0eea0e30f063dbab6f71d1"
+    },
+    "battery": {
+      "ship_id": "4074714928",
+      "name": "施里芬",
+      "path": "gui/ship_previews/medium/PGSB210.png",
+      "art_status": "render",
+      "ship_index": "PGSB210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        19,
+        92,
+        415,
+        256
+      ],
+      "crc32": "eb94b42d",
+      "sha256": "76ee3aee9bebbfba5a4ce50c653e39cf232f3a98ba6ca019b90d953af5da4cab",
+      "webp_sha256": "c2b8597e2c31801a6cca8dd9fb4116b37b939d1563e470dddf1bc7c4a3c3b2c4"
+    },
+    "ship_3969857328": {
+      "ship_id": "3969857328",
+      "name": "普鲁士",
+      "path": "gui/ship_previews/medium/PGSB310.png",
+      "art_status": "render",
+      "ship_index": "PGSB310",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        22,
+        94,
+        417,
+        256
+      ],
+      "crc32": "8c671678",
+      "sha256": "4c9ec61e324c9fe523e97ff54fc6532f0dbfd19a6c36217a6b2b869d2260550b",
+      "webp_sha256": "3c2a7b57bb26036073c6447efe64fd6052abd5e2175469c35a3ec7ee0a284b2e"
+    },
+    "ship_3655284528": {
+      "ship_id": "3655284528",
+      "name": "梅克伦堡",
+      "path": "gui/ship_previews/medium/PGSB610.png",
+      "art_status": "render",
+      "ship_index": "PGSB610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        16,
+        82,
+        417,
+        249
+      ],
+      "crc32": "174e5753",
+      "sha256": "8c36178434bc22d4265ada37c2a79b611e4a58e9635df9b260e3cf4252a7fce5",
+      "webp_sha256": "6e3f43e9448e360b5542a30ae42d1623521de995af0768d8634eed645d6f54ce"
+    },
+    "ship_3330225968": {
+      "ship_id": "3330225968",
+      "name": "施里芬",
+      "path": "gui/ship_previews/PGSB920.png",
+      "art_status": "render",
+      "ship_index": "PGSB920",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        5,
+        39,
+        207,
+        125
+      ],
+      "crc32": "8736553e",
+      "sha256": "52a339cd4efc5799f8650cfe89d29012e54969124bea6ea9a38756ec722fe480",
+      "webp_sha256": "17ea6da0e58fba3d8918936e48714cf452dfcdf72f36a1c8045a3cbd17c26505"
+    },
+    "ship_3319740208": {
+      "ship_id": "3319740208",
+      "name": "冯·祖克霍夫",
+      "path": "gui/ship_previews/medium/PGSB930.png",
+      "art_status": "render",
+      "ship_index": "PGSB930",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        34,
+        90,
+        398,
+        247
+      ],
+      "crc32": "fcb01a59",
+      "sha256": "3b074ec1b0e1591f8cd9f6009cfe50a79849ba65969322c8e13709b17675eebf",
+      "webp_sha256": "7779e299820dc19d35c6f79a8bf1431ca1f9e0acf44988d34aab6d80a8f6e662"
+    },
+    "ship_4284397360": {
+      "ship_id": "4284397360",
+      "name": "阿达尔伯特亲王",
+      "path": "gui/ship_previews/medium/PGSC010.png",
+      "art_status": "render",
+      "ship_index": "PGSC010",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        41,
+        6,
+        394,
+        249
+      ],
+      "crc32": "5869c453",
+      "sha256": "bc223e1f3b93b7ec91f1f254e90cebbe1b8a68b7fd53166c32c22e52e29daef3",
+      "webp_sha256": "5ae254e39e9b757b46861f51bf05674aa23c411e5a95772928dbe22d0f091cd5"
+    },
+    "meridian": {
+      "ship_id": "4179539760",
+      "name": "兴登堡",
+      "path": "gui/ship_previews/medium/PGSC110.png",
+      "art_status": "render",
+      "ship_index": "PGSC110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        29,
+        39,
+        405,
+        248
+      ],
+      "crc32": "0790ae31",
+      "sha256": "29be3e3bcaf2ef80c974deb90b7cbf1d1d24027f87007796f0db172d5d9ad41b",
+      "webp_sha256": "027e73e1ad837505dbc6f6daee1e9b8abfd386f7e479e1d6bdcb94dfe4084dc9"
+    },
+    "ship_3550394160": {
+      "ship_id": "3550394160",
+      "name": "希尔德布兰德",
+      "path": "gui/ship_previews/medium/PGSC710.png",
+      "art_status": "render",
+      "ship_index": "PGSC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        24,
+        86,
+        396,
+        248
+      ],
+      "crc32": "e14a5bca",
+      "sha256": "873ea04ace1a1c30e69973ee6f51a160231045db0b81b6c00bf253ec27a42a45",
+      "webp_sha256": "9847de3199165140d3d548daddb8539926bf0e67e353108dce09a862e8c02f64"
+    },
+    "ship_3539908400": {
+      "ship_id": "3539908400",
+      "name": "不来梅",
+      "path": "gui/ship_previews/medium/PGSC720.png",
+      "art_status": "render",
+      "ship_index": "PGSC720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        67,
+        402,
+        247
+      ],
+      "crc32": "d842e197",
+      "sha256": "26b0237aae080459c65038fc6ae4334b2629e8df90a61a7e527ec2a2bd7521ab",
+      "webp_sha256": "5abf3fa115e340117bf8ae1c477b267105ae55466aa78fc363f46693982c4e1b"
+    },
+    "ship_3361650480": {
+      "ship_id": "3361650480",
+      "name": "AL兴登堡",
+      "path": "gui/ship_previews/medium/PGSC890.png",
+      "art_status": "render",
+      "ship_index": "PGSC890",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        30,
+        418,
+        250
+      ],
+      "crc32": "0e252bea",
+      "sha256": "86a8caab908aa4bc5a9853a9d37b1b7ab9ba4b4528abf8dc111074bad710d9ad",
+      "webp_sha256": "479878a32f40aea791d97e588d82ce849cc2b5721edf3f72bcdde95113430d11"
+    },
+    "ship_3330193200": {
+      "ship_id": "3330193200",
+      "name": "金色不来梅",
+      "path": "gui/ship_previews/medium/PGSC920.png",
+      "art_status": "render",
+      "ship_index": "PGSC920",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        34,
+        71,
+        401,
+        250
+      ],
+      "crc32": "262dce1a",
+      "sha256": "679d3660483540568aceecf7e49e6672354945c9c1d697900cad074e092a6974",
+      "webp_sha256": "3face1f81bed52ee8e22ace7b3ce26b3b93849585714d08363fd0294751e09d3"
+    },
+    "ship_4179506992": {
+      "ship_id": "4179506992",
+      "name": "Z-52",
+      "path": "gui/ship_previews/medium/PGSD110.png",
+      "art_status": "render",
+      "ship_index": "PGSD110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        72,
+        49,
+        363,
+        240
+      ],
+      "crc32": "85919899",
+      "sha256": "022736a277751519eef6c78c71d934292c01125da02f7c58601d9c4df5830982",
+      "webp_sha256": "0d19d5d420b70565d5f67ef0e71eafe43a4225e9f013a58f6e3d1a08af1d2725"
+    },
+    "ship_4074649392": {
+      "ship_id": "4074649392",
+      "name": "埃尔宾",
+      "path": "gui/ship_previews/medium/PGSD210.png",
+      "art_status": "render",
+      "ship_index": "PGSD210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        74,
+        61,
+        361,
+        237
+      ],
+      "crc32": "ff39f1bb",
+      "sha256": "7559bf9a3fcd961ef9a317e27d61385d341f84e8b7dfb113d6bf8e992b82e295",
+      "webp_sha256": "20e0b8a835dd52001d2784beb71fcd004a4c0c7aba710b7cf9ce5125deefd15d"
+    },
+    "ship_3655218992": {
+      "ship_id": "3655218992",
+      "name": "Z-42",
+      "path": "gui/ship_previews/medium/PGSD610.png",
+      "art_status": "render",
+      "ship_index": "PGSD610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        33,
+        364,
+        240
+      ],
+      "crc32": "6fdc3ec8",
+      "sha256": "d119a56b1d87450b88eecfdefbf8958d293f9fc001ce0681b60f05647131e760",
+      "webp_sha256": "3ea2d1065755c0e52635ba81bc335300a07541ec229f36490a71233e5fbf0840"
+    },
+    "ship_3550361392": {
+      "ship_id": "3550361392",
+      "name": "格奥尔格·霍夫曼",
+      "path": "gui/ship_previews/medium/PGSD710.png",
+      "art_status": "render",
+      "ship_index": "PGSD710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        71,
+        41,
+        361,
+        235
+      ],
+      "crc32": "edd8847d",
+      "sha256": "b38f2e37af2172c8ef42e62305489f9bdc0001a1cabb4e98d61a773f0ff86b1f",
+      "webp_sha256": "abfccc0c245603f14c34acfb4900b5590639e9e58015f722c12d9671ab652f19"
+    },
+    "ship_3539875632": {
+      "ship_id": "3539875632",
+      "name": "金色格奥尔格·霍夫曼",
+      "path": "gui/ship_previews/medium/PGSD720.png",
+      "art_status": "render",
+      "ship_index": "PGSD720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        74,
+        43,
+        361,
+        235
+      ],
+      "crc32": "1c04a4ca",
+      "sha256": "36cec70553d2d20ed35a9ce512b9ee3d9383c02a3796233280e9457cb857c9f6",
+      "webp_sha256": "d71dcbbfd5f8f007457d14864664ab45927eab2ee20d6c1f941190bd07f644ee"
+    },
+    "ship_3340646192": {
+      "ship_id": "3340646192",
+      "name": "沙尔奇",
+      "path": "gui/ship_previews/medium/PGSD910.png",
+      "art_status": "render",
+      "ship_index": "PGSD910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        48,
+        363,
+        238
+      ],
+      "crc32": "c68529b0",
+      "sha256": "f8c9ee0c75bce1b54bec792150fb820f2966594bf3863fd056aff5f119bde92d",
+      "webp_sha256": "08e36c28fbc571ab13617ce449cef55cff65b48fcbe44af775033fd7173f568a"
+    },
+    "ship_3256760112": {
+      "ship_id": "3256760112",
+      "name": "吕贝克",
+      "path": "gui/ship_previews/medium/PGSD990.png",
+      "art_status": "render",
+      "ship_index": "PGSD990",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        74,
+        61,
+        361,
+        237
+      ],
+      "crc32": "ff39f1bb",
+      "sha256": "7559bf9a3fcd961ef9a317e27d61385d341f84e8b7dfb113d6bf8e992b82e295",
+      "webp_sha256": "20e0b8a835dd52001d2784beb71fcd004a4c0c7aba710b7cf9ce5125deefd15d"
+    },
+    "ship_4179015472": {
+      "ship_id": "4179015472",
+      "name": "U-2501 (old)",
+      "path": "gui/ship_previews/medium/PGSS110.png",
+      "art_status": "render",
+      "ship_index": "PGSS110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        34,
+        133,
+        380,
+        256
+      ],
+      "crc32": "04ac2e0a",
+      "sha256": "4b9ab272b0719cd3989bbc98a048b8b1425a890ec60ee5e0deb89ebfba04d850",
+      "webp_sha256": "5b44e84681c0bb19d282d69b8cfa42b240335c9d1fe7d810fdc9519283d18707"
+    },
+    "ship_4074157872": {
+      "ship_id": "4074157872",
+      "name": "U-2501",
+      "path": "gui/ship_previews/medium/PGSS210.png",
+      "art_status": "render",
+      "ship_index": "PGSS210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        34,
+        133,
+        380,
+        256
+      ],
+      "crc32": "04ac2e0a",
+      "sha256": "4b9ab272b0719cd3989bbc98a048b8b1425a890ec60ee5e0deb89ebfba04d850",
+      "webp_sha256": "5b44e84681c0bb19d282d69b8cfa42b240335c9d1fe7d810fdc9519283d18707"
+    },
+    "ship_3759585072": {
+      "ship_id": "3759585072",
+      "name": "U-4501",
+      "path": "gui/ship_previews/medium/PGSS510.png",
+      "art_status": "render",
+      "ship_index": "PGSS510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        53,
+        21,
+        380,
+        256
+      ],
+      "crc32": "115cec5d",
+      "sha256": "16a6230a6c36158d285165e00fd0eb39bb4f7f54669feba44f69f98faebcb82e",
+      "webp_sha256": "5d1c6b3cdfda00c49fe3cd9af1ec66b3156c381044f85716edc02a5b4f6fa3c1"
+    },
+    "ship_4284430096": {
+      "ship_id": "4284430096",
+      "name": "海神",
+      "path": "gui/ship_previews/PHSB010.png",
+      "art_status": "render",
+      "ship_index": "PHSB010",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        0,
+        40,
+        208,
+        120
+      ],
+      "crc32": "c98d2131",
+      "sha256": "a592768136a476f034b8518514e8660c5d06eccaf93294e38e36a0730f423a5b",
+      "webp_sha256": "88993388fb238f4ada71e84088e569e181aeb1942349928a6dd1ebf3d67a542e"
+    },
+    "ship_3550426896": {
+      "ship_id": "3550426896",
+      "name": "威廉一世",
+      "path": "gui/ship_previews/medium/PHSB710.png",
+      "art_status": "render",
+      "ship_index": "PHSB710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        67,
+        417,
+        249
+      ],
+      "crc32": "154e5ede",
+      "sha256": "8a5cd11c1503ca7c9713139e7e5bcc79b7c4e602936cbf2bce43229f6f706f0c",
+      "webp_sha256": "5d7f078af80c5c23dbeaa80338228b3e2a1d9a9308efd7a40af32ce02919f9d4"
+    },
+    "ship_4284397328": {
+      "ship_id": "4284397328",
+      "name": "乌特勒支",
+      "path": "gui/ship_previews/medium/PHSC010.png",
+      "art_status": "render",
+      "ship_index": "PHSC010",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        34,
+        49,
+        398,
+        249
+      ],
+      "crc32": "a29efa0f",
+      "sha256": "e13ec29b81c67c082f6e77ebf6ec62e9497d3bc56af82d5a56e1959d887a65d6",
+      "webp_sha256": "fe74667c6066a74470dadcb517af5681cff129ebddf65b6555c1b218408f859e"
+    },
+    "ship_4179539728": {
+      "ship_id": "4179539728",
+      "name": "金狮",
+      "path": "gui/ship_previews/medium/PHSC110.png",
+      "art_status": "render",
+      "ship_index": "PHSC110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        41,
+        71,
+        399,
+        249
+      ],
+      "crc32": "e0016e39",
+      "sha256": "9daae2dcf3bef5b4cb68ff2bb8653cb44f1a9d1133ed7f85814e947bfd60a5e7",
+      "webp_sha256": "e2e3c6167603ef62453ee4ca314a965f085f2f7fd36803f9f935b111e9df7d39"
+    },
+    "ship_3550394128": {
+      "ship_id": "3550394128",
+      "name": "奥兰治亲王",
+      "path": "gui/ship_previews/medium/PHSC710.png",
+      "art_status": "render",
+      "ship_index": "PHSC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        38,
+        71,
+        397,
+        250
+      ],
+      "crc32": "a68491f2",
+      "sha256": "7031f3a8955ebd823ad1f812655c40449088020adee80a97a6ec7d30ab4a4a7e",
+      "webp_sha256": "54d20aa6c67239452915e22d9570d9857c1738a85dec1bf9fb0a7d18475997d8"
+    },
+    "ship_3539908368": {
+      "ship_id": "3539908368",
+      "name": "金色奥兰治亲王",
+      "path": "gui/ship_previews/medium/PHSC720.png",
+      "art_status": "render",
+      "ship_index": "PHSC720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        70,
+        399,
+        249
+      ],
+      "crc32": "b9a3cfb0",
+      "sha256": "e409dafe425c1d8a9325ba8f4fe340bd13a0e234841bf9734b7f4a7aa9b441ff",
+      "webp_sha256": "6c97b19c06b6b789e0c33b8d9ca46ccd93a4a0c99557bdd441f4ef0953c85dc8"
+    },
+    "ship_3529422608": {
+      "ship_id": "3529422608",
+      "name": "联合",
+      "path": "gui/ship_previews/medium/PHSC730.png",
+      "art_status": "render",
+      "ship_index": "PHSC730",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        33,
+        47,
+        399,
+        248
+      ],
+      "crc32": "ff5056bf",
+      "sha256": "8d4f2f0c03b5fa0e883f331a084e26d8ee479641fc29dfc522caf6d7e80cb51f",
+      "webp_sha256": "40a18b66eda253eee955de656da04642fffbbf320a20ad5b953a444104db7fe5"
+    },
+    "ship_3256792848": {
+      "ship_id": "3256792848",
+      "name": "弗赖海特",
+      "path": "gui/ship_previews/medium/PHSC990.png",
+      "art_status": "render",
+      "ship_index": "PHSC990",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        41,
+        71,
+        399,
+        249
+      ],
+      "crc32": "e0016e39",
+      "sha256": "9daae2dcf3bef5b4cb68ff2bb8653cb44f1a9d1133ed7f85814e947bfd60a5e7",
+      "webp_sha256": "e2e3c6167603ef62453ee4ca314a965f085f2f7fd36803f9f935b111e9df7d39"
+    },
+    "ship_3655218960": {
+      "ship_id": "3655218960",
+      "name": "特龙普",
+      "path": "gui/ship_previews/medium/PHSD610.png",
+      "art_status": "render",
+      "ship_index": "PHSD610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        74,
+        35,
+        363,
+        243
+      ],
+      "crc32": "659a8949",
+      "sha256": "8a5d198d04368444e566ba15cc0ed4453bfe772015cf1d45a66a880bf1d77a71",
+      "webp_sha256": "ae5da29339999089f4611e75ce70b9b7c40d97ba7c81e5cb01cf807c036b8f78"
+    },
+    "ship_3549869840": {
+      "ship_id": "3549869840",
+      "name": "金枪鱼",
+      "path": "gui/ship_previews/medium/PHSS710.png",
+      "art_status": "render",
+      "ship_index": "PHSS710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        38,
+        108,
+        380,
+        247
+      ],
+      "crc32": "f7362901",
+      "sha256": "da44266066660fd9227e01341076e9ea95a735c5ce2ed3ba8964cc93d66b808e",
+      "webp_sha256": "63cbe3fb2eba24f461dcc00e93a8a8d71a50a7725fc38e90e123452184150b1a"
+    },
+    "ship_4179572464": {
+      "ship_id": "4179572464",
+      "name": "克里斯托弗·哥伦布",
+      "path": "gui/ship_previews/medium/PISB110.png",
+      "art_status": "render",
+      "ship_index": "PISB110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        66,
+        416,
+        256
+      ],
+      "crc32": "8ae7c021",
+      "sha256": "f3092bc61b1047ea62feedfb76b106fa39b7d9407beb9b6dc141f61f2935a433",
+      "webp_sha256": "581eccc5cf8840efd10417c0a448af61c5515590abe1b7038db374a54106b4f7"
+    },
+    "ship_3760142064": {
+      "ship_id": "3760142064",
+      "name": "鲁杰罗·迪·劳里亚",
+      "path": "gui/ship_previews/medium/PISB510.png",
+      "art_status": "render",
+      "ship_index": "PISB510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        16,
+        94,
+        417,
+        248
+      ],
+      "crc32": "ad06c763",
+      "sha256": "4f2e07dd46398a1e51cc546d586698e297c097f6c8ed7ff5b1f755849b6899d5",
+      "webp_sha256": "3221ae35328550af1e1f266ef0a1281d5a13aebe35379f78c1d8d681fca59a95"
+    },
+    "ship_3550426864": {
+      "ship_id": "3550426864",
+      "name": "西西里",
+      "path": "gui/ship_previews/medium/PISB710.png",
+      "art_status": "render",
+      "ship_index": "PISB710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        69,
+        417,
+        248
+      ],
+      "crc32": "723ee656",
+      "sha256": "4c160ebf68994612695814b41e36c27c6ec40011f27d20b20f91ca834039e60c",
+      "webp_sha256": "0045bbbca2e7996a47d1d86a6f70028eedd362c66b771a0d75625c6b3389b8fb"
+    },
+    "ship_3539941104": {
+      "ship_id": "3539941104",
+      "name": "绿伯爵",
+      "path": "gui/ship_previews/medium/PISB720.png",
+      "art_status": "render",
+      "ship_index": "PISB720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        95,
+        417,
+        249
+      ],
+      "crc32": "a45ed8c0",
+      "sha256": "63f723937a8d5bfa9450ab7cdf53ff0d1c6323686f6c8ce7680354d1fe16ad27",
+      "webp_sha256": "5893e06ea73e886f3139227154451d4412569dd3b84dacc9e9b03efa41d5f5b4"
+    },
+    "ship_3445569264": {
+      "ship_id": "3445569264",
+      "name": "黑色风暴",
+      "path": "gui/ship_previews/medium/PISB810.png",
+      "art_status": "render",
+      "ship_index": "PISB810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        16,
+        95,
+        418,
+        247
+      ],
+      "crc32": "487d531c",
+      "sha256": "e02ef2042373a59ad0a00e7dc44f360c5422899873a06cfc5b11891706d46e74",
+      "webp_sha256": "3446594539adf33c6392251083c1b1c53b8788eb33e8aca241fe567e95397181"
+    },
+    "ship_3256825584": {
+      "ship_id": "3256825584",
+      "name": "亚美瑞格·韦斯普奇",
+      "path": "gui/ship_previews/medium/PISB990.png",
+      "art_status": "render",
+      "ship_index": "PISB990",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        66,
+        416,
+        256
+      ],
+      "crc32": "8ae7c021",
+      "sha256": "f3092bc61b1047ea62feedfb76b106fa39b7d9407beb9b6dc141f61f2935a433",
+      "webp_sha256": "581eccc5cf8840efd10417c0a448af61c5515590abe1b7038db374a54106b4f7"
+    },
+    "estuary": {
+      "ship_id": "4179539696",
+      "name": "威尼斯",
+      "path": "gui/ship_previews/medium/PISC110.png",
+      "art_status": "render",
+      "ship_index": "PISC110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        54,
+        97,
+        380,
+        247
+      ],
+      "crc32": "f1284585",
+      "sha256": "ec598f064d9313daeaa9eed84bfef93505d13ec1a1c03f704960b554bb01bf57",
+      "webp_sha256": "794df820046dac9ffcf87432d3c69006db32c9806a1ff562fc5a74721baa670e"
+    },
+    "ship_3760109296": {
+      "ship_id": "3760109296",
+      "name": "那不勒斯",
+      "path": "gui/ship_previews/medium/PISC510.png",
+      "art_status": "render",
+      "ship_index": "PISC510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        42,
+        53,
+        399,
+        247
+      ],
+      "crc32": "65d48b12",
+      "sha256": "c302f7cbb3c04ecfc88cbc6af378c7858704fac333131010e8e3edb367658a0c",
+      "webp_sha256": "4fb12b37e77ffbc5d5aae971e9df32fb4a7c4196ed7058bfebe114da5a406bb1"
+    },
+    "ship_3676223216": {
+      "ship_id": "3676223216",
+      "name": "那不勒斯B",
+      "path": "gui/ship_previews/medium/PISC590.png",
+      "art_status": "render",
+      "ship_index": "PISC590",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        51,
+        399,
+        248
+      ],
+      "crc32": "4607ab9c",
+      "sha256": "a02e066d48a70158b66ce921849a80d0276ee20c9708fa26fbe5078e6356e6c2",
+      "webp_sha256": "9c2f849b998269d7f3a8009f8953ee2e4d062c0c9c6d5df34089648806fdf1f8"
+    },
+    "ship_3550394096": {
+      "ship_id": "3550394096",
+      "name": "瓦雷泽",
+      "path": "gui/ship_previews/medium/PISC710.png",
+      "art_status": "render",
+      "ship_index": "PISC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        77,
+        400,
+        256
+      ],
+      "crc32": "75099e83",
+      "sha256": "4f1fb338b775d39fccd41d451e983fcfca9cf2f19ab33e1a73fb4bf8ad830ecd",
+      "webp_sha256": "0abd97f25ffb7f17339c7f8cafa4ae188706e4228f3363b14ff8e2b89b12eccf"
+    },
+    "ship_3256792816": {
+      "ship_id": "3256792816",
+      "name": "拉韦纳",
+      "path": "gui/ship_previews/medium/PISC990.png",
+      "art_status": "render",
+      "ship_index": "PISC990",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        54,
+        97,
+        380,
+        247
+      ],
+      "crc32": "06c98a98",
+      "sha256": "af66880c00e5c27edfa41f1a720e088226c919290930dda437a796f983ccc831",
+      "webp_sha256": "593e133ae24a0cd849868ea971c753c2d3952317edb813f7b9654f5f27461d2c"
+    },
+    "ship_4179506928": {
+      "ship_id": "4179506928",
+      "name": "阿蒂略·莱戈洛",
+      "path": "gui/ship_previews/medium/PISD110.png",
+      "art_status": "render",
+      "ship_index": "PISD110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        61,
+        29,
+        373,
+        243
+      ],
+      "crc32": "a2f0ac5f",
+      "sha256": "d1b91a86e27735d3b8a6de056038ef4fe8dab913db131c88e63804cbcdeb330a",
+      "webp_sha256": "95b0ef9d9f2600ad4c7c1ad50247022a9835e4fe03060c9c45197c4b49dd1445"
+    },
+    "ship_3550361328": {
+      "ship_id": "3550361328",
+      "name": "阿尔贝里科·达·巴尔比亚诺",
+      "path": "gui/ship_previews/medium/PISD710.png",
+      "art_status": "render",
+      "ship_index": "PISD710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        74,
+        83,
+        362,
+        247
+      ],
+      "crc32": "3cac7b12",
+      "sha256": "b15c57e3aecc89ca6508dc5d247316c73c4385f856415ea322d97bb57d3ef82a",
+      "webp_sha256": "37e5b8281078399a89cfd74065383fc127c82b2ccb103a643bb0f79311473865"
+    },
+    "ship_4179015408": {
+      "ship_id": "4179015408",
+      "name": "皮耶特罗·卡尔维",
+      "path": "gui/ship_previews/medium/PISS110.png",
+      "art_status": "render",
+      "ship_index": "PISS110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        55,
+        117,
+        380,
+        247
+      ],
+      "crc32": "e02c2f3f",
+      "sha256": "726610750daaabc5ecf47a08912621b153975a91de64a0df69ffa493b4afc127",
+      "webp_sha256": "3e5ccc88700d8bc9dbb50c9bba7d78b61c5d4f7a19175c245633d40753e3642e"
+    },
+    "ship_4277122768": {
+      "ship_id": "4277122768",
+      "name": "白龙（旧）",
+      "path": "gui/ship_previews/medium/PJSA017.png",
+      "art_status": "render",
+      "ship_index": "PJSA017",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        0,
+        85,
+        435,
+        248
+      ],
+      "crc32": "5388af92",
+      "sha256": "f756e805fd3ef280d7eaa9d55b199abc1ed782f254373391cc792139b2f4f629",
+      "webp_sha256": "9b54472e6253762ca0ba9e07ac5e886b42c38f6bbdf933cb30bd0d676942d8a0"
+    },
+    "ship_4179605200": {
+      "ship_id": "4179605200",
+      "name": "白龙",
+      "path": "gui/ship_previews/medium/PJSA110.png",
+      "art_status": "render",
+      "ship_index": "PJSA110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        0,
+        85,
+        435,
+        248
+      ],
+      "crc32": "5388af92",
+      "sha256": "f756e805fd3ef280d7eaa9d55b199abc1ed782f254373391cc792139b2f4f629",
+      "webp_sha256": "9b54472e6253762ca0ba9e07ac5e886b42c38f6bbdf933cb30bd0d676942d8a0"
+    },
+    "ship_3550459600": {
+      "ship_id": "3550459600",
+      "name": "信浓",
+      "path": "gui/ship_previews/medium/PJSA710.png",
+      "art_status": "render",
+      "ship_index": "PJSA710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        84,
+        417,
+        249
+      ],
+      "crc32": "fed432fa",
+      "sha256": "23d2da53648b06eec43b428bcbab9c04eaa4de1ab3f09c6d58103df83b332c54",
+      "webp_sha256": "489c629852d9f407c767d1aa465b570138abda7844977c10015df846fa7ee428"
+    },
+    "ship_3340744400": {
+      "ship_id": "3340744400",
+      "name": "大凤",
+      "path": "gui/ship_previews/medium/PJSA910.png",
+      "art_status": "render",
+      "ship_index": "PJSA910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        80,
+        418,
+        249
+      ],
+      "crc32": "6a81c381",
+      "sha256": "f58d440b4657dfc84f19a3a363c0e1e30cc8afe2e82db6b9459ab9efea017ebd",
+      "webp_sha256": "8f2a2bd4f4c9cea64f1244f03a96ff8782201b7c3a2432a68d7524aa8dbb0de0"
+    },
+    "ship_3330258640": {
+      "ship_id": "3330258640",
+      "name": "AL信浓",
+      "path": "gui/ship_previews/medium/PJSA920.png",
+      "art_status": "render",
+      "ship_index": "PJSA920",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        91,
+        418,
+        249
+      ],
+      "crc32": "91b61970",
+      "sha256": "a51526b44374e0ee2b478776bb69fd20dd18b63382244d45fe3f60c19a5cd8b2",
+      "webp_sha256": "c9ad44d9b6c4daf648cfd191fcecd51bc2d99017bb1b11fc37d218060c6b4632"
+    },
+    "dawn": {
+      "ship_id": "4276041424",
+      "name": "大和",
+      "path": "gui/ship_previews/medium/PJSB018.png",
+      "art_status": "render",
+      "ship_index": "PJSB018",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        13,
+        74,
+        417,
+        256
+      ],
+      "crc32": "309300c1",
+      "sha256": "857679f9c34121af5fcdd61ce12aeda73db5fceab711e5f96c6710e9d99c3550",
+      "webp_sha256": "110979e6e189b583c181228ccd41e67e58b7e71ced263f32b3cc3d41680c195f"
+    },
+    "ship_4074714832": {
+      "ship_id": "4074714832",
+      "name": "丰后",
+      "path": "gui/ship_previews/medium/PJSB210.png",
+      "art_status": "render",
+      "ship_index": "PJSB210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        57,
+        418,
+        256
+      ],
+      "crc32": "8d339ea8",
+      "sha256": "cf7db7133f44723df6c3e4a8ecbca3488196575d055bc642c391023fb9f99a5c",
+      "webp_sha256": "b82f5da24eacebd190a7d9c37761714ed0fb07983a35a1030bdcd1fe8de19cdc"
+    },
+    "ship_3760142032": {
+      "ship_id": "3760142032",
+      "name": "敷岛",
+      "path": "gui/ship_previews/medium/PJSB510.png",
+      "art_status": "render",
+      "ship_index": "PJSB510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        75,
+        417,
+        256
+      ],
+      "crc32": "0e7f711e",
+      "sha256": "92c1541caa0251241df1625b51a836f39a562361c12587e4823761b2414391bc",
+      "webp_sha256": "3962505cd37bf086607a11d5f3762aec9ec1b1827a0fa86e96b948c7651b38c4"
+    },
+    "ship_3560912592": {
+      "ship_id": "3560912592",
+      "name": "ARP Yamato",
+      "path": "gui/ship_previews/medium/PJSB700.png",
+      "art_status": "render",
+      "ship_index": "PJSB700",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        80,
+        415,
+        256
+      ],
+      "crc32": "d8406d6c",
+      "sha256": "d5d89840d487194d96fadc445b63a97fb43549820253d061d8f45d959e09510b",
+      "webp_sha256": "1e4a3596962daca63d89f70b73e64e048fda64b93479248decc5af6dd3281b8d"
+    },
+    "ship_3550426832": {
+      "ship_id": "3550426832",
+      "name": "大和·魁",
+      "path": "gui/ship_previews/medium/PJSB710.png",
+      "art_status": "render",
+      "ship_index": "PJSB710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        6,
+        77,
+        418,
+        249
+      ],
+      "crc32": "45e57bdb",
+      "sha256": "04eee55412730f31723fc1d5cbbe22ac18a9581666b4d83f8706de9a4ae3b33a",
+      "webp_sha256": "3af024cc9efa77e620e5779a76c2fad134b0d17c4577f7e7c0c8f86f2ff8f423"
+    },
+    "ship_3539941072": {
+      "ship_id": "3539941072",
+      "name": "安艺",
+      "path": "gui/ship_previews/medium/PJSB720.png",
+      "art_status": "render",
+      "ship_index": "PJSB720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        11,
+        78,
+        418,
+        250
+      ],
+      "crc32": "6110f18c",
+      "sha256": "6a135e6d5ed10c426d33e57c45f64ada87192c00f44acf83219bef515aa3ad57",
+      "webp_sha256": "ce5fbe2aea750a54d8c2e357f58bedee11a48c463cb254b1d0aba11386436062"
+    },
+    "ship_3529455312": {
+      "ship_id": "3529455312",
+      "name": "远笠",
+      "path": "gui/ship_previews/medium/PJSB730.png",
+      "art_status": "render",
+      "ship_index": "PJSB730",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        60,
+        417,
+        247
+      ],
+      "crc32": "7fcdeddc",
+      "sha256": "cc8927fdecebe2c8c73755b46de376b7e33075e70eb4e60ccb17139eb3aaf6bd",
+      "webp_sha256": "a8aa32edc961d3a185189904d1ae28a855ef84ea158d79ef4378a434aa52c8de"
+    },
+    "ship_3330225872": {
+      "ship_id": "3330225872",
+      "name": "金色安艺",
+      "path": "gui/ship_previews/medium/PJSB920.png",
+      "art_status": "render",
+      "ship_index": "PJSB920",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        83,
+        417,
+        250
+      ],
+      "crc32": "788b8048",
+      "sha256": "6f16a8d0b1aab659548f11ab56a503bc6bf007970df85241883220244fdb8422",
+      "webp_sha256": "a004b35a5a81eda6a278dac0aa1d4c62915b4df169e01ac9229211dd705b02e2"
+    },
+    "ship_4280202960": {
+      "ship_id": "4280202960",
+      "name": "北上",
+      "path": "gui/ship_previews/medium/PJSC014.png",
+      "art_status": "render",
+      "ship_index": "PJSC014",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        48,
+        23,
+        387,
+        248
+      ],
+      "crc32": "008e1f9b",
+      "sha256": "72e89b3560d825b79741526e7593f0080284c3546e59d8d32b439d4cf51abd87",
+      "webp_sha256": "b1b88a964beb7aee41b08e897c3e1aeb0bf513a52f553226b41a50ffe2d8dc3f"
+    },
+    "ship_4259231440": {
+      "ship_id": "4259231440",
+      "name": "藏王",
+      "path": "gui/ship_previews/medium/PJSC034.png",
+      "art_status": "render",
+      "ship_index": "PJSC034",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        70,
+        399,
+        249
+      ],
+      "crc32": "9ca1c9ef",
+      "sha256": "2c2bb6e0774ca0edd0eca62b7184eda48055b39327536d56d0ea63b4cd5055d9",
+      "webp_sha256": "99bb1d5e84ca776e26769adfea33f06550ae05ce7e3c2fa935d321a04dfb27f3"
+    },
+    "ship_4074682064": {
+      "ship_id": "4074682064",
+      "name": "淀",
+      "path": "gui/ship_previews/medium/PJSC210.png",
+      "art_status": "render",
+      "ship_index": "PJSC210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        33,
+        102,
+        399,
+        249
+      ],
+      "crc32": "7dc769ce",
+      "sha256": "124a37c78c188b8fee80de7972bb22cc5fa13710f0befc1db1de1f2739f7717a",
+      "webp_sha256": "6311186164587868c82bf6d3dfcb221d962a2e9f3de5a5a647f4188574fe8a30"
+    },
+    "ship_3749623504": {
+      "ship_id": "3749623504",
+      "name": "吉野",
+      "path": "gui/ship_previews/medium/PJSC520.png",
+      "art_status": "render",
+      "ship_index": "PJSC520",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        54,
+        108,
+        383,
+        248
+      ],
+      "crc32": "70ea6a71",
+      "sha256": "b4cc3aef89464aa6f6b79db1eb33d8ea3e224ec40f0700b2a82cf8714f798322",
+      "webp_sha256": "91a96c99b03a90322f64132d9dab6b98e1e7384386f97fa9fbe6059bf912b4a0"
+    },
+    "ship_3676223184": {
+      "ship_id": "3676223184",
+      "name": "吉野B",
+      "path": "gui/ship_previews/medium/PJSC590.png",
+      "art_status": "render",
+      "ship_index": "PJSC590",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        106,
+        398,
+        256
+      ],
+      "crc32": "f73ea454",
+      "sha256": "e30f93a549a3fbb406eeb306f9308170b39b24e6cf621cd99d4a974140804e7b",
+      "webp_sha256": "1b281dfbf9a0b8f25ab60e68f099e1345040bcf757ba19e23bce09beb540fdfe"
+    },
+    "ship_3655251664": {
+      "ship_id": "3655251664",
+      "name": "北上",
+      "path": "gui/ship_previews/medium/PJSC610.png",
+      "art_status": "render",
+      "ship_index": "PJSC610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        33,
+        18,
+        400,
+        246
+      ],
+      "crc32": "31e8a44f",
+      "sha256": "8fcf0ba7c8a4dafcb133bebfd34831038555541f506d10b36c13ca76ff875595",
+      "webp_sha256": "046077e436898e9b9fd374a7a8ee35bcecd87a923475a449e0fb00bb25d7c29f"
+    },
+    "ship_3550394064": {
+      "ship_id": "3550394064",
+      "name": "枪",
+      "path": "gui/ship_previews/medium/PJSC710.png",
+      "art_status": "render",
+      "ship_index": "PJSC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        32,
+        71,
+        399,
+        249
+      ],
+      "crc32": "a03e9ab1",
+      "sha256": "ade2e94850269a30faf7314db9ad86a40b17c1acbbb150a58029cb8898beb526",
+      "webp_sha256": "3c0a33371c026ae5cbd6d3c47db674b5832efc04f7149848354d48dd4731f83f"
+    },
+    "ship_3539908304": {
+      "ship_id": "3539908304",
+      "name": "钏路",
+      "path": "gui/ship_previews/medium/PJSC720.png",
+      "art_status": "render",
+      "ship_index": "PJSC720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        30,
+        99,
+        399,
+        250
+      ],
+      "crc32": "feeca01c",
+      "sha256": "61f1a7fd9be36a8565f892877247c473589022a1bda26bfe0fc5d5ebe1f8053f",
+      "webp_sha256": "a205f552107f206844974fc445de59c0761212b301fc858c771a6656a8b3f7d1"
+    },
+    "ship_3445536464": {
+      "ship_id": "3445536464",
+      "name": "藏王P",
+      "path": "gui/ship_previews/PJSC810.png",
+      "art_status": "render",
+      "ship_index": "PJSC810",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        0,
+        0,
+        214,
+        126
+      ],
+      "crc32": "e0c68f70",
+      "sha256": "4ff33cd01dbf1be2998e56d24f0ebd229f96b0f45183925996660da926b0bb2b",
+      "webp_sha256": "3625c15a79d32a24a644106b1d0bd0ade2a3ee0b33fa5f789dd93e79652d495a"
+    },
+    "ship_3361650384": {
+      "ship_id": "3361650384",
+      "name": "藏王CLR",
+      "path": "gui/ship_previews/medium/PJSC890.png",
+      "art_status": "render",
+      "ship_index": "PJSC890",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        40,
+        77,
+        399,
+        248
+      ],
+      "crc32": "40a46c72",
+      "sha256": "9fbf32346858fdee5143b2c886a75b24b1526c094ae8bbabced6013b66c2e4e1",
+      "webp_sha256": "8a2719f920770f7dfa11821e4181fab0862f6839b246faaaf43b1cd1350f02e2"
+    },
+    "dusk": {
+      "ship_id": "4282267344",
+      "name": "岛风",
+      "path": "gui/ship_previews/medium/PJSD012.png",
+      "art_status": "render",
+      "ship_index": "PJSD012",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        35,
+        37,
+        399,
+        246
+      ],
+      "crc32": "f17ea296",
+      "sha256": "41cc1e897ad395adef95e249190e5e617890d04883f850eddd24dabcdf081d52",
+      "webp_sha256": "a5ed4a079c9f2061eb74508d0baa41ba108fc325e4244248defea7a19ed9bf25"
+    },
+    "foam": {
+      "ship_id": "4074649296",
+      "name": "春云",
+      "path": "gui/ship_previews/medium/PJSD210.png",
+      "art_status": "render",
+      "ship_index": "PJSD210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        71,
+        84,
+        363,
+        238
+      ],
+      "crc32": "36a68408",
+      "sha256": "94da44b733f97340176de3342aa0e354a41df5ab665c6ec81605ba20be3ca208",
+      "webp_sha256": "ead8b16dc93a09b73ad3a606fe0c101a3bd5ef17db20c77cfeaba204eb1bca8b"
+    },
+    "ship_3760076496": {
+      "ship_id": "3760076496",
+      "name": "疾风",
+      "path": "gui/ship_previews/medium/PJSD510.png",
+      "art_status": "render",
+      "ship_index": "PJSD510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        70,
+        362,
+        239
+      ],
+      "crc32": "8679e00f",
+      "sha256": "113f11eaed3fca394f05b3d00d0b43af1c7992558788e8acc59acb4de6c7985a",
+      "webp_sha256": "709b34c72cadd0f51bb1f95aeffacd2985907d0e64db62264b2721cace2af0bf"
+    },
+    "ship_3550361296": {
+      "ship_id": "3550361296",
+      "name": "冬月",
+      "path": "gui/ship_previews/medium/PJSD710.png",
+      "art_status": "render",
+      "ship_index": "PJSD710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        84,
+        362,
+        235
+      ],
+      "crc32": "e7bc7c9b",
+      "sha256": "7ae41217986ea954f4aabb272d138563bb2d29b8b4e3f8786c72c843083e4868",
+      "webp_sha256": "c353b59a57180322a74489fa944fd93f9815a9c8f6fd5cfbf9e3acc89f290bde"
+    },
+    "ship_3361617616": {
+      "ship_id": "3361617616",
+      "name": "AL岛风",
+      "path": "gui/ship_previews/medium/PJSD890.png",
+      "art_status": "render",
+      "ship_index": "PJSD890",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        52,
+        363,
+        238
+      ],
+      "crc32": "bf93849e",
+      "sha256": "eaefd5f33ba93781eb7ac54b8fc20728814eea21721df72c1c4a47ad76e97362",
+      "webp_sha256": "a062467f22ee59625367dd4e5dc19e7724d8e6fdc67b0ae85f7ad09ba3eabe23"
+    },
+    "ship_3539384016": {
+      "ship_id": "3539384016",
+      "name": "I-56 '44",
+      "path": "gui/ship_previews/medium/PJSS720.png",
+      "art_status": "render",
+      "ship_index": "PJSS720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        55,
+        133,
+        379,
+        247
+      ],
+      "crc32": "a0c5c228",
+      "sha256": "ee6f7f7fc2335776e00bfe2bde03a5490e4e0ae397ef513ed1ac6953bd57eb0b",
+      "webp_sha256": "cbd07580bc6c14a9bd696d33d78e9dd2cfdcc55b9f14067eee61473f5dfe81fe"
+    },
+    "ship_3434526416": {
+      "ship_id": "3434526416",
+      "name": "BA Arona's Whale",
+      "path": "gui/ship_previews/medium/PJSS820.png",
+      "art_status": "render",
+      "ship_index": "PJSS820",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        45,
+        142,
+        379,
+        247
+      ],
+      "crc32": "6ce59d65",
+      "sha256": "485ea800fe19c88524e0e6f74e3092fe6f074889f2e75391c5acf8f1ead40e04",
+      "webp_sha256": "87d5b6b43854d082aaacd090474cf8713c3a8c7aa0964544639065a426b775ef"
+    },
+    "ship_4179604944": {
+      "ship_id": "4179604944",
+      "name": "纳希莫夫",
+      "path": "gui/ship_previews/medium/PRSA110.png",
+      "art_status": "render",
+      "ship_index": "PRSA110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        96,
+        417,
+        249
+      ],
+      "crc32": "e2b8c908",
+      "sha256": "a6e88d204cf8f89a8c51170cf8d85da0074cb538f4ecf2ff1ea08362dca53fb4",
+      "webp_sha256": "1bb41531a1b8bdd6a1145596dbb1a4f432a72322e13a4b5fb86b5301ce9b644a"
+    },
+    "ship_3256858064": {
+      "ship_id": "3256858064",
+      "name": "奥尔洛夫",
+      "path": "gui/ship_previews/medium/PRSA990.png",
+      "art_status": "render",
+      "ship_index": "PRSA990",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        96,
+        417,
+        249
+      ],
+      "crc32": "e2b8c908",
+      "sha256": "a6e88d204cf8f89a8c51170cf8d85da0074cb538f4ecf2ff1ea08362dca53fb4",
+      "webp_sha256": "1bb41531a1b8bdd6a1145596dbb1a4f432a72322e13a4b5fb86b5301ce9b644a"
+    },
+    "ship_4179572176": {
+      "ship_id": "4179572176",
+      "name": "克里姆林",
+      "path": "gui/ship_previews/medium/PRSB110.png",
+      "art_status": "render",
+      "ship_index": "PRSB110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        16,
+        68,
+        418,
+        256
+      ],
+      "crc32": "3fae92c3",
+      "sha256": "b93c00b89a5ed6e60f87aa192d2d125a115185459c79220c166c6e9d2670e80c",
+      "webp_sha256": "085766b2edbafadedaf3065c8b0e5dd8714ec86c8411e5264fa0c29427f1a7e9"
+    },
+    "ship_3760141776": {
+      "ship_id": "3760141776",
+      "name": "光荣",
+      "path": "gui/ship_previews/medium/PRSB510.png",
+      "art_status": "render",
+      "ship_index": "PRSB510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        85,
+        416,
+        256
+      ],
+      "crc32": "a7b4291f",
+      "sha256": "3b8c6053e96ab5c3a2aa2a54cd7ab7dc6c91e538d238b8122eb999913fba19e5",
+      "webp_sha256": "b0b2dee7a12600f37d4fc3d7ce258cf1a649fed74232aa47258c6cd180890fdb"
+    },
+    "ship_3550426576": {
+      "ship_id": "3550426576",
+      "name": "西伯利亚",
+      "path": "gui/ship_previews/medium/PRSB710.png",
+      "art_status": "render",
+      "ship_index": "PRSB710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        79,
+        419,
+        248
+      ],
+      "crc32": "e03f5eb4",
+      "sha256": "d366f737c0d79517eb9885dd70ebd3b805b9bbcdb9cda98b8f2d47d74544ecab",
+      "webp_sha256": "3157e9e0d74d579bc6aa6f16dfce315cf839d2ed15685d7716158cd8273680bd"
+    },
+    "ship_3539940816": {
+      "ship_id": "3539940816",
+      "name": "故土",
+      "path": "gui/ship_previews/PRSB720.png",
+      "art_status": "render",
+      "ship_index": "PRSB720",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        1,
+        45,
+        209,
+        120
+      ],
+      "crc32": "4ac72c38",
+      "sha256": "ca8e027670d9d6d5733be59060d693c15e6226093c4b1df717cbe7ca63dc775a",
+      "webp_sha256": "4919ff8d0a682a2401727e691996a0167dbe8c282b24d025186cd2fe486c471a"
+    },
+    "ship_4179539408": {
+      "ship_id": "4179539408",
+      "name": "莫斯科",
+      "path": "gui/ship_previews/medium/PRSC110.png",
+      "art_status": "render",
+      "ship_index": "PRSC110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        59,
+        59,
+        397,
+        248
+      ],
+      "crc32": "9c7839b9",
+      "sha256": "c877cf2030c2b3e7b45e722390988bbcbb5835ad36eb54c77ff108ce64cdd042",
+      "webp_sha256": "eca7577a6093bba1a3b0d0cb38d282365a20f640057c5336c93777ab88bb6da7"
+    },
+    "ship_4074681808": {
+      "ship_id": "4074681808",
+      "name": "亚历山大·涅夫斯基",
+      "path": "gui/ship_previews/medium/PRSC210.png",
+      "art_status": "render",
+      "ship_index": "PRSC210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        55,
+        38,
+        379,
+        247
+      ],
+      "crc32": "cc3fac47",
+      "sha256": "e3a29c84d422c0ea98f6f3f34f61a86847ee5f83e0358557410f9f288757d148",
+      "webp_sha256": "5febcda2ebe050128acd641a59c6af32e8e3795031a6feb10a242bdb00772ebd"
+    },
+    "ship_3969824208": {
+      "ship_id": "3969824208",
+      "name": "彼得罗巴甫洛夫斯克",
+      "path": "gui/ship_previews/medium/PRSC310.png",
+      "art_status": "render",
+      "ship_index": "PRSC310",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        54,
+        84,
+        380,
+        248
+      ],
+      "crc32": "dc4962bf",
+      "sha256": "7d03ac5da6073f603f2e31d84f9e5f0a41bf6b43efd5600f5e8fcbd9a4928461",
+      "webp_sha256": "94beb0511c869c0786fe56f83d3ae1e936aa5265083ac6fca141bdb4c31d2b32"
+    },
+    "ship_3760109008": {
+      "ship_id": "3760109008",
+      "name": "斯大林格勒",
+      "path": "gui/ship_previews/medium/PRSC510.png",
+      "art_status": "render",
+      "ship_index": "PRSC510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        53,
+        65,
+        380,
+        249
+      ],
+      "crc32": "9c163ba3",
+      "sha256": "37cf9c5d539c1b9aca43a9cd4bffd8e3e140a8d3c2661f63d884ee6787255a2f",
+      "webp_sha256": "ef84229db5783c516c8e1362f2f40cfe3d0585b274cd209059186108f2e622c7"
+    },
+    "ship_3749623248": {
+      "ship_id": "3749623248",
+      "name": "斯大林格勒#2",
+      "path": "gui/ship_previews/medium/PRSC520.png",
+      "art_status": "render",
+      "ship_index": "PRSC520",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        53,
+        65,
+        380,
+        249
+      ],
+      "crc32": "9c163ba3",
+      "sha256": "37cf9c5d539c1b9aca43a9cd4bffd8e3e140a8d3c2661f63d884ee6787255a2f",
+      "webp_sha256": "ef84229db5783c516c8e1362f2f40cfe3d0585b274cd209059186108f2e622c7"
+    },
+    "ship_3739137488": {
+      "ship_id": "3739137488",
+      "name": "斯摩棱斯克B",
+      "path": "gui/ship_previews/medium/PRSC530.png",
+      "art_status": "render",
+      "ship_index": "PRSC530",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        12,
+        400,
+        256
+      ],
+      "crc32": "01f3132a",
+      "sha256": "15d74e2d5d0e33c3460e3e5184a9c356b09d5bda1a9934edbd106d0f38d2c8e6",
+      "webp_sha256": "de518581adaaa7b691933181643e645fb81b0192de4817797e2d581a56268deb"
+    },
+    "ship_3655251408": {
+      "ship_id": "3655251408",
+      "name": "斯摩棱斯克",
+      "path": "gui/ship_previews/medium/PRSC610.png",
+      "art_status": "render",
+      "ship_index": "PRSC610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        51,
+        31,
+        380,
+        248
+      ],
+      "crc32": "8e7d90ee",
+      "sha256": "e0fe73bb2545c53cc194f01d27612a05f7c8911d799a9e35e8b4d7dabaaf895f",
+      "webp_sha256": "6a6f0dc358dc112093ca0ce305a78de4c19b96be16f320b71c305f36f8ef1d77"
+    },
+    "ship_3550393808": {
+      "ship_id": "3550393808",
+      "name": "塞瓦斯托波尔",
+      "path": "gui/ship_previews/medium/PRSC710.png",
+      "art_status": "render",
+      "ship_index": "PRSC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        82,
+        397,
+        256
+      ],
+      "crc32": "57d7d192",
+      "sha256": "dfd7c93165480589d4258db1877350e87ba6513bbe963a77d33342a6eec2ed98",
+      "webp_sha256": "8f1a2edb28be108620c185931de853896ee77ec522b29aae909b1c7846f94a7e"
+    },
+    "ship_3445536208": {
+      "ship_id": "3445536208",
+      "name": "科米萨尔",
+      "path": "gui/ship_previews/medium/PRSC810.png",
+      "art_status": "render",
+      "ship_index": "PRSC810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        101,
+        400,
+        247
+      ],
+      "crc32": "8c688ed0",
+      "sha256": "9156645a9199f6876b8d99c7555c938137e5e510f1ec6fdbfb9dfb08f26c8882",
+      "webp_sha256": "206dc196041c7ef3ae976193a6fb95bdeb179e9d5161fbb1d1ae81b951bd59ed"
+    },
+    "ship_3330192848": {
+      "ship_id": "3330192848",
+      "name": "PTRPVLSK",
+      "path": "gui/ship_previews/medium/PRSC920.png",
+      "art_status": "render",
+      "ship_index": "PRSC920",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        35,
+        72,
+        399,
+        250
+      ],
+      "crc32": "6666aaf1",
+      "sha256": "cce6885ad2c9ce869ce32fe86573fe456b66fea7289ed5ed6b0fb998feda45cd",
+      "webp_sha256": "7ca5d703952a8823840f07ab409032c9cd3a40848a4c3eac380a7dda85495f3c"
+    },
+    "ship_3267278288": {
+      "ship_id": "3267278288",
+      "name": "弗拉基米尔·莫诺马赫",
+      "path": "gui/ship_previews/medium/PRSC980.png",
+      "art_status": "render",
+      "ship_index": "PRSC980",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        55,
+        38,
+        379,
+        247
+      ],
+      "crc32": "cc3fac47",
+      "sha256": "e3a29c84d422c0ea98f6f3f34f61a86847ee5f83e0358557410f9f288757d148",
+      "webp_sha256": "5febcda2ebe050128acd641a59c6af32e8e3795031a6feb10a242bdb00772ebd"
+    },
+    "ship_3256792528": {
+      "ship_id": "3256792528",
+      "name": "彼得罗扎沃茨克",
+      "path": "gui/ship_previews/medium/PRSC990.png",
+      "art_status": "render",
+      "ship_index": "PRSC990",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        54,
+        84,
+        380,
+        248
+      ],
+      "crc32": "dc4962bf",
+      "sha256": "7d03ac5da6073f603f2e31d84f9e5f0a41bf6b43efd5600f5e8fcbd9a4928461",
+      "webp_sha256": "94beb0511c869c0786fe56f83d3ae1e936aa5265083ac6fca141bdb4c31d2b32"
+    },
+    "ship_3247355344": {
+      "ship_id": "3247355344",
+      "name": "测试战舰",
+      "path": "gui/ship_previews/medium/PRSC999.png",
+      "art_status": "render",
+      "ship_index": "PRSC999",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        20,
+        399,
+        249
+      ],
+      "crc32": "38e6a511",
+      "sha256": "85eb6cdd38b44de70fee5d7422cc8999949bd3a653690f6c2c66d566fd31379d",
+      "webp_sha256": "4b344aef4544ce2b6fbddc3a0589dba9e6ffa25c6d6cf15dec8dbca9b9ffb013"
+    },
+    "ship_4179506640": {
+      "ship_id": "4179506640",
+      "name": "哈巴罗夫斯克",
+      "path": "gui/ship_previews/medium/PRSD110.png",
+      "art_status": "render",
+      "ship_index": "PRSD110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        51,
+        40,
+        383,
+        243
+      ],
+      "crc32": "1dd933ba",
+      "sha256": "bed593a296d75df4a30372a7aff4d1ed7751aba459c23835211861a9388211be",
+      "webp_sha256": "833b25fa8bd47c3445c7cdea2ce45d3fdf388a84759f9b32966b0d214df13d6e"
+    },
+    "ship_4074649040": {
+      "ship_id": "4074649040",
+      "name": "雷暴",
+      "path": "gui/ship_previews/medium/PRSD210.png",
+      "art_status": "render",
+      "ship_index": "PRSD210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        71,
+        66,
+        363,
+        245
+      ],
+      "crc32": "1f514843",
+      "sha256": "e1f9b1d1912eb117b46ba7cd8781b9f9a664e36a6c1096f40865db212bf4d62d",
+      "webp_sha256": "9b3ef00f36a3f795519c44a47bff1b550d709607579f08a48c5ef921797c53b4"
+    },
+    "ship_3864933840": {
+      "ship_id": "3864933840",
+      "name": "德尔尼",
+      "path": "gui/ship_previews/medium/PRSD410.png",
+      "art_status": "render",
+      "ship_index": "PRSD410",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        54,
+        50,
+        381,
+        239
+      ],
+      "crc32": "d6becdf6",
+      "sha256": "cb6e102a5c56f764dfe9d43ebdf76259e7556513b7c925b374fdf6f55037e762",
+      "webp_sha256": "55b85abd801147a32c2fc4c54b24425dbf128d13e838d35900e48e34113776ea"
+    },
+    "ship_3550361040": {
+      "ship_id": "3550361040",
+      "name": "先进",
+      "path": "gui/ship_previews/medium/PRSD710.png",
+      "art_status": "render",
+      "ship_index": "PRSD710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        67,
+        364,
+        238
+      ],
+      "crc32": "6f613b83",
+      "sha256": "2d2bc30e4b1a846b5b975ebfa36b6e866e8613bdcd888734db9ab6e57c8ba3b0",
+      "webp_sha256": "b97d160589edf520b6c1684076e6eaa804257d1fbc3ca96d4088a613eedd0350"
+    },
+    "ship_3445503440": {
+      "ship_id": "3445503440",
+      "name": "DD R-10",
+      "path": "gui/ship_previews/medium/PRSD810.png",
+      "art_status": "render",
+      "ship_index": "PRSD810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        67,
+        27,
+        370,
+        235
+      ],
+      "crc32": "a86903e7",
+      "sha256": "5b83c4754128b30c7afb0a7913a57553d78a7466f1751e648f605fe1425df5d5",
+      "webp_sha256": "798febcea39c4aaf3a6c12bea51e854ad1130352b2a0e25f1330ae8409de997e"
+    },
+    "ship_4179015120": {
+      "ship_id": "4179015120",
+      "name": "K-1",
+      "path": "gui/ship_previews/medium/PRSS110.png",
+      "art_status": "render",
+      "ship_index": "PRSS110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        48,
+        125,
+        378,
+        244
+      ],
+      "crc32": "79c4b942",
+      "sha256": "1d4fcf56fd831a51a8356da2c56a8b21614dc92ec9bec75f9b2aabdb06abe001",
+      "webp_sha256": "56a59971e6adcd412a2ed0fd260d4a8d695ea896f61b6f7671cab05dfc2c5f69"
+    },
+    "ship_3246831056": {
+      "ship_id": "3246831056",
+      "name": "测试潜艇1",
+      "path": "gui/ship_previews/medium/PRSS999.png",
+      "art_status": "render",
+      "ship_index": "PRSS999",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        39,
+        47,
+        381,
+        256
+      ],
+      "crc32": "122f32e6",
+      "sha256": "53448f6fbb37ad6b021d879376fbfc5ffbcc6d1ce5c9b4beacf7095b3290b324",
+      "webp_sha256": "acd64215f2d7b2f3ca3674e7937016668d242cc798bed4c9fd7d33c5082248ee"
+    },
+    "burst": {
+      "ship_id": "4179539376",
+      "name": "卡斯蒂利亚",
+      "path": "gui/ship_previews/medium/PSSC110.png",
+      "art_status": "render",
+      "ship_index": "PSSC110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        32,
+        64,
+        399,
+        247
+      ],
+      "crc32": "cf98b906",
+      "sha256": "5f7994304ba3eff7eab02054493a491b45f951fdf5b14f3a7aba735bc483b0eb",
+      "webp_sha256": "fb0bbd01cfda819a48ee2b2e95286db81e1ff6863da665ee7db0c098d810afcc"
+    },
+    "ship_3760076208": {
+      "ship_id": "3760076208",
+      "name": "阿尔瓦罗·德·巴赞",
+      "path": "gui/ship_previews/medium/PSSD510.png",
+      "art_status": "render",
+      "ship_index": "PSSD510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        74,
+        85,
+        363,
+        241
+      ],
+      "crc32": "5587a534",
+      "sha256": "b60124b5af1f322bd1c76c08c386b225ecbdbe409bc56d5b5d2742a34c5bf064",
+      "webp_sha256": "31eb833c1df939c3600ca0c76139d80325bf37856a33cc753c833bcd922d4ae5"
+    },
+    "ship_3550426480": {
+      "ship_id": "3550426480",
+      "name": "无阻",
+      "path": "gui/ship_previews/medium/PUSB710.png",
+      "art_status": "render",
+      "ship_index": "PUSB710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        55,
+        418,
+        250
+      ],
+      "crc32": "623ba676",
+      "sha256": "6079aef594ab2fe2e267b55b4fefe771eb2ee5b8000054fc5e5fb8693353e532",
+      "webp_sha256": "0740d720a6ac818c576efbfa8590970c489c140924bd623f3aefddfd5bc78583"
+    },
+    "ship_4284396912": {
+      "ship_id": "4284396912",
+      "name": "刻耳柏洛斯",
+      "path": "gui/ship_previews/medium/PUSC010.png",
+      "art_status": "render",
+      "ship_index": "PUSC010",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        71,
+        399,
+        249
+      ],
+      "crc32": "c360a819",
+      "sha256": "1623ee6c861139adb56584578c7bd4dec71a3c8eec0c8a9a330762875fd769cd",
+      "webp_sha256": "d71276c17a87d290fcd98e7a99715c14ad97169d3e27468e56abcfa694c95d71"
+    },
+    "ship_3760108912": {
+      "ship_id": "3760108912",
+      "name": "布里斯班",
+      "path": "gui/ship_previews/medium/PUSC510.png",
+      "art_status": "render",
+      "ship_index": "PUSC510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        34,
+        35,
+        402,
+        250
+      ],
+      "crc32": "e78681f8",
+      "sha256": "b490175f3103f4b5547d9077b18064b21c3b52e56a4fa1dba7ffa1c19b5a82cf",
+      "webp_sha256": "13e045d722136500efbfe26ef1c743d277b95cb894f1cb772a6ff7d37ddeed3e"
+    },
+    "ship_3550393712": {
+      "ship_id": "3550393712",
+      "name": "先驱",
+      "path": "gui/ship_previews/medium/PUSC710.png",
+      "art_status": "render",
+      "ship_index": "PUSC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        65,
+        398,
+        248
+      ],
+      "crc32": "f0068f5d",
+      "sha256": "6fd5332a78205f3f9991f63e34894347a2b4d4440975a65e2ba96db6c0562f77",
+      "webp_sha256": "74a01c5cae1d030ee4b0cfccc08b968b38c8e35a19a1561a59608de8eb4a31a8"
+    },
+    "ship_3445536112": {
+      "ship_id": "3445536112",
+      "name": "布里斯班B",
+      "path": "gui/ship_previews/medium/PUSC810.png",
+      "art_status": "render",
+      "ship_index": "PUSC810",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        35,
+        36,
+        401,
+        248
+      ],
+      "crc32": "d9718ef0",
+      "sha256": "e277a32c27555749017e6ca4b9f666af0fe64b669fcdbfb9e18fb4ff9ddc6c7a",
+      "webp_sha256": "9701c2fc0a38f50513ed0a4200d4e1b803c35dcbe268542e90557076aa5e91af"
+    },
+    "vampire": {
+      "ship_id": "3760076144",
+      "name": "吸血鬼II",
+      "path": "gui/ship_previews/medium/PUSD510.png",
+      "art_status": "render",
+      "ship_index": "PUSD510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        58,
+        12,
+        378,
+        247
+      ],
+      "crc32": "8baef4d8",
+      "sha256": "99162d63334446fac537fcf2076a87e1bfe7c7077a893e21b51edae8e5a93326",
+      "webp_sha256": "ca37715b1ad935c1797b47e2109c06646236d33957c6e78a4ddc45de65fe6a04"
+    },
+    "ship_3550459216": {
+      "ship_id": "3550459216",
+      "name": "自主",
+      "path": "gui/ship_previews/medium/PVSA710.png",
+      "art_status": "render",
+      "ship_index": "PVSA710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        15,
+        26,
+        417,
+        250
+      ],
+      "crc32": "688006bd",
+      "sha256": "dd616b01620babf5ea5eec5d6c0b9dce58695cb37a6bb0880f692b896ed969de",
+      "webp_sha256": "141f706043f74cf3fb46c52cb680428eb679b24089ef5becaa4fbcc16bef1dc9"
+    },
+    "ship_4284429648": {
+      "ship_id": "4284429648",
+      "name": "自由",
+      "path": "gui/ship_previews/medium/PVSB010.png",
+      "art_status": "render",
+      "ship_index": "PVSB010",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        83,
+        416,
+        250
+      ],
+      "crc32": "c6117fc6",
+      "sha256": "761b8ac5b38bda0b65b8b17a4192915a66085062a7dc00b641f909e30e166902",
+      "webp_sha256": "0295f5dd7b4715738ad0a81211e5992028f7c192a04a608793d3a7043d2e40e4"
+    },
+    "ship_3550426448": {
+      "ship_id": "3550426448",
+      "name": "九月七日",
+      "path": "gui/ship_previews/medium/PVSB710.png",
+      "art_status": "render",
+      "ship_index": "PVSB710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        12,
+        39,
+        417,
+        246
+      ],
+      "crc32": "853f4386",
+      "sha256": "8ad1263a590f7dff36913bd9dfa9f0a87f1a8bea795a4ed3dce7c20f2fa95984",
+      "webp_sha256": "a2cb54bfc20d4eb03dac3d354aa27b95b802b35282df3d5802fa6583dbadcf0d"
+    },
+    "ship_3539940688": {
+      "ship_id": "3539940688",
+      "name": "佩雷斯·加西图阿",
+      "path": "gui/ship_previews/PVSB720.png",
+      "art_status": "render",
+      "ship_index": "PVSB720",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        2,
+        37,
+        206,
+        126
+      ],
+      "crc32": "8b923777",
+      "sha256": "db6e741b5408e4fc0d005a5398981797a986ccffaa561da268c2d51726960d4b",
+      "webp_sha256": "d9c9228630b804f8972ecc3f022ff57822d6f44cd71110aed28369e37cc8afa6"
+    },
+    "ship_3256825168": {
+      "ship_id": "3256825168",
+      "name": "海军准将",
+      "path": "gui/ship_previews/medium/PVSB990.png",
+      "art_status": "render",
+      "ship_index": "PVSB990",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        56,
+        416,
+        256
+      ],
+      "crc32": "c2955d3b",
+      "sha256": "f65b9e177585f0a77cdec65f086eb402d5198f4c862b976cf2e4c14eb2db050d",
+      "webp_sha256": "421feb9912940abfcf724cc3240142d7e7da19e7ac0450e7e8b4f2612453950b"
+    },
+    "ship_4179539280": {
+      "ship_id": "4179539280",
+      "name": "圣马丁",
+      "path": "gui/ship_previews/medium/PVSC110.png",
+      "art_status": "render",
+      "ship_index": "PVSC110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        33,
+        57,
+        402,
+        249
+      ],
+      "crc32": "26fc0a1d",
+      "sha256": "bbf806c3f97b83c755c8c37aef1f73607c20ca0b9041395c6bbbd51143e36cb0",
+      "webp_sha256": "177ef8a367b457df7993be004d6cff637736cbe56020098100f1b6616f9d917b"
+    },
+    "ship_3550393680": {
+      "ship_id": "3550393680",
+      "name": "伊里萨尔海军上将",
+      "path": "gui/ship_previews/medium/PVSC710.png",
+      "art_status": "render",
+      "ship_index": "PVSC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        35,
+        46,
+        399,
+        247
+      ],
+      "crc32": "92dd2b71",
+      "sha256": "422c54f01aeaa87f9db85120551930674a35b0b6fa3c26da2e3df84a73a21ed5",
+      "webp_sha256": "fd02fafc01fbf1a9b7cc9ea3689763d2857fff37fdfe0bd61266dfdfe7655d56"
+    },
+    "ship_4284364112": {
+      "ship_id": "4284364112",
+      "name": "七月二十日",
+      "path": "gui/ship_previews/medium/PVSD010.png",
+      "art_status": "render",
+      "ship_index": "PVSD010",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        58,
+        363,
+        240
+      ],
+      "crc32": "4011798f",
+      "sha256": "f12cf8f686a33c47a64c6d573f8e3b2385c620eac4ddebecd86c366e49a94ee6",
+      "webp_sha256": "efe52647e0dd8965d236686bb5836966d69eaa6d5fc639dbe36987684cf56d45"
+    },
+    "ship_3550360912": {
+      "ship_id": "3550360912",
+      "name": "拉潘帕",
+      "path": "gui/ship_previews/medium/PVSD710.png",
+      "art_status": "render",
+      "ship_index": "PVSD710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        74,
+        34,
+        360,
+        248
+      ],
+      "crc32": "958dc113",
+      "sha256": "4fbde24adc5a626d5e892092ae3d06318cf5bb0092919b902e880856eebeb425",
+      "webp_sha256": "54ac691166e9b6cf9b24de6824a946a7a46c64b6a0656a5fddfc91b2690ef6eb"
+    },
+    "ship_4284429616": {
+      "ship_id": "4284429616",
+      "name": "托尔",
+      "path": "gui/ship_previews/medium/PWSB010.png",
+      "art_status": "render",
+      "ship_index": "PWSB010",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        91,
+        424,
+        247
+      ],
+      "crc32": "0b1fff8d",
+      "sha256": "a9128a5d7a8cb6dde33ef1abaf1589ce0b0e0085a0f495cd37ee7b1dd57d34b8",
+      "webp_sha256": "55180ab387d744bf82043277c00f753c78d5199934547bb3fe7d51d1145cd65c"
+    },
+    "ship_4284396848": {
+      "ship_id": "4284396848",
+      "name": "瓦娜迪斯",
+      "path": "gui/ship_previews/medium/PWSC010.png",
+      "art_status": "render",
+      "ship_index": "PWSC010",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        89,
+        398,
+        249
+      ],
+      "crc32": "d9a72f74",
+      "sha256": "de90ef6bc116d6d035bdada3324dd109a23c2eabd06e1daa4f443e2199b9d14a",
+      "webp_sha256": "8dad30efaf6965d9e3f68ebcc8678956fc89e1f5977dc7da8ffe7c28652e2205"
+    },
+    "ship_3550393648": {
+      "ship_id": "3550393648",
+      "name": "斯维亚",
+      "path": "gui/ship_previews/medium/PWSC710.png",
+      "art_status": "render",
+      "ship_index": "PWSC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        52,
+        398,
+        250
+      ],
+      "crc32": "b764a378",
+      "sha256": "607c28f17cf9c87e178e6bec1fc2b3afb2508580ecc430f7a528e92296681aa8",
+      "webp_sha256": "730d05594a49b405145191d50c1c5f7c70689fe7e6f6cdef0e92fdab12df5243"
+    },
+    "ship_4179506480": {
+      "ship_id": "4179506480",
+      "name": "哈兰",
+      "path": "gui/ship_previews/medium/PWSD110.png",
+      "art_status": "render",
+      "ship_index": "PWSD110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        72,
+        79,
+        363,
+        239
+      ],
+      "crc32": "70585526",
+      "sha256": "fb063a0b67bd1b296291c4a2d40311e65b93a4d69eeb62ad087668e32855d143",
+      "webp_sha256": "fbff41c467b47b51384bfcc0b1ee9107873097359514745a5f9f2f3f950f45ba"
+    },
+    "ship_4074648880": {
+      "ship_id": "4074648880",
+      "name": "格但斯克",
+      "path": "gui/ship_previews/medium/PWSD210.png",
+      "art_status": "render",
+      "ship_index": "PWSD210",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        69,
+        63,
+        364,
+        236
+      ],
+      "crc32": "2d7a306e",
+      "sha256": "dcad01b35e26536c4e18131fca28ecddb4ed7a770395c3ae4bf65bcdc9beb2ba",
+      "webp_sha256": "316fab611c027dfae4d1348992ca9034a70c5b568585ce0be9fac16aa40d718e"
+    },
+    "ship_3655218480": {
+      "ship_id": "3655218480",
+      "name": "斯莫兰",
+      "path": "gui/ship_previews/medium/PWSD610.png",
+      "art_status": "render",
+      "ship_index": "PWSD610",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        67,
+        362,
+        239
+      ],
+      "crc32": "0997790f",
+      "sha256": "c2a02ed4d7b1d73fc26383cd909aba5fb032cae7e149a404bb95673f65da1f5b",
+      "webp_sha256": "b07973bd0a6e1423ba1fb9a1512bf2b4193d84dd88b0b30fccd0e3fed71e08db"
+    },
+    "ship_3550360880": {
+      "ship_id": "3550360880",
+      "name": "朗纳尔",
+      "path": "gui/ship_previews/medium/PWSD710.png",
+      "art_status": "render",
+      "ship_index": "PWSD710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        49,
+        61,
+        385,
+        245
+      ],
+      "crc32": "d7c8fdd6",
+      "sha256": "75b2b4a9c3c692a451131685509fc6cd8351b4a780c4f7b527217f8d042c7c55",
+      "webp_sha256": "f89a9eedaf0c2dbbe7cc9482173e6420ec30771b327ada62d1cc2a7d92ce23ad"
+    },
+    "ship_3340645680": {
+      "ship_id": "3340645680",
+      "name": "拉普兰",
+      "path": "gui/ship_previews/medium/PWSD910.png",
+      "art_status": "render",
+      "ship_index": "PWSD910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        72,
+        79,
+        363,
+        239
+      ],
+      "crc32": "70585526",
+      "sha256": "fb063a0b67bd1b296291c4a2d40311e65b93a4d69eeb62ad087668e32855d143",
+      "webp_sha256": "fbff41c467b47b51384bfcc0b1ee9107873097359514745a5f9f2f3f950f45ba"
+    },
+    "ship_3330159920": {
+      "ship_id": "3330159920",
+      "name": "奥韦森",
+      "path": "gui/ship_previews/medium/PWSD920.png",
+      "art_status": "render",
+      "ship_index": "PWSD920",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        47,
+        45,
+        401,
+        245
+      ],
+      "crc32": "da8761dd",
+      "sha256": "d9acfeec40780241e14ab24dac9ee1347b26ec64bcb7754194a013443140c5ac",
+      "webp_sha256": "be3522c7c868a6d9a7f4af4a29df455fd612320de18a2c7cc1bf1b2e2b21e094"
+    },
+    "ship_3256759600": {
+      "ship_id": "3256759600",
+      "name": "南曼兰",
+      "path": "gui/ship_previews/medium/PWSD990.png",
+      "art_status": "render",
+      "ship_index": "PWSD990",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        72,
+        79,
+        363,
+        239
+      ],
+      "crc32": "70585526",
+      "sha256": "fb063a0b67bd1b296291c4a2d40311e65b93a4d69eeb62ad087668e32855d143",
+      "webp_sha256": "fbff41c467b47b51384bfcc0b1ee9107873097359514745a5f9f2f3f950f45ba"
+    },
+    "ship_3549869360": {
+      "ship_id": "3549869360",
+      "name": "翔鹰",
+      "path": "gui/ship_previews/medium/PWSS710.png",
+      "art_status": "render",
+      "ship_index": "PWSS710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        86,
+        378,
+        248
+      ],
+      "crc32": "0c4c2bef",
+      "sha256": "ddedd133d42f7cd406fc85ce8658dac2a03f833d570b72c38a5009f36cc8b155",
+      "webp_sha256": "5ee52954ff0063bdd7ecb8f2ab328e29b9ada35381ac030a144d487a6f0506ea"
+    },
+    "ship_4284462352": {
+      "ship_id": "4284462352",
+      "name": "Legacy",
+      "path": "gui/ship_previews/PXSA010.png",
+      "art_status": "render",
+      "ship_index": "PXSA010",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        7,
+        37,
+        204,
+        123
+      ],
+      "crc32": "a5dee8ef",
+      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
+      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
+    },
+    "ship_4290721040": {
+      "ship_id": "4290721040",
+      "name": "马格努-S",
+      "path": "gui/ship_previews/medium/PXSB004.png",
+      "art_status": "render",
+      "ship_index": "PXSB004",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        14,
+        36,
+        419,
+        224
+      ],
+      "crc32": "ca64dc31",
+      "sha256": "08dd458042f42102081f6f3e1760f2bae623c63260833456bd3c693d7cf29356",
+      "webp_sha256": "a83b98d9fd7e8b32e4ef3c0f1d03b57d18639fb6216baf9b54c22b5b08ec9e84"
+    },
+    "ship_4285478160": {
+      "ship_id": "4285478160",
+      "name": "蝎尾",
+      "path": "gui/ship_previews/medium/PXSB009.png",
+      "art_status": "render",
+      "ship_index": "PXSB009",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        14,
+        65,
+        424,
+        256
+      ],
+      "crc32": "76134b3c",
+      "sha256": "985d0fd7e9c9a825b93d0e1882eecb6532bc3f4917db11175c5f55c84ad05ba6",
+      "webp_sha256": "b2a359ac50f884055ee39c3454d826363451e37a7d5f1362921c7b12419c6f50"
+    },
+    "ship_4283381008": {
+      "ship_id": "4283381008",
+      "name": "鳄龙",
+      "path": "gui/ship_previews/medium/PXSB011.png",
+      "art_status": "render",
+      "ship_index": "PXSB011",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        15,
+        99,
+        418,
+        256
+      ],
+      "crc32": "0a1bbf8b",
+      "sha256": "58fabedc40a0b2f3e9d890a79ea069f7884aa74cc15d61433402cb3039a670ba",
+      "webp_sha256": "9c5cde9f46ff0516ff00e0b0c8a04c1d34840193013aa1ec5a9c51981dbe3ec6"
+    },
+    "ship_4279186704": {
+      "ship_id": "4279186704",
+      "name": "龙虾眼",
+      "path": "gui/ship_previews/medium/PXSB015.png",
+      "art_status": "render",
+      "ship_index": "PXSB015",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        7,
+        19,
+        417,
+        256
+      ],
+      "crc32": "d5a88a16",
+      "sha256": "dab0d7bbfa0bd6beeec189497af9e30f6119c7d625a390c61c3b993f79a761e5",
+      "webp_sha256": "971ca26b0f56e15a55509103b8714ae69e295e5558fc850d3638b5e3530a7e17"
+    },
+    "ship_4278138128": {
+      "ship_id": "4278138128",
+      "name": "Assimilator-1",
+      "path": "gui/ship_previews/medium/PXSB016.png",
+      "art_status": "render",
+      "ship_index": "PXSB016",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        14,
+        40,
+        418,
+        256
+      ],
+      "crc32": "9cf5b358",
+      "sha256": "62e7df825eb79f02cf9623ab9d83dcde83a98ebd9eafcdf83b537087aa50ac85",
+      "webp_sha256": "8bbb1750546f0e31861aaf8f7a5dc080e656356f63ee7e7b0247ec6bad0dca4e"
+    },
+    "ship_4277089552": {
+      "ship_id": "4277089552",
+      "name": "Disruptor-1",
+      "path": "gui/ship_previews/medium/PXSB017.png",
+      "art_status": "render",
+      "ship_index": "PXSB017",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        14,
+        40,
+        418,
+        256
+      ],
+      "crc32": "9cf5b358",
+      "sha256": "62e7df825eb79f02cf9623ab9d83dcde83a98ebd9eafcdf83b537087aa50ac85",
+      "webp_sha256": "8bbb1750546f0e31861aaf8f7a5dc080e656356f63ee7e7b0247ec6bad0dca4e"
+    },
+    "ship_4272895248": {
+      "ship_id": "4272895248",
+      "name": "Obsession",
+      "path": "gui/ship_previews/PXSB021.png",
+      "art_status": "render",
+      "ship_index": "PXSB021",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        0,
+        35,
+        212,
+        125
+      ],
+      "crc32": "dcd716d7",
+      "sha256": "ec53f9511a0aab2587f7883ee7687193c1c2a4f7ce2b38e6d886996a52b59fc5",
+      "webp_sha256": "c7f85a04c4b0f9033a139e30067fa377e94245072019aeb4f82d551aa12876d9"
+    },
+    "ship_4270798096": {
+      "ship_id": "4270798096",
+      "name": "Wrath",
+      "path": "gui/ship_previews/PXSB023.png",
+      "art_status": "render",
+      "ship_index": "PXSB023",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        4,
+        10,
+        210,
+        124
+      ],
+      "crc32": "4191e0c2",
+      "sha256": "436bbce8061bfe68fa0a79413322b43127a8196eaa343218f8810098040d42ea",
+      "webp_sha256": "aac63b9d5a5a23558c068def739844a54596a87681e2aa74c7cbeebf07066130"
+    },
+    "ship_4237243664": {
+      "ship_id": "4237243664",
+      "name": "Futurismo M",
+      "path": "gui/ship_previews/PXSB055.png",
+      "art_status": "render",
+      "ship_index": "PXSB055",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        7,
+        37,
+        204,
+        123
+      ],
+      "crc32": "a5dee8ef",
+      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
+      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
+    },
+    "ship_4236195088": {
+      "ship_id": "4236195088",
+      "name": "Futurismo",
+      "path": "gui/ship_previews/PXSB056.png",
+      "art_status": "render",
+      "ship_index": "PXSB056",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        7,
+        37,
+        204,
+        123
+      ],
+      "crc32": "a5dee8ef",
+      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
+      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
+    },
+    "ship_4189009168": {
+      "ship_id": "4189009168",
+      "name": "Avenger",
+      "path": "gui/ship_previews/medium/PXSB101.png",
+      "art_status": "render",
+      "ship_index": "PXSB101",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        19,
+        42,
+        415,
+        249
+      ],
+      "crc32": "c0d88535",
+      "sha256": "5a610ad61cebf0bf1a5c1b41a17cc444ee4052c44a73e2213e8ef198bede44df",
+      "webp_sha256": "27d11a6e2a15ca7ad1c1d2e91c1b606c75008d5058b295cfcaa370bd8198ccec"
+    },
+    "ship_3766433040": {
+      "ship_id": "3766433040",
+      "name": "特战鸭",
+      "path": "gui/ship_previews/medium/PXSB504.png",
+      "art_status": "render",
+      "ship_index": "PXSB504",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        92,
+        23,
+        314,
+        249
+      ],
+      "crc32": "acf1e08e",
+      "sha256": "45aa66f00f56e11087af7e2834f7ea2d0b009c1d308874e8aa9a5243c464c760",
+      "webp_sha256": "a7e4d4482ef2daa7501f213bbac2837699ea6fd1353abf774480c5f415094508"
+    },
+    "ship_4291736848": {
+      "ship_id": "4291736848",
+      "name": "苏亚托扎",
+      "path": "gui/ship_previews/medium/PXSC003.png",
+      "art_status": "render",
+      "ship_index": "PXSC003",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        53,
+        75,
+        386,
+        248
+      ],
+      "crc32": "27341bdb",
+      "sha256": "3d4d7b55ed6a6ccfa6ff5deaf35ac3fa579b8b2c386126073227709e72eb9c14",
+      "webp_sha256": "744035b6b39ee97190a8fda14218725ccf7f52a730e95821ca982437e34f42b1"
+    },
+    "ship_4283348240": {
+      "ship_id": "4283348240",
+      "name": "章鱼怪",
+      "path": "gui/ship_previews/medium/PXSC011.png",
+      "art_status": "render",
+      "ship_index": "PXSC011",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        17,
+        58,
+        419,
+        256
+      ],
+      "crc32": "9dfd5e5d",
+      "sha256": "614cba9351c2763cb7aab33e1d97b9d323983e3ea7d2f8dbc89dd0f480996b85",
+      "webp_sha256": "8ecfa45226b3986810faafa13b03864c818ca9f8c84aae4866f223aeb68a7e33"
+    },
+    "ship_4281251088": {
+      "ship_id": "4281251088",
+      "name": "化石",
+      "path": "gui/ship_previews/medium/PXSC013.png",
+      "art_status": "render",
+      "ship_index": "PXSC013",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        49,
+        54,
+        407,
+        256
+      ],
+      "crc32": "88a8f60c",
+      "sha256": "6237d2c0b041a0991d0edebb56bc5132bf7705ccfb3d57282dcd9b16ef128cc8",
+      "webp_sha256": "109c986f12af0aed563d6a5f2666a1749694fe630927022de0019a0f1c5c0232"
+    },
+    "ship_4278105360": {
+      "ship_id": "4278105360",
+      "name": "刺脊",
+      "path": "gui/ship_previews/medium/PXSC016.png",
+      "art_status": "render",
+      "ship_index": "PXSC016",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        86,
+        400,
+        256
+      ],
+      "crc32": "f5d39113",
+      "sha256": "bbcd1cdbc87a8065ed4301d96cd0b5a3d6ee561ed3bb95eb3272938dbab4861e",
+      "webp_sha256": "8e2227065c6178a9ef6b78d79c007baa2e8e447cb933203959c1db4d1966c852"
+    },
+    "ship_4271813904": {
+      "ship_id": "4271813904",
+      "name": "Compulsion",
+      "path": "gui/ship_previews/PXSC022.png",
+      "art_status": "render",
+      "ship_index": "PXSC022",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        10,
+        34,
+        199,
+        123
+      ],
+      "crc32": "5975317c",
+      "sha256": "2c67382d1e57cd575d2309f339023126c5e85444b33cbc05638731213e95b92a",
+      "webp_sha256": "299171107e78b1232119f44d398725b86d4c0810bcdaa59c12e4ccafa021b112"
+    },
+    "ship_4240356624": {
+      "ship_id": "4240356624",
+      "name": "Condor M",
+      "path": "gui/ship_previews/PXSC052.png",
+      "art_status": "render",
+      "ship_index": "PXSC052",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        7,
+        37,
+        204,
+        123
+      ],
+      "crc32": "a5dee8ef",
+      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
+      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
+    },
+    "ship_4235113744": {
+      "ship_id": "4235113744",
+      "name": "Condor",
+      "path": "gui/ship_previews/PXSC057.png",
+      "art_status": "render",
+      "ship_index": "PXSC057",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        7,
+        37,
+        204,
+        123
+      ],
+      "crc32": "a5dee8ef",
+      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
+      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
+    },
+    "ship_4168004880": {
+      "ship_id": "4168004880",
+      "name": "Assimilator-2",
+      "path": "gui/ship_previews/medium/PXSC121.png",
+      "art_status": "render",
+      "ship_index": "PXSC121",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        50,
+        54,
+        399,
+        249
+      ],
+      "crc32": "e8019621",
+      "sha256": "4bc069840f279a1544a54be51ace6ec6586cb188899fcffb149c4f424fbe42c9",
+      "webp_sha256": "45ab32021ccb404ff6ad84637c17b3ffaf0bef1f0efc5cfe296041825930eda7"
+    },
+    "ship_4166956304": {
+      "ship_id": "4166956304",
+      "name": "Disruptor-2",
+      "path": "gui/ship_previews/medium/PXSC122.png",
+      "art_status": "render",
+      "ship_index": "PXSC122",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        50,
+        54,
+        399,
+        249
+      ],
+      "crc32": "e8019621",
+      "sha256": "4bc069840f279a1544a54be51ace6ec6586cb188899fcffb149c4f424fbe42c9",
+      "webp_sha256": "45ab32021ccb404ff6ad84637c17b3ffaf0bef1f0efc5cfe296041825930eda7"
+    },
+    "ship_4165907728": {
+      "ship_id": "4165907728",
+      "name": "Intrepid",
+      "path": "gui/ship_previews/medium/PXSC123.png",
+      "art_status": "render",
+      "ship_index": "PXSC123",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        49,
+        46,
+        383,
+        249
+      ],
+      "crc32": "1f3f35d0",
+      "sha256": "84cc21cee4531ffe4d010825b5ab9c77db98e15c5062eb936e11911d726d5318",
+      "webp_sha256": "eab3e1d9cd9eaf63628de3111687c36006b619fd03c70787faf41c2ccc3241f0"
+    },
+    "ship_3769546000": {
+      "ship_id": "3769546000",
+      "name": "警探鸭",
+      "path": "gui/ship_previews/medium/PXSC501.png",
+      "art_status": "render",
+      "ship_index": "PXSC501",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        92,
+        27,
+        314,
+        249
+      ],
+      "crc32": "5a0ab32c",
+      "sha256": "fe60dc99088514fa41fd9d44ddadecc40cb0d20b14dc1758f016d99df1355c56",
+      "webp_sha256": "a640e000114af62acedf43021d7ec569ceb7263816334a278869f92fcc093b53"
+    },
+    "ship_4291704080": {
+      "ship_id": "4291704080",
+      "name": "浦岛",
+      "path": "gui/ship_previews/medium/PXSD003.png",
+      "art_status": "render",
+      "ship_index": "PXSD003",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        68,
+        34,
+        374,
+        243
+      ],
+      "crc32": "d558d85a",
+      "sha256": "4834d49a34c8673be2e7ce99a8b8d09f2d60620f42cf1b3f0cf06151efc45326",
+      "webp_sha256": "af8da155d62b5054b84e53aab12c6535c4a0462d355f09176b32afdb45e8c43c"
+    },
+    "ship_4274926864": {
+      "ship_id": "4274926864",
+      "name": "鬼魅",
+      "path": "gui/ship_previews/medium/PXSD019.png",
+      "art_status": "render",
+      "ship_index": "PXSD019",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        52,
+        362,
+        242
+      ],
+      "crc32": "8c8e276a",
+      "sha256": "2296ba595e84795016124cec5f5b0a07c73717592eb6caec88b6ccb792a74e5b",
+      "webp_sha256": "f7693fde49d902d5b170acfe43bab0bd7b04e816099372a25989393be07c5b25"
+    },
+    "ship_4273878288": {
+      "ship_id": "4273878288",
+      "name": "海镰",
+      "path": "gui/ship_previews/medium/PXSD020.png",
+      "art_status": "render",
+      "ship_index": "PXSD020",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        72,
+        79,
+        363,
+        237
+      ],
+      "crc32": "8e83c263",
+      "sha256": "9fb81592d6d904e8879cc76cdb7ce4a8fb0b7700a54d17693829d85bcae864fc",
+      "webp_sha256": "b68920fc8c6f9215978c41dafddcef2d3c890d52b2041330b75edfc2bae65eb7"
+    },
+    "ship_4272829712": {
+      "ship_id": "4272829712",
+      "name": "轰鸣",
+      "path": "gui/ship_previews/medium/PXSD021.png",
+      "art_status": "render",
+      "ship_index": "PXSD021",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        72,
+        100,
+        363,
+        238
+      ],
+      "crc32": "7edcbbc7",
+      "sha256": "0c292d2be25dc9f1f791b80347c1b55923fe82fa5b25cd2d214d7f6e4779f7b6",
+      "webp_sha256": "5e4070c2986a9d589789740117b694acfe929c8266dae19c9af9eb930e97cafc"
+    },
+    "ship_4271781136": {
+      "ship_id": "4271781136",
+      "name": "垂钓者",
+      "path": "gui/ship_previews/medium/PXSD022.png",
+      "art_status": "render",
+      "ship_index": "PXSD022",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        69,
+        103,
+        375,
+        242
+      ],
+      "crc32": "e6d0951a",
+      "sha256": "ecfe93961de9e09e0e6f5b121d15e2fc17648835188c90db84f47eb49661095a",
+      "webp_sha256": "79165b7401ce0073ada6a457d5299a3181cd2c57c3121a7bb22fd8a4adde0d25"
+    },
+    "ship_4269683984": {
+      "ship_id": "4269683984",
+      "name": "突变的夫斯克",
+      "path": "gui/ship_previews/medium/PXSD024.png",
+      "art_status": "render",
+      "ship_index": "PXSD024",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        71,
+        67,
+        374,
+        241
+      ],
+      "crc32": "f2742aad",
+      "sha256": "8542cd09d7e2fdff99219c8726adeb3698a87d4cc964d0830eb1cfa1eb02fbed",
+      "webp_sha256": "b5a75c60d7361c94698de3341a2fe1ad4b8cd61edc3b9556c0bf9e07da2972ea"
+    },
+    "ship_4268635408": {
+      "ship_id": "4268635408",
+      "name": "牙刃",
+      "path": "gui/ship_previews/medium/PXSD025.png",
+      "art_status": "render",
+      "ship_index": "PXSD025",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        63,
+        6,
+        376,
+        236
+      ],
+      "crc32": "5769ebee",
+      "sha256": "2405831746d6815936b1d303db56e3d06e9d2eeb0240d64fe41140bcba1a4079",
+      "webp_sha256": "de8a539e7ebf539ef304aa05acc32842b8895a67fcb5cada725d42911d341cd0"
+    },
+    "ship_4267586832": {
+      "ship_id": "4267586832",
+      "name": "Fever",
+      "path": "gui/ship_previews/PXSD026.png",
+      "art_status": "render",
+      "ship_index": "PXSD026",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        14,
+        6,
+        192,
+        122
+      ],
+      "crc32": "20e705fc",
+      "sha256": "a28d9423188ac52ccb573696e961c3146cd4fd24d0155e547a893634c0ce64b5",
+      "webp_sha256": "02bd8f7ea749ae8f60a72c5430c7302839aaf83078bde86793b7ebd55c97398c"
+    },
+    "ship_4262343952": {
+      "ship_id": "4262343952",
+      "name": "Assimilator-3",
+      "path": "gui/ship_previews/medium/PXSD031.png",
+      "art_status": "render",
+      "ship_index": "PXSD031",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        71,
+        41,
+        367,
+        247
+      ],
+      "crc32": "4a05cfe1",
+      "sha256": "de25c7b733684ce54604e119d376e0bfa672c76d4bb56d8ab8cae4c067fa79ce",
+      "webp_sha256": "80ccecef44d143b592b09ad3a7aee2543d4433892b7de2429a57bde6f09424cd"
+    },
+    "ship_4261295376": {
+      "ship_id": "4261295376",
+      "name": "Disruptor-3",
+      "path": "gui/ship_previews/medium/PXSD032.png",
+      "art_status": "render",
+      "ship_index": "PXSD032",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        71,
+        41,
+        367,
+        247
+      ],
+      "crc32": "4a05cfe1",
+      "sha256": "de25c7b733684ce54604e119d376e0bfa672c76d4bb56d8ab8cae4c067fa79ce",
+      "webp_sha256": "80ccecef44d143b592b09ad3a7aee2543d4433892b7de2429a57bde6f09424cd"
+    },
+    "ship_4256052496": {
+      "ship_id": "4256052496",
+      "name": "Premonition",
+      "path": "gui/ship_icons/PXSD037.png",
+      "art_status": "silhouette",
+      "ship_index": "PXSD037",
+      "size": [
+        122,
+        22
+      ],
+      "rgba_crop": [
+        0,
+        0,
+        96,
+        22
+      ],
+      "crc32": "889fa8b9",
+      "sha256": "d5b83e3f4d7336a7012df25ffcc0f667d96596e224ae0bb6bfe00831dcf397d2",
+      "webp_sha256": "e01e611b14aa6d052f5850b681883871a3561e7c0f8966f6062d76593030034a"
+    },
+    "ship_4249761040": {
+      "ship_id": "4249761040",
+      "name": "Northwind M",
+      "path": "gui/ship_previews/PXSD043.png",
+      "art_status": "render",
+      "ship_index": "PXSD043",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        7,
+        37,
+        204,
+        123
+      ],
+      "crc32": "a5dee8ef",
+      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
+      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
+    },
+    "ship_4236129552": {
+      "ship_id": "4236129552",
+      "name": "Northwind",
+      "path": "gui/ship_previews/PXSD056.png",
+      "art_status": "render",
+      "ship_index": "PXSD056",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        7,
+        37,
+        204,
+        123
+      ],
+      "crc32": "a5dee8ef",
+      "sha256": "d6058ae1a7611228e95c8fe96077a8b74b02d72775d7df1ff396b9dbae51d80c",
+      "webp_sha256": "a6a99b76c9cd38f6c6b8b4b2c2f7c28f459ac4b9c52493eb0a1e2d8f729063f1"
+    },
+    "ship_4187895056": {
+      "ship_id": "4187895056",
+      "name": "Whirlwind",
+      "path": "gui/ship_previews/medium/PXSD102.png",
+      "art_status": "render",
+      "ship_index": "PXSD102",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        75,
+        86,
+        360,
+        234
+      ],
+      "crc32": "170cfc82",
+      "sha256": "69923c948db94c204d31ce5c6ab083f13de3bac078800f2dc3a1a8ac39d20082",
+      "webp_sha256": "c6e1040670c2aab81023c5404b17548f3486b30f4322e14420b62079d5a77c55"
+    },
+    "ship_4186846480": {
+      "ship_id": "4186846480",
+      "name": "Hector",
+      "path": "gui/ship_previews/medium/PXSD103.png",
+      "art_status": "render",
+      "ship_index": "PXSD103",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        49,
+        364,
+        232
+      ],
+      "crc32": "b29203cd",
+      "sha256": "e7700026b179a35377499e8c3a11205b4590b7d9975a79835e918531db5285c9",
+      "webp_sha256": "38a7013a7540501f007e9c1fefd4239714a2b0d13637a0e6e80224842abb5cae"
+    },
+    "ship_3768464656": {
+      "ship_id": "3768464656",
+      "name": "蒙面鸭",
+      "path": "gui/ship_previews/medium/PXSD502.png",
+      "art_status": "render",
+      "ship_index": "PXSD502",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        92,
+        19,
+        323,
+        249
+      ],
+      "crc32": "1b06d562",
+      "sha256": "3d661cb886328c074d03403e6a4f2fe803b2b18a9e9264971ad517f98cdcb915",
+      "webp_sha256": "981088f54523b0c7ddffb8819658fce692dae7a9f9fd591bbb971d8a07c92d98"
+    },
+    "ship_4077303056": {
+      "ship_id": "4077303056",
+      "name": "海狮",
+      "path": "gui/ship_previews/medium/PXSS207.png",
+      "art_status": "render",
+      "ship_index": "PXSS207",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        40,
+        34,
+        380,
+        248
+      ],
+      "crc32": "67492a07",
+      "sha256": "137ac924e04590f5482adb340f8525609f73885db6d9cef6820ff66dec0fff16",
+      "webp_sha256": "5399da38ce2c6403394300addde2f82989c5ead9a2aadcb3bd413d4138d31973"
+    },
+    "ship_3762730256": {
+      "ship_id": "3762730256",
+      "name": "虎鲸",
+      "path": "gui/ship_previews/medium/PXSS507.png",
+      "art_status": "render",
+      "ship_index": "PXSS507",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        47,
+        64,
+        380,
+        248
+      ],
+      "crc32": "1c67925b",
+      "sha256": "a176b10273c95faf7f6250f77bd5cb2139b8c55f05a77d150a2e7ea961dd433f",
+      "webp_sha256": "723e791aaee9e24b00afcb9f7e30df2f449d3ca2faf79aeb779a0f23306dbd8a"
+    },
+    "ship_3550426320": {
+      "ship_id": "3550426320",
+      "name": "九华",
+      "path": "gui/ship_previews/PZSB710.png",
+      "art_status": "render",
+      "ship_index": "PZSB710",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        1,
+        30,
+        210,
+        121
+      ],
+      "crc32": "1de1a686",
+      "sha256": "08a42eeae496fd5755fe3f7c5f88cb6fc42aef89f01d04e25f16bdd44b7b2ec5",
+      "webp_sha256": "b2f8652ff3d39db0ae82b4daec7a503f04bc2951609f04f30dc790a66567ed93"
+    },
+    "ship_4179539152": {
+      "ship_id": "4179539152",
+      "name": "济南",
+      "path": "gui/ship_previews/medium/PZSC110.png",
+      "art_status": "render",
+      "ship_index": "PZSC110",
+      "size": [
+        435,
+        257
+      ],
+      "rgba_crop": [
+        39,
+        26,
+        396,
+        257
+      ],
+      "crc32": "817c7e09",
+      "sha256": "9932292d2070c1b1a12ab609b9d7743fe14e2d4983c776e36a608f2f530f19e6",
+      "webp_sha256": "103db1e8469f4bdc7c533716ac45e43db5df24d9369ce8d050968e075013c477"
+    },
+    "ship_3550393552": {
+      "ship_id": "3550393552",
+      "name": "仁川",
+      "path": "gui/ship_previews/medium/PZSC710.png",
+      "art_status": "render",
+      "ship_index": "PZSC710",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        37,
+        32,
+        402,
+        250
+      ],
+      "crc32": "397d459f",
+      "sha256": "ebae003daaa4c0f5dc193e54c0bd3fb954d53e12e52d8063bc8c1447546252a1",
+      "webp_sha256": "2985e5dfa820f65685c0476b7b3f05dce4f413b2e9e3ac9b075ebf1d19ca1a71"
+    },
+    "ship_3539907792": {
+      "ship_id": "3539907792",
+      "name": "诸葛巧思",
+      "path": "gui/ship_previews/medium/PZSC720.png",
+      "art_status": "render",
+      "ship_index": "PZSC720",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        35,
+        77,
+        399,
+        249
+      ],
+      "crc32": "84323577",
+      "sha256": "2cfae55e0ef89ed2e39eea1b8fc9975f625dbf12542afb754e734ef8e139cab4",
+      "webp_sha256": "045eb17cabe35867828ab10fe50653fb592eb4309fc6026cf2f9bee1862a16d6"
+    },
+    "ship_3529422032": {
+      "ship_id": "3529422032",
+      "name": "太宗",
+      "path": "gui/ship_previews/medium/PZSC730.png",
+      "art_status": "render",
+      "ship_index": "PZSC730",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        36,
+        41,
+        398,
+        248
+      ],
+      "crc32": "e76b25fa",
+      "sha256": "7b0671494eebbba3c197aebca2e6c4bc5c3997b7578e87b4aadcf4da758cabc4",
+      "webp_sha256": "03cc783f3ed5e4e9c4615ea28496bd45836cd589b598ff01668801e79cf033d3"
+    },
+    "ship_3340678352": {
+      "ship_id": "3340678352",
+      "name": "仁川B",
+      "path": "gui/ship_previews/medium/PZSC910.png",
+      "art_status": "render",
+      "ship_index": "PZSC910",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        18,
+        19,
+        417,
+        246
+      ],
+      "crc32": "3423799b",
+      "sha256": "a5ed3333319910cea30f6f5d22c4d1d3e31a7f632da8148e8a55e12a10c26329",
+      "webp_sha256": "1590bc95fb13d4bf876151255319765ffeebb6f73c88d2f7fda66d8567ea3af9"
+    },
+    "ship_4179506384": {
+      "ship_id": "4179506384",
+      "name": "岳阳",
+      "path": "gui/ship_previews/medium/PZSD110.png",
+      "art_status": "render",
+      "ship_index": "PZSD110",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        69,
+        20,
+        369,
+        249
+      ],
+      "crc32": "f9e0d993",
+      "sha256": "ca02aba7fa54b998c66d2d0157b85391b4400d39e5f59e72f9f37609b8b19f25",
+      "webp_sha256": "0d7f5c7a4c3d2e73163681eb7e36ff82a7e6f529c6b2f00a0cdeabdab6b09b3c"
+    },
+    "ship_3760075984": {
+      "ship_id": "3760075984",
+      "name": "旅顺",
+      "path": "gui/ship_previews/medium/PZSD510.png",
+      "art_status": "render",
+      "ship_index": "PZSD510",
+      "size": [
+        435,
+        256
+      ],
+      "rgba_crop": [
+        73,
+        84,
+        362,
+        244
+      ],
+      "crc32": "e7490ce8",
+      "sha256": "d24a9a37bd476cd1c735d0014b4ecdf9a4dee2cd73066768bb9ff6db19ab99fe",
+      "webp_sha256": "a114ee45b378774df2c567df42f6786a5de7b8020ce14a25a068e22bd6317565"
+    },
+    "ship_3340645584": {
+      "ship_id": "3340645584",
+      "name": "旅顺B",
+      "path": "gui/ship_previews/PZSD910.png",
+      "art_status": "render",
+      "ship_index": "PZSD910",
+      "size": [
+        214,
+        126
+      ],
+      "rgba_crop": [
+        15,
+        31,
+        193,
+        117
+      ],
+      "crc32": "6f8cafba",
+      "sha256": "a678038f382f48f0df84e3c1873b9ba94d517d80a4f889d0d9a459792f8a72b0",
+      "webp_sha256": "720a782779b10369d8ea82f7258a029b625bfeabcc801d627841254f18d4174a"
+    }
+  }
+}

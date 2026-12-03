@@ -5,17 +5,24 @@ import hashlib
 import json
 
 from .ordinary_replay import CURRENT, _root, current_combat_verified
+from .ship_traits import LATEST_SHIP_BUILD
 
 
 RANGE_PROFILE_SHA = "15bd8eaaa59918a33cfda8efebe55c01d8967d8efd5ccb28573bbd78ea2de1e1"
+PROFILES = {
+    CURRENT: ("consumable_ranges-15.10.json", RANGE_PROFILE_SHA),
+    LATEST_SHIP_BUILD: ("consumable_ranges-15.11.json", "7f02eaefce8c59671e1544739af2c7465706f077772e98e8ed309435ab95b785"),
+}
 
 
-@lru_cache(maxsize=1)
-def _profile():
-    raw = (_root() / "consumable_ranges-15.10.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != RANGE_PROFILE_SHA:
+@lru_cache(maxsize=len(PROFILES))
+def _profile(version=CURRENT):
+    file, expected = PROFILES[version]
+    raw = (_root() / file).read_bytes()
+    data = json.loads(raw)
+    if hashlib.sha256(raw).hexdigest() != expected or data.get("client_version") != version:
         raise ValueError("消耗品探测距离资料校验失败。")
-    return json.loads(raw)
+    return data
 
 
 def attach_consumable_ranges(report):

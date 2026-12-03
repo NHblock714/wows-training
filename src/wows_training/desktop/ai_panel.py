@@ -21,6 +21,7 @@ from wows_training.ai_analysis import (AIClient, AIConfig, AIError, AICancelled,
     MAX_RESPONSE_BYTES, SINGLE_BATTLE_CONTRACTS, compact_brief, digest, import_manual_response, normalize_endpoint,
     offline_brief, prepare_evidence, evidence_location)
 from wows_training.credential_store import SecretStore, SecretStoreError
+from .instruction_label import InstructionLabel
 from .ui_components import StatusLabel
 
 
@@ -333,7 +334,7 @@ class AIPanel(QWidget):
 
         preview_page = QWidget()
         preview_layout = QVBoxLayout(preview_page)
-        self.preview_summary = _plain_label("暂无请求预览")
+        self.preview_summary = InstructionLabel("暂无请求预览", terms=("预览已失效", "已选", "省略", "发送", "覆盖"))
         self.include_images = QCheckBox("附上录像小地图")
         self.include_images.setChecked(True)
         self.include_images.toggled.connect(self._images_changed)
@@ -644,6 +645,7 @@ class AIPanel(QWidget):
                       "replay_team_identity":"敌我阵容", "replay_damage_over_time":"起火与进水",
                       "replay_incoming_damage":"本舰关键承伤", "replay_engagement_loadouts":"交火舰实装配件",
                       "replay_ship_traits":"舰船特性", "replay_battle_settlement":"战斗结算",
+                      "replay_battle_trend":"战局走势", "replay_settlement_breakdown":"结算数据拆分",
                       "replay_team_score_flow":"比分走势", "replay_capture_pressure":"争点进程", "replay_terrain_profile":"地图地形"}
             for kind in sorted({row.get("kind") for row in rows if isinstance(row.get("kind"), str)}):
                 self.kind_filter.addItem(labels.get(kind, kind), kind)
@@ -680,8 +682,10 @@ class AIPanel(QWidget):
             self.preview_request()
 
     def _show_images(self, prepared):
+        from ..battle_trend_evidence import TREND_KIND
         from .replay_evidence_frames import _clock_label
         manifest = prepared['payload'].get('images', [])
+        trends = {row['id'] for row in prepared['payload']['evidence'] if row.get('kind') == TREND_KIND}
         for index, button in enumerate(self.image_buttons):
             button.setVisible(index < len(manifest))
             if index < len(manifest):
@@ -690,7 +694,9 @@ class AIPanel(QWidget):
                 pixmap.loadFromData(base64.b64decode(prepared['image_data'][index]), 'PNG')
                 button.setIcon(QIcon(pixmap))
                 clocks = ref.get('frame_clocks') or [ref['clock']]
-                if len(clocks) > 1:
+                if ref['evidence_id'] in trends:
+                    button.setText(f'{index + 1}　战局走势')
+                elif len(clocks) > 1:
                     button.setText(f'{index+1}　{_clock_label(ref["clock_domain"],clocks[0]).split()[-1][:5]}'
                                    f'–{_clock_label(ref["clock_domain"],clocks[-1]).split()[-1][:5]}')
                 else:

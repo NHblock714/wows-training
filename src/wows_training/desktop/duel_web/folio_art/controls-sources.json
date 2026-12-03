@@ -1,0 +1,79 @@
+{
+  "generator": "OpenAI ImageGen",
+  "assets": {
+    "tab-idle.webp": {
+      "source": "exec-a676fd15-3f6f-4a22-bb27-978f33a2fdcd.png",
+      "prompt": "A physical 1940s naval records archive interface skin. Orthographic macro scan, a SINGLE horizontal panoramic 3:1 rectangular rectangular tab fills whole canvas exactly, straight square edges parallel to borders, edge-to-edge, material only, no writing or letters, no digits, no symbols or arrows, no logos. Leave broad continuous natural surface through the center for dark text to be overprinted. Fine dark olive ink hairline 2% from edges, warm ivory and grey-green family. Rich legible paper grain and physical relief even at 100 px width. A pressed cream cotton rag index tab, naturally toned, subtle irregular oxidized bronze towards corners, burnished moss-green cut bottom edge and one small diagonal crease at bottom-left. Soft overhead light.",
+      "size": [
+        576,
+        192
+      ],
+      "sha256": "a88d5747af0bddf88ce70745fb64fd0ef465392cadde9e37b6706d68da6c1497"
+    },
+    "tab-hover.webp": {
+      "source": "exec-417285e8-1582-4784-a1b7-357fb44e7238.png",
+      "prompt": "A physical 1940s naval records archive interface skin. Orthographic macro scan, a SINGLE horizontal panoramic 3:1 rectangular rectangular tab fills whole canvas exactly, straight square edges parallel to borders, edge-to-edge, material only, no writing or letters, no digits, no symbols or arrows, no logos. Leave broad continuous natural surface through the center for dark text to be overprinted. Fine dark olive ink hairline 2% from edges, warm ivory and grey-green family. Rich legible paper grain and physical relief even at 100 px width. A brightly lit parchment thumb tab as its top edge is gently lifted, worn golden blonde grain, narrow bevel catching ivory and amber light. A sharply defined thin petrol-green rule on the lower edge.",
+      "size": [
+        576,
+        192
+      ],
+      "sha256": "c03cb95aafe2890851c6099f1be91601aba5f079f415446abc16c7e131462365"
+    },
+    "tab-down.webp": {
+      "source": "exec-50a43d65-6dbb-4403-92bb-64514451dbf5.png",
+      "prompt": "A physical 1940s naval records archive interface skin. Orthographic macro scan, a SINGLE horizontal panoramic 3:1 rectangular rectangular tab fills whole canvas exactly, straight square edges parallel to borders, edge-to-edge, material only, no writing or letters, no digits, no symbols or arrows, no logos. Leave broad continuous natural surface through the center for dark text to be overprinted. Fine dark olive ink hairline 2% from edges, warm ivory and grey-green family. Rich legible paper grain and physical relief even at 100 px width. A recessed olive khaki archive push tab under firm fingertip pressure, compressed soft fibers and darker upper rim shadow, flattened top edge, shadow in the seam and golden highlights below. No hands.",
+      "size": [
+        576,
+        192
+      ],
+      "sha256": "dcc632f4cb4fad253b2e9344a985683b4e64e7a589736ac726051fc9058a23dd"
+    },
+    "tab-open.webp": {
+      "source": "exec-9760bc33-c6c7-4a82-8999-f01f51a6d164.png",
+      "prompt": "A physical 1940s naval records archive interface skin. Orthographic macro scan, a SINGLE horizontal panoramic 3:1 rectangular rectangular tab fills whole canvas exactly, straight square edges parallel to borders, edge-to-edge, material only, no writing or letters, no digits, no symbols or arrows, no logos. Leave broad continuous natural surface through the center for dark text to be overprinted. Fine dark olive ink hairline 2% from edges, warm ivory and grey-green family. Rich legible paper grain and physical relief even at 100 px width. An unfolded archival pocket mouth, subtly turned-up folded kraft lip along top with golden illuminated concave inner edge, a narrow oxidized green rule at its lower edge. Face remains light buff ecru. Absolutely no sheet contents.",
+      "size": [
+        576,
+        192
+      ],
+      "sha256": "9c818fe07ff0e7f1619c9f5fe6c5ba60a3d7c993143b3216fcd39e2c4440190d"
+    },
+    "vessel-slip.webp": {
+      "source": "exec-fb1ff097-f595-40e8-9787-d4d2871ee4a8.png",
+      "prompt": "A physical 1940s naval records archive interface skin. Orthographic macro scan, a SINGLE horizontal panoramic 3:1 rectangular rectangular tab fills whole canvas exactly, straight square edges parallel to borders, edge-to-edge, material only, no writing or letters, no digits, no symbols or arrows, no logos. Leave broad continuous natural surface through the center for dark text to be overprinted. Fine dark olive ink hairline 2% from edges, warm ivory and grey-green family. Rich legible paper grain and physical relief even at 100 px width. A ship record catalog slip tucked into a brass-edged narrow paper sleeve. Asymmetrical rust-brown foxing at left and right edges and slightly fibrous pale warm center, faint writing ruled line near the lower quarter, blind-embossed gauge ticks at left. Flat top-down.",
+      "size": [
+        576,
+        192
+      ],
+      "sha256": "9ab320aa89a0479e66e6e16d3c2670010c4a635b259cdb6a452362f1c48fa6ab"
+    },
+    "brass-corner.webp": {
+      "source": "exec-2316a689-122b-4b50-93b9-f2abbb9ea105.png",
+      "prompt": "Transparent-background catalog artifact photograph, straight-on orthographic, of a single genuine vintage naval chart binder's top-left corner protector. L-shaped with two equal-length straight outer edges meeting at top-left, narrow arms 18% of their length sweeping along top and left; open lower-right quadrant is fully transparent; concave stepped curved inner cut and slim raised perimeter rim. Tapered double-step ends to arms and a rib along each arm, three tiny flush slotted bronze screw heads (one elbow and each arm), hand-polished worn solid bronze with antique brown shadows, verdigris freckles and gold worn highlights. Crisp die-cut object silhouette, resting on transparent background with an ample 10% transparent margin at all sides, no book, no paper, no text, no letters, no extra objects or shadow outside the L. Square canvas.",
+      "size": [
+        225,
+        219
+      ],
+      "sha256": "e21053785580794967e7444bbd836db89862108eb860de17a1a54db7226ba793"
+    },
+    "oxide-hover.webp": {
+      "source": "exec-83790a6d-d4f1-4527-8d49-9066ff77ee3b.png",
+      "reference": "oxide-key.webp",
+      "prompt": "Keep this exact macro photograph of a worn matte WWII marine bridge control's dark warm-gunmetal key surface. Produce its HOVER-state surface scan. Grazing pale-gold light from top-left glances off worn polishing scratches and rubbed nickel edges, top surface subtly raised, warm green patina in the corners, broad quieter weathered bronze center. Preserve 3:2 aspect and consistent silver-bronze material. Material only edge-to-edge, absolutely no text, icons, objects or surrounding background; the surface fills the image and is not a complete button.",
+      "size": [
+        510,
+        340
+      ],
+      "sha256": "457c6aaf22ec7cd20f310659a2c4bff1063372f804c9a100085270bbfd971f7d"
+    },
+    "oxide-down.webp": {
+      "source": "exec-a6ab7453-56fc-4be6-ad1f-d9f2b6fd3503.png",
+      "reference": "oxide-key.webp",
+      "prompt": "Keep this exact macro photograph of a worn matte WWII marine bridge control's dark warm-gunmetal key surface. Produce its DEPRESSED-state surface scan. The key is recessed, dark soft contact shadow specifically at the small top and left inside edge, slight wear catching softly along lower rim. Low-contrast brushed metallic center, richer green patina in edge scratches and dark worked steel brown. Preserve 3:2 aspect and consistent material. Material only edge-to-edge, absolutely no text, icons, objects or surrounding background; the surface fills the image and is not a complete button.",
+      "size": [
+        510,
+        340
+      ],
+      "sha256": "a5cd6a12face44c33f399c6cab2a819926d41694b05c3b6cb25e0b92627d9acb"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 """F1 WOWS offline scoring. Adapted from wows_analyzer/clan.py."""
-from .analysis import score_value
+from .analysis import average_xp_for_scoring, score_value
 
 
 ROLE_ZH = {
@@ -319,6 +319,7 @@ def compute_clan_radar_scores_filtered(clan, member_dfs, benchmarks,
     5. **阈值 = base × class_factor[filter_class] × tier_factor[filter_tier]**
        - class_factor=null → 跳过该指标 (例: CV/Sub 不算主炮命中)
        - tier_factor 只对 avg_damage/avg_xp/agro/scouting 有效, 其他指标 cf 决定
+       - 潜艇经验按当前系数折算后参与打分，展示原始场均经验
 
     平均场次轴**额外缩放阈值** (筛选后场次自然变少, 不缩放会全员 D 级):
         都选 → 1/15, 仅类 → 1/4, 仅级 → 1/3, 不选 → 1.0
@@ -356,6 +357,7 @@ def compute_clan_radar_scores_filtered(clan, member_dfs, benchmarks,
             "win_rate": w / b,
             "avg_damage": d / b,
             "avg_xp": x / b,
+            "xp_for_scoring": average_xp_for_scoring(sub, x, b),
             "avg_frags": f / b,
             "kd_ratio": float(f) if deaths <= 0 else f / deaths,
             "main_battery_hit_rate": (mb_h / mb_s) if mb_s else 0.0,
@@ -378,7 +380,7 @@ def compute_clan_radar_scores_filtered(clan, member_dfs, benchmarks,
 
     scores = {}
 
-    def add(label, key, val):
+    def add(label, key, val, *, score_input=None):
         """便捷闭包: 阈值按 class × tier 系数缩放后, 给 val 打分存入 scores."""
         b = base.get(key)
         if not b:
@@ -388,11 +390,11 @@ def compute_clan_radar_scores_filtered(clan, member_dfs, benchmarks,
             return  # 该舰种不适用 (例: CV/Sub 不算主炮命中)
         tf = tier_factors.get(key, {}).get(tier_key, 1.0) if tier_key else 1.0
         thresholds = [v * cf * tf for v in b]
-        scores[label] = (val, score_value(val, thresholds))
+        scores[label] = (val, score_value(val if score_input is None else score_input, thresholds))
 
     add("胜率", "win_rate", mean("win_rate"))
     add("场均伤害", "avg_damage", mean("avg_damage"))
-    add("场均经验", "avg_xp", mean("avg_xp"))
+    add("场均经验", "avg_xp", mean("avg_xp"), score_input=mean("xp_for_scoring"))
     add("击杀效率", "kd_ratio", mean("kd_ratio"))
     add("主炮命中", "main_battery_hit_rate", mean("main_battery_hit_rate"))
     add("场均抗伤", "avg_potential_damage", mean("avg_potential_damage"))
@@ -453,7 +455,7 @@ def compute_member_filtered_score(member_df, benchmarks,
     metrics = {
         "win_rate": w / b,
         "avg_damage": d / b,
-        "avg_xp": x / b,
+        "avg_xp": average_xp_for_scoring(sub, x, b),
         "kd_ratio": float(f) if deaths <= 0 else f / deaths,
         "main_battery_hit_rate": (mb_h / mb_s) if mb_s else 0.0,
         "avg_potential_damage": pot / b,

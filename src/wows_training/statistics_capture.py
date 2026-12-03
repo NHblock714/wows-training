@@ -35,7 +35,11 @@ AIRCRAFT_TOTALS = {'damage_adbomb': ('damage_dbomb_airsupport',),
 
 def performance_result(public):
     realm = public.get('home_realm')
+    clan = public.get('clan_tag')
     return {'gunnery': field_values(public, GUN_FIELDS), 'contribution': field_values(public, CONTRIBUTION_FIELDS),
+            'clan_tag': clan if isinstance(clan, str) else None,
+            'aircraft_kills_by_source': {key: public[key] if type(public.get(key)) is int and number(public[key]) else None
+                                         for key in ('planes_killed_by_ship', 'planes_killed_by_plane')},
             'home_realm': realm if realm in ('ASIA', 'EU', 'NA', 'US') else None}
 
 

@@ -1,0 +1,128 @@
+@import url("duel_result.css");
+
+/* The source checkout and the frozen desktop build share the original OFL fonts. */
+@font-face {
+  font-family: "Fleet QingKe";
+  src: url("../../../../presentation_fonts/fonts/ZCOOLQingKeHuangYou-Regular.ttf") format("truetype"),
+       url("../../../presentation_fonts/fonts/ZCOOLQingKeHuangYou-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fleet Oxanium";
+  src: url("../../../../presentation_fonts/fonts/Oxanium%5Bwght%5D.ttf") format("truetype"),
+       url("../../../presentation_fonts/fonts/Oxanium%5Bwght%5D.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+#world {
+  --duel-title: "Fleet QingKe", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --duel-body: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --duel-data: "Fleet Oxanium", Bahnschrift, var(--duel-body);
+  font-family: var(--duel-body);
+}
+#home .home-title h1 {
+  font-family: var(--duel-title);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  transform: none;
+  line-height: 1.13;
+}
+#home .eng-title {
+  font-family: var(--duel-data);
+  font-weight: 500;
+  letter-spacing: .23em;
+}
+
+
+#home .album-caption h2, #world .dialog h2, #world .inspect h3 {
+  font-family: var(--duel-title);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: .025em;
+}
+#world .album-top, #world #albumStats, #world .eng-title strong,
+#world .life, #world .c-bar b, #world .card .code, #world .turn-signal b,
+#world .catalog-count b, #world .chart-scores, #world .file-measures {
+  font-family: var(--duel-data);
+  font-variant-numeric: tabular-nums;
+}
+#world .card .cost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 37px;
+  min-width: 32px;
+  gap: 0;
+  padding: 2px 4px 4px;
+  font: 750 20px/.95 var(--duel-data);
+  font-variant-numeric: tabular-nums;
+}
+#world .card .cost small {
+  font: 600 9px/1.15 var(--duel-body);
+  letter-spacing: .04em;
+}
+#world .card-badges { top: 45px; }
+#world .card .c-main {
+  padding: 3px 5px;
+  background: linear-gradient(95deg,#f9f3e1 60%,#f9f3e1ee);
+}
+#world .card .c-main strong {
+  font-family: var(--duel-body);
+  font-size: 17px;
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: .015em;
+}
+#world .card .c-main small {
+  color: #355957;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+#world .card:not([data-kind="ship"]) .c-main small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+}
+#world .card .c-bar i { font-size: 10px; }
+#world .resources, #world .counts, #world .detail-stats,
+#world .ability-fact small, #world .equip-button small {
+  font-variant-numeric: tabular-nums;
+}
+#world .detail-stats {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: #3b5159;
+}
+#world .detail-stats span { white-space: nowrap; }
+#world .detail-stats b { font-family: var(--duel-data); color: #143f4a; }
+#world .detail-large .detail-stats { padding: 6px 0; border-block: 1px solid #b5b8a6; }
+#world .detail-large .detail-stats b { font-size: 17px; }
+#world .printed-rule, #world .signature-fact span, #world .ability-fact span {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#world .detail-large .printed-rule { margin: 9px 0; color: #243e43; }
+#world .detail-large .ability-fact b { font-size: 14px; color: #205155; }
+#world .detail-large .ability-fact small { font-size: 11px; color: #49605c; }
+#world .detail-large .signature-fact span { font-size: 13px; }
+#world .detail-large .ability-fact.applied b { color: #843f58; }
+#world .detail-large .ability-fact.trait b { color: #5c4470; }
+#world .inspect .signature-fact small { font-size: 10px; }
+#world .inspect .signature-fact span { font-size: 12px; }
+#world .command-rail .equip-button small { font-size: 11px; line-height: 1.35; }
+#world .command-rail .equip-button:disabled { opacity: .68; }
+#world .gallery-dialog .catalog-count { min-width: 0; text-align: end; }
+#world .gallery-dialog .catalog-count small {
+  display: block;
+  max-width: 42vw;
+  color: #3a6467;
+  font: 600 11px/1.3 var(--duel-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

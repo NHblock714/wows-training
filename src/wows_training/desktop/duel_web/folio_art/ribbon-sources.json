@@ -1,0 +1,95 @@
+{
+  "generator": "Built-in ImageGen",
+  "assets": {
+    "ribbon-white.webp": {
+      "source": "exec-6b37017c-16c1-4c68-bad2-4cd82d05c0b7.png",
+      "prompt": "One small textile game asset, front-on orthographic macro photograph on genuine transparent background. A narrow VERTICAL hanging rectangular woven naval service ribbon, height TWO AND A HALF times its width, edges nearly parallel and only very slightly bowed. This is a short strip of supple ribbed cloth, folded over the straight upper edge of an INVISIBLE card, flush horizontal top, a short dark rolled-over cloth lip across the top shows how it hangs. Gravity pulls it straight down. A shallow fishtail V notch cut into the bottom of the cloth. No medal hanging from it. No hardware above, no bar, eyelet, hook, metal brooch, seal, badge, shield, star, icon, anchor or graphic emblem. Unmistakable flat grosgrain medal ribbon, gentle vertical crease, lit from upper left, dark selvedge and a few yarn fibres at the cut edge. Keep silhouette and stripes clear even when tiny. Single straight ribbon only, isolated with transparent margins on all sides. No visible card, table, scene, text, icons, numerals, checkerboard or cast shadow outside the ribbon. Historic military archive material palette. Design: Chalk ivory unbleached linen. One plain graphite woven line near a single edge. Plain simple unadorned lower field.",
+      "size": [
+        96,
+        226
+      ],
+      "source_crop": [
+        83,
+        22,
+        711,
+        1973
+      ],
+      "sha256": "54304f814429e305b09deb5e63d39f495d722a25daf8e5acb006bc557963483a"
+    },
+    "ribbon-green.webp": {
+      "source": "exec-4747e5fd-e2bb-48b2-8add-79350f7e8984.png",
+      "prompt": "One small textile game asset, front-on orthographic macro photograph on genuine transparent background. A narrow VERTICAL hanging rectangular woven naval service ribbon, height TWO AND A HALF times its width, edges nearly parallel and only very slightly bowed. This is a short strip of supple ribbed cloth, folded over the straight upper edge of an INVISIBLE card, flush horizontal top, a short dark rolled-over cloth lip across the top shows how it hangs. Gravity pulls it straight down. A shallow fishtail V notch cut into the bottom of the cloth. No medal hanging from it. No hardware above, no bar, eyelet, hook, metal brooch, seal, badge, shield, star, icon, anchor or graphic emblem. Unmistakable flat grosgrain medal ribbon, gentle vertical crease, lit from upper left, dark selvedge and a few yarn fibres at the cut edge. Keep silhouette and stripes clear even when tiny. Single straight ribbon only, isolated with transparent margins on all sides. No visible card, table, scene, text, icons, numerals, checkerboard or cast shadow outside the ribbon. Historic military archive material palette. Design: Moss green cloth with a SINGLE broad pale sage vertical stripe slightly left of center. Plain unadorned lower field.",
+      "size": [
+        96,
+        226
+      ],
+      "source_crop": [
+        98,
+        75,
+        697,
+        1953
+      ],
+      "sha256": "5504642b807e321756ec1b31a00dd49a402a40043df2deb8084ef4c171548641"
+    },
+    "ribbon-blue.webp": {
+      "source": "exec-972d5e82-d3d8-45e7-a82a-157ecb02a7c8.png",
+      "prompt": "One small textile game asset, front-on orthographic macro photograph on genuine transparent background. A narrow VERTICAL hanging rectangular woven naval service ribbon, height TWO AND A HALF times its width, edges nearly parallel and only very slightly bowed. This is a short strip of supple ribbed cloth, folded over the straight upper edge of an INVISIBLE card, flush horizontal top, a short dark rolled-over cloth lip across the top shows how it hangs. Gravity pulls it straight down. A shallow fishtail V notch cut into the bottom of the cloth. No medal hanging from it. No hardware above, no bar, eyelet, hook, metal brooch, seal, badge, shield, star, icon, anchor or graphic emblem. Unmistakable flat grosgrain medal ribbon, gentle vertical crease, lit from upper left, dark selvedge and a few yarn fibres at the cut edge. Keep silhouette and stripes clear even when tiny. Single straight ribbon only, isolated with transparent margins on all sides. No visible card, table, scene, text, icons, numerals, checkerboard or cast shadow outside the ribbon. Historic military archive material palette. Design: Deep Prussian blue with TWO parallel cornflower blue vertical stripes, one down each side. Strong indigo central field.",
+      "size": [
+        96,
+        226
+      ],
+      "source_crop": [
+        73,
+        51,
+        715,
+        1960
+      ],
+      "sha256": "674a03062ae4273e0482be3356360da5c027a21ecdcbb13fccf3004bfba860ed"
+    },
+    "ribbon-purple.webp": {
+      "source": "exec-79258116-4706-4cfa-971f-01a6e9757e76.png",
+      "prompt": "One small textile game asset, front-on orthographic macro photograph on genuine transparent background. A narrow VERTICAL hanging rectangular woven naval service ribbon, height TWO AND A HALF times its width, edges nearly parallel and only very slightly bowed. This is a short strip of supple ribbed cloth, folded over the straight upper edge of an INVISIBLE card, flush horizontal top, a short dark rolled-over cloth lip across the top shows how it hangs. Gravity pulls it straight down. A shallow fishtail V notch cut into the bottom of the cloth. No medal hanging from it. No hardware above, no bar, eyelet, hook, metal brooch, seal, badge, shield, star, icon, anchor or graphic emblem. Unmistakable flat grosgrain medal ribbon, gentle vertical crease, lit from upper left, dark selvedge and a few yarn fibres at the cut edge. Keep silhouette and stripes clear even when tiny. Single straight ribbon only, isolated with transparent margins on all sides. No visible card, table, scene, text, icons, numerals, checkerboard or cast shadow outside the ribbon. Historic military archive material palette. Design: Muted imperial violet grosgrain; one broad lilac V-shaped upward chevron woven across the lower third and hairline plum selvedges.",
+      "size": [
+        96,
+        226
+      ],
+      "source_crop": [
+        86,
+        57,
+        704,
+        1939
+      ],
+      "sha256": "a4ce8f3162dcb9492500cb3040ff7030a7dadb49b66f34809faeca084608f6ba"
+    },
+    "ribbon-gold.webp": {
+      "source": "exec-16a5b461-cee8-4ba7-84f7-2b5eb8df82f5.png",
+      "prompt": "One small textile game asset, front-on orthographic macro photograph on genuine transparent background. A narrow VERTICAL hanging rectangular woven naval service ribbon, height TWO AND A HALF times its width, edges nearly parallel and only very slightly bowed. This is a short strip of supple ribbed cloth, folded over the straight upper edge of an INVISIBLE card, flush horizontal top, a short dark rolled-over cloth lip across the top shows how it hangs. Gravity pulls it straight down. A shallow fishtail V notch cut into the bottom of the cloth. No medal hanging from it. No hardware above, no bar, eyelet, hook, metal brooch, seal, badge, shield, star, icon, anchor or graphic emblem. Unmistakable flat grosgrain medal ribbon, gentle vertical crease, lit from upper left, dark selvedge and a few yarn fibres at the cut edge. Keep silhouette and stripes clear even when tiny. Single straight ribbon only, isolated with transparent margins on all sides. No visible card, table, scene, text, icons, numerals, checkerboard or cast shadow outside the ribbon. Historic military archive material palette. Design: Antique golden ochre and flax jacquard, distinct pair of deep amber chevrons woven into the lower third. Restrained ivory thread along both edges.",
+      "size": [
+        96,
+        226
+      ],
+      "source_crop": [
+        81,
+        43,
+        711,
+        1958
+      ],
+      "sha256": "b3bf3b06baf908492c49f2e28223cc5090a56478c50d08d0ec4221f118ada7c1"
+    },
+    "ribbon-red.webp": {
+      "source": "exec-3cef4b6b-df0a-449c-ac11-999be31fd155.png",
+      "prompt": "One small textile game asset, front-on orthographic macro photograph on genuine transparent background. A narrow VERTICAL hanging rectangular woven naval service ribbon, height TWO AND A HALF times its width, edges nearly parallel and only very slightly bowed. This is a short strip of supple ribbed cloth, folded over the straight upper edge of an INVISIBLE card, flush horizontal top, a short dark rolled-over cloth lip across the top shows how it hangs. Gravity pulls it straight down. A shallow fishtail V notch cut into the bottom of the cloth. No medal hanging from it. No hardware above, no bar, eyelet, hook, metal brooch, seal, badge, shield, star, icon, anchor or graphic emblem. Unmistakable flat grosgrain medal ribbon, gentle vertical crease, lit from upper left, dark selvedge and a few yarn fibres at the cut edge. Keep silhouette and stripes clear even when tiny. Single straight ribbon only, isolated with transparent margins on all sides. No visible card, table, scene, text, icons, numerals, checkerboard or cast shadow outside the ribbon. Historic military archive material palette. Design: Oxblood red cloth. Broad dark burgundy center stripe, three thin warm gold chevron bars woven near the lower third, light red silk along the edges.",
+      "size": [
+        96,
+        226
+      ],
+      "source_crop": [
+        79,
+        14,
+        711,
+        1978
+      ],
+      "sha256": "fc40d723f193bcc6bc147bb347fbaabe7a91a8d48ec4a5891d52b0775a33b0bf"
+    }
+  }
+}

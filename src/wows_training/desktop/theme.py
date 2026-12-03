@@ -3,6 +3,13 @@ from string import Template
 
 from . import academy_palette as palette
 
+READOUT_STYLE = Template("""
+QToolTip {
+    background:$READOUT_SURFACE; color:$INK; border:1px solid $READOUT_BORDER;
+    border-radius:${READOUT_RADIUS}px; padding:7px 9px;
+}
+""").substitute(vars(palette))
+
 REPLAY_BASE_STYLE = """
 QWidget { background: transparent; color: #E4E6E6; font-family: 'Microsoft YaHei UI'; font-size: 13px; }
 QMainWindow { background: #101725; }
@@ -74,8 +81,7 @@ QScrollBar:horizontal { background: #142330; height: 9px; }
 QScrollBar::handle:horizontal { background: #526E7E; border-radius: 2px; min-width: 24px; }
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
 QStatusBar { color: #9DB0BB; background: #0D1B28; border-top: 1px solid #344A59; }
-QToolTip { background: #233D4B; color: #F0E9D5; border: 1px solid #B3A06F; padding: 6px; }
-"""
+""" + READOUT_STYLE
 
 
 BASE_STYLE = Template("""
@@ -83,7 +89,6 @@ QWidget { background:transparent; color:$INK; font-family:'Microsoft YaHei UI'; 
 QMainWindow { background:$CANVAS; }
 QStackedWidget, QScrollArea, QScrollArea > QWidget > QWidget { background:transparent; }
 QDialog, QMessageBox { background:$CANVAS; color:$INK; }
-QToolTip { background:$NIGHT; color:$PAPER; border:1px solid #5284AF; padding:6px 9px; }
 QLabel { background:transparent; }
 QFrame#sidebar { background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #10192B,stop:0.55 $NIGHT,stop:1 #182B45); border-right:1px solid #354D6C; }
 QFrame#sidebar QLabel { color:#D9E9FA; }
@@ -201,13 +206,48 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width:0; }
 QFrame#sidebar QScrollBar { background:#152338; }
 QFrame#sidebar QScrollBar::handle { background:#456078; }
 QStatusBar { background:#1F2023; color:#F3F4F6; border-top:1px solid #41434A; }
-""").substitute(vars(palette))
+""").substitute(vars(palette)) + READOUT_STYLE
 
 
 def build_style(asset_root=None):
     from .native_ui_assets import NativeUiAssets,default_native_ui_assets
     assets=NativeUiAssets(asset_root) if asset_root is not None else default_native_ui_assets()
     return BASE_STYLE+'\n'+assets.stylesheet()
+
+
+def chart_material_style():
+    from .ui_materials import material_uri
+    metal = material_uri('brushed-nickel')
+    header_surface = f'background-image:url({metal});' if metal else ''
+    return """
+QHeaderView::section {
+    color:#183D4E; background-color:#D8E8ED; border-right:1px solid #B9CFD6;
+    border-bottom:2px solid #889F9A; HEADER_SURFACE
+}
+QHeaderView::section:hover { color:#114B5B; border-bottom-color:#A4773D; }
+QTableCornerButton::section { background:#D8E8ED; border-color:#BACED1; }
+QTableView::item:selected { background:#D6EBF0; color:#114457; border-bottom-color:#8BAEB1; }
+QTableView::item:hover:!selected { background:#EDF6F6; }
+QListView::item:selected, QTreeView::item:selected {
+    background:#D9EDF0; color:#154656; border-left-color:#458393;
+}
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QTextEdit:focus, QTextBrowser:focus,
+QSpinBox:focus, QDoubleSpinBox:focus { border-color:#866B41; }
+""".replace('HEADER_SURFACE', header_surface)
+
+
+def harbor_finish(fonts):
+    return chart_material_style() + f"""
+QLabel#title {{ font-family:"Microsoft YaHei UI"; font-size:24px; font-weight:650; color:#153D4E; }}
+QLabel#sectionTitle {{ font-family:"Microsoft YaHei UI"; font-weight:650; color:#23576B; }}
+QLabel#metric {{ font-family:"{fonts['tech']}"; font-weight:650; color:#166173; }}
+QLabel#notice {{ background:#E5F2F1; color:#1F4959; border-left-color:#478393; }}
+QGroupBox {{ border-color:#B4CED3; }}
+QGroupBox::title {{ color:#466C75; }}
+QStatusBar {{
+    color:#DDEDF0; background:#142C3A; border-top:1px solid #56747D;
+}}
+"""
 
 
 REPLAY_CHROME_STYLE = """
@@ -262,7 +302,7 @@ def apply_native_controls(widget):
     # The main window supplies the common typography and client-size preference.
     # Only material/state assets and local surfaces are scoped here; the loaded
     # tactical canvas is still painted entirely by its original renderer.
-    widget.setStyleSheet(default_native_ui_assets().stylesheet()+'\n'+REPLAY_CHROME_STYLE)
+    widget.setStyleSheet(default_native_ui_assets().stylesheet()+'\n'+REPLAY_CHROME_STYLE+chart_material_style())
 
 
 STYLE=build_style()

@@ -1,0 +1,129 @@
+#harborWater { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.surface { overflow:hidden; pointer-events:none; }
+.seabed-print {
+  position:absolute; top:50%; left:50%; width:min(100%,700px); aspect-ratio:1;
+  transform:translate(-50%,-50%); background-size:100% 100%;
+  background-image:var(--base-map-print,none);
+  opacity:.24; filter:grayscale(.8) contrast(1.3); mix-blend-mode:luminosity;
+  mask-image:radial-gradient(ellipse at center,#000 28%,#000b 53%,transparent 75%);
+}
+.seabed-print[data-map=""] { visibility:hidden; }
+.seabed-print::after {
+  content:""; position:absolute; width:20%; aspect-ratio:1; left:var(--site-u); top:var(--site-v);
+  border:1px dashed #dff7df; border-radius:50%; transform:translate(-50%,-50%);
+  box-shadow:0 0 0 12px #c7f1e21c,inset 0 0 0 4px #d3fdff28;
+  transition:top .7s,left .7s;
+}
+.sea-current { position:absolute; inset:-30%; pointer-events:none;
+  background:repeating-radial-gradient(ellipse at 25% 142%,transparent 0 49px,#badcdb0f 50px,transparent 52px 70px);
+  animation:table-tides 16s ease-in-out infinite alternate;
+}
+@keyframes table-tides { from {transform:translate(-12px,8px) rotate(-1.5deg);} to {transform:translate(12px,-8px) rotate(1deg);} }
+#battle[data-watch="ours"] .friendly::before, #battle[data-watch="theirs"] .enemy::before {
+  border-bottom:2px solid var(--side); box-shadow:inset 5px 0 var(--side),inset 0 -7px 16px -11px var(--side);
+}
+#battle[data-watch="ours"] .row-ally .slot.empty,#battle[data-watch="theirs"] .row-enemy .slot.empty {
+  border-bottom-color:#d0dcd36b;
+}
+#battle[data-phase="reaction"] .action-box { border-color:#c6abde; }
+#battle[data-handoff="turn"] .surface::after {
+  --course:1; --wash:106,226,208;
+  content:""; position:absolute; left:0; right:0; top:50%; height:50%;
+  pointer-events:none; transform-origin:center top;
+  background:linear-gradient(to bottom,transparent,rgba(var(--wash),.05) 52%,rgba(var(--wash),.21) 97%,rgba(var(--wash),.55));
+  animation:watch-crossing .76s cubic-bezier(.24,.6,.28,1) both;
+}
+#battle[data-handoff="turn"][data-watch="theirs"] .surface::after { --course:-1; --wash:241,160,144; }
+@keyframes watch-crossing {
+  0% { transform:scaleY(0);opacity:0; }
+  25% { opacity:1; }
+  85% { transform:scaleY(var(--course));opacity:.85; }
+  100% { transform:scaleY(var(--course));opacity:0; }
+}
+#battle[data-handoff="reaction"] .command-rail { animation: alert-frame .75s ease-out; }
+@keyframes alert-frame { 0%,100%{outline:0 solid transparent;} 30%{outline:2px solid #d6b8ebb0;} }
+#watchChange {
+  --watch-ink:#173d4b; --watch-metal:#7ce5d3; --sail:#e6f4d8;
+  height:77px; position:absolute; top:239px; left:50%; width:min(66%,660px); transform:translateX(-50%);
+  pointer-events:none; z-index:8; display:grid; place-items:center;
+}
+#watchChange[data-side="theirs"] { --watch-ink:#502c39; --watch-metal:#f5a997; --sail:#fff1cf; }
+#watchChange[data-phase="reaction"] { --watch-ink:#3a3047; --watch-metal:#d2b2ec; --sail:#fff0d0; }
+.relay-streak { position:absolute; inset:20% 0; border-block:1px solid var(--watch-metal);
+  background:linear-gradient(105deg,transparent 3%,var(--watch-ink) 32% 68%,transparent 96%);
+  mask-image:linear-gradient(90deg,transparent,#000 21% 79%,transparent);
+}
+.relay-ribbon {
+  min-width:330px; display:flex; align-items:center; justify-content:center; gap:16px;
+  padding:5px 28px; height:61px; box-sizing:border-box; isolation:isolate; color:var(--sail);
+  clip-path:polygon(0 20%,5% 0,92% 0,100% 50%,92% 100%,5% 100%,0 80%,3% 50%);
+  border-block:2px solid var(--watch-metal); background:
+    repeating-linear-gradient(123deg,transparent 0 10px,#ffffff09 10px 11px),
+    linear-gradient(110deg,var(--watch-ink),#102c39 65%,var(--watch-ink));
+}
+.relay-ribbon small { display:block; color:var(--watch-metal); font:600 11px/1.3 var(--duel-body); letter-spacing:.08em; }
+.relay-ribbon strong { display:block; font:400 30px/1.05 var(--duel-brush); letter-spacing:.06em; }
+.relay-ribbon em { color:var(--sail); border-inline-start:1px solid var(--watch-metal); padding-left:12px;
+  font:600 14px var(--duel-data); }
+.relay-seal { width:30px; height:32px; background:var(--watch-metal);
+  clip-path:polygon(0 0,95% 8%,64% 30%,95% 40%,12% 49%,12% 100%,0 100%); }
+#battle[data-handoff] .relay-streak { animation: pass-stream 1.1s ease-out both; }
+#battle[data-handoff] .relay-ribbon { animation: signal-furl 1.1s cubic-bezier(.2,.7,.3,1) both; }
+#battle[data-handoff][data-watch="theirs"] .relay-ribbon { animation-name:signal-furl-enemy; }
+#battle[data-handoff][data-watch="ours"] .friendly .crest,
+#battle[data-handoff][data-watch="theirs"] .enemy .crest { animation: raise-pennant .58s ease-out; }
+#battle[data-handoff="turn"][data-watch="ours"] .friendly .crystals i.lit,
+#battle[data-handoff="turn"][data-watch="theirs"] .enemy .crystals i.lit { animation: command-charge .64s ease-out both; }
+.crystals i:nth-child(2n) { animation-delay:.07s!important; }
+.crystals i:nth-child(3n) { animation-delay:.14s!important; }
+.watch-tally { position:absolute; inset:auto 2px 0; pointer-events:none; color:#1a3c45; background:#f9e9bb;
+  border-block:1px solid #a78a4b; font:600 11px/1.8 var(--duel-data); animation: pass-stream 1.1s ease-out both; }
+@keyframes pass-stream { 0%{opacity:0;scale:.07 1} 22%,70%{opacity:1;scale:1} 100%{opacity:0;scale:1.08 1} }
+@keyframes signal-furl { 0%{opacity:0;translate:-105px 5px;scale:.65 .88} 24%,74%{opacity:1;translate:0;scale:1} 100%{opacity:0;translate:38px -6px;scale:.96} }
+@keyframes signal-furl-enemy { 0%{opacity:0;translate:105px -5px;scale:.65 .88} 24%,74%{opacity:1;translate:0;scale:1} 100%{opacity:0;translate:-38px 6px;scale:.96} }
+@keyframes raise-pennant { from {opacity:.35;transform:translateY(9px);} to {opacity:1;transform:none;} }
+@keyframes command-charge { 0%{opacity:.32;transform:scale(.70);} 55%{filter:brightness(1.5);transform:scale(1.15);} 100%{opacity:1;transform:none;} }
+#world.quiet .sea-current { animation:none; }
+#world.quiet #watchChange, #world.quiet #harborWater { display:none; }
+@media(prefers-reduced-motion:reduce) {
+  #harborWater,#watchChange { display:none; } .sea-current,.watch-tally { animation:none; } .seabed-print::after {transition:none;}
+}
+
+/* Course plotting shares the board's chart ink and the dispatch folio stock. */
+.chart-contact {position:absolute;z-index:4;pointer-events:none}
+.chart-contact img {position:absolute;width:12px;height:19px;object-fit:contain;transform:translate(-50%,-50%) rotate(var(--chart-heading));
+  filter:sepia(1) saturate(5) hue-rotate(82deg) drop-shadow(0 1px 1px #142a2b)}
+.chart-hud .chart-contact img {width:7px;height:10px}
+.chart-contact.spotted img {filter:sepia(1) saturate(8) hue-rotate(316deg) drop-shadow(0 1px 1px #25191b)}
+.chart-contact.last_seen img {filter:brightness(0) invert(1) drop-shadow(0 1px 1px #152b30)}
+.chart-contact .contact-label {position:absolute;padding:1px 4px;white-space:nowrap;border-radius:2px;
+  color:#c1ffe5;background:#143d38e8;font:650 11px/1.35 var(--duel-body);max-width:135px;overflow:hidden;text-overflow:ellipsis}
+.chart-contact.spotted .contact-label {color:#ffcfbc;background:#4a271feb}
+.chart-contact.last_seen .contact-label {color:#fff;border:1px solid #f0f3ef;background:#293b40ce}
+.contact-key {display:flex;flex-wrap:wrap;gap:5px 10px;margin:4px 0;color:#35483e;font:650 12px var(--duel-body)}
+.contact-key i {width:9px;height:9px;display:inline-block;margin-right:3px;background:#238c6b}
+.contact-key .spotted {background:#a44837}
+.contact-key .last_seen {background:#435659;border:2px solid #f9f7eb;outline:1px solid #435659}
+.chart-study {margin:7px 0;padding:7px 10px;border-left:3px solid #a87831;background:#d4c49a55;color:#263e33}
+.chart-spread > div:first-child {min-width:0;width:100%}
+.map-node[data-view-sector] {cursor:pointer}
+.map-node[data-view-sector]:focus-visible {outline:2px solid #ffdfa1;outline-offset:2px}
+.chart-waves {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.chart-waves line {stroke:#bdebd7;stroke-width:.35;stroke-dasharray:1 .7}
+.chart-waves circle {stroke:#233c3b;stroke-width:.2;fill:#d7f7db}
+.chart-waves .incoming {fill:#f9ac74}
+.chart-sector-note {line-height:1.55;color:#324239}
+.dispatch-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.dispatch-tabs button,.chart-sites [data-chart-dispatch] {border:1px solid #a59168;border-radius:3px;background:#e0c89b;color:#233a3a;cursor:pointer;font-weight:700;padding:3px 5px}
+.dispatch-tabs small {font-weight:400}
+.dispatch-tabs [aria-pressed=true] {background:#335e55;color:#fff6df}
+.contest-list [data-contest-ship] {display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left}
+.contest-list [data-contest-ship] small {white-space:nowrap}
+.chart-sites [data-chart-dispatch] {padding:2px 6px;justify-self:end}
+.chart-sites li:has([data-chart-dispatch]) {grid-template-columns:auto 1fr auto auto auto}
+.chart-routes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chart-routes h3 {color:#27453f;font-size:14px;margin:6px 0}
+.chart-routes ul {list-style:none;margin:0;padding:0}
+.chart-routes.objective-forecasts {grid-template-columns:1fr}
+.chart-routes li {display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px;padding:3px 0;border-top:1px dotted #b6aa91;font-size:12px}
+.map-plate .chart-course {position:absolute;z-index:2;transform-origin:0 50%;height:0;border-top:1.5px dashed #a1ebbb;pointer-events:none}

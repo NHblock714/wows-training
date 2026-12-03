@@ -1,0 +1,60 @@
+{
+  "generator": "ImageGen",
+  "assets": {
+    "battle_xp.webp": {
+      "source": "exec-c0f9e6ae-0b38-4c2e-9e5a-afb56dbea76d.png",
+      "prompt": "Original collectible naval game illustration, horizontal 3:2 full-bleed, visibly material archival color engraving and precise hand-painted optical light. Single clearly legible narrative around the central 55% that reads at 135 x 75. No text or lettering, no pipes with readable readings, no symbols from real organizations, no rendered card, no finished border, no identifiable vehicle design. A just discharged naval signal rocket in upper left reflected in oily blue water, and an opened brass-clasp operations ledger in foreground releasing exactly two broad pale archive slips amid amber dawn, decisive earned reward after an attack. Any documentation surfaces are blank.",
+      "sha256": "a313b980a7f9dd16fca7b530caece7b0aa0281faf191ef632aaa506480242a9e"
+    },
+    "ship_battles.webp": {
+      "source": "exec-3926e559-06b6-4aad-80cd-f4f5d17299dc.png",
+      "prompt": "Single wide horizontal 3:2 full bleed original navy collectible illustration in textured archival color lithograph. It is a nautical still life, with one small unmarked working brass watch lamp and coiled thick rope on a close plain deck plank above choppy night ocean, a narrow strong steady light beam, atmosphere of lone constant vigils. Gold light on rope fibres, indigo and bronze. Strong central shape clearly visible at card thumbnail size. Draw only physical objects and literal seascape. There is absolutely no title, caption, plaque, signage, poster layout, logos, letters, numbers, or any writing anywhere. No life size ship, armor details or card border.",
+      "sha256": "096cde86295febee5aaefb57d3c08a05ad0f9dc81f7a34215e0c01633b818194"
+    },
+    "solo_warrior.webp": {
+      "source": "exec-ab32059c-5a39-4e7d-800d-20aa53b774cb.png",
+      "prompt": "Original collectible naval game illustration, horizontal 3:2 full-bleed, visibly material archival color engraving and precise hand-painted optical light. Single clearly legible narrative around the central 55% that reads at 135 x 75. No text or lettering, no pipes with readable readings, no symbols from real organizations, no rendered card, no finished border, no identifiable vehicle design. One intense flare burning in the center of a fleet plotting table, cold blue bearings and a semicircle of distant dark hostile lights surround it. A lone close amber streak darts through the gap toward the opposition, high tension spotlight, blockade breakthrough with no identifiable hull shape.",
+      "sha256": "5859a9bbaca9427ff84ea07c47e1b85388c1f141904f0eaeaaaf5e5207ff4645"
+    },
+    "historical_detonation.webp": {
+      "source": "exec-b23c5ce1-c949-4341-b099-856dbdeb3866.png",
+      "prompt": "Original collectible naval game illustration, horizontal 3:2 full-bleed, visibly material archival color engraving and precise hand-painted optical light. Single clearly legible narrative around the central 55% that reads at 135 x 75. No text or lettering, no pipes with readable readings, no symbols from real organizations, no rendered card, no finished border, no identifiable vehicle design. Close navy salvage operation after a distant magazine flash. A wave-soaked office drawer opens in foreground to reveal two blank reinforced dispatch envelopes lit by the bright orange destruction glow; scrap floats in navy water beyond. Theme: fallen ally and newly drawn reinforcements. No people or identifiable vessel.",
+      "sha256": "9346af871d5da0755f15293b6664a2d89607a0aa4cdfc3a7ad540910d0825c2a"
+    },
+    "ship_avg_200k.webp": {
+      "source": "exec-7cd8a63a-747e-4810-9dee-be389ec31153.png",
+      "prompt": "Original collectible naval game illustration, horizontal 3:2 full-bleed, visibly material archival color engraving and precise hand-painted optical light. Single clearly legible narrative around the central 55% that reads at 135 x 75. No text or lettering, no pipes with readable readings, no symbols from real organizations, no rendered card, no finished border, no identifiable vehicle design. Naval rangefinder eyepiece with three almost parallel white-gold optical rays aligning into one strong orange point in rain and sea mist, precision amplification of firepower in a slate-brass mechanical scene, no legible directions or illustrated guns.",
+      "sha256": "fddbb4d8c6d1bb944ed97b776fa6509a55a9e76b96ab428d8fc2d70c7d44cba3"
+    },
+    "richthofen_12000.webp": {
+      "source": "exec-244a87a1-053d-4623-ab6e-8e00dcb20b5a.png",
+      "prompt": "Original collectible naval game illustration, horizontal 3:2 full-bleed, visibly material archival color engraving and precise hand-painted optical light. Single clearly legible narrative around the central 55% that reads at 135 x 75. No text or lettering, no pipes with readable readings, no symbols from real organizations, no rendered card, no finished border, no identifiable vehicle design. Dramatic foamy explosion viewed from high in a cloud break on dark ocean, single close bomb silhouette and yellow contrail cutting down into bright cyan water, diagonal line and warm rim-lit cloud. Emphasize overhead aviation attack with no bomber model present.",
+      "sha256": "eff179c4885a9691ed2a0eb735feb645a081a47fc6ab8463e5853ba0cf9ddb2d"
+    },
+    "numbers_top10.webp": {
+      "source": "exec-e3be9bff-15ac-4f6e-9e68-0f802f6ae080.png",
+      "prompt": "Original collectible naval game illustration, horizontal 3:2 full-bleed, visibly material archival color engraving and precise hand-painted optical light. Single clearly legible narrative around the central 55% that reads at 135 x 75. No text or lettering, no pipes with readable readings, no symbols from real organizations, no rendered card, no finished border, no identifiable vehicle design. Amber red and burgundy war room: two strong lit brass pins form flanks on a dark strategic ocean map, a third larger point at the front receives three red-gold streams that converge as a deliberate broad signal. Enhanced power from a complete formation. Directional lights and no labels, no real vehicles.",
+      "sha256": "f5e1edd90b5832a2540312b922c5109edd1ecf03807a8cb57b388c574168b13f"
+    },
+    "alabama_vl.webp": {
+      "source": "exec-25ef4598-af9a-43f1-8a84-257d1e73009d.png",
+      "prompt": "Original collectible naval game illustration, horizontal 3:2 full-bleed, visibly material archival color engraving and precise hand-painted optical light. Single clearly legible narrative around the central 55% that reads at 135 x 75. No text or lettering, no pipes with readable readings, no symbols from real organizations, no rendered card, no finished border, no identifiable vehicle design. A gloved archivist unclips a single large graphite equipment folder set among a few deep teal heavy capital-ship parts photographs, bronze bell and textured wood in soft focus, portrait of community curator selecting one battleship record. No complete photographed ship or readable face, blank files.",
+      "sha256": "7240ce244273c3eb4cb0fcb4a272b1acac8263ad88595085d5b4c5b98dab5de9"
+    },
+    "essex_scouting.webp": {
+      "source": "exec-5abd1dae-6264-44a3-8f0f-56f5741a5c87.png",
+      "prompt": "Original collectible naval game illustration, horizontal 3:2 full-bleed, visibly material archival color engraving and precise hand-painted optical light. Single clearly legible narrative around the central 55% that reads at 135 x 75. No text or lettering, no pipes with readable readings, no symbols from real organizations, no rendered card, no finished border, no identifiable vehicle design. A bright blue search beam from the air cutting into a thick rolling gray-white smoke bank, narrow gold projectile spark emerges behind the cleared section. High-angle marine reconnaissance and revelation, sea green and pale silver lighting, no visible plane or ship model.",
+      "sha256": "8270d737a809e4a7b8b3de8ab95c23ddbb88c0d478db9046e8e3adc714da4f30"
+    },
+    "premium_90_pct.webp": {
+      "source": "exec-1cbf4fa7-5757-4872-aa7a-b7120e52f21c.png",
+      "prompt": "Original collectible naval game illustration, horizontal 3:2 full-bleed, visibly material archival color engraving and precise hand-painted optical light. Single clearly legible narrative around the central 55% that reads at 135 x 75. No text or lettering, no pipes with readable readings, no symbols from real organizations, no rendered card, no finished border, no identifiable vehicle design. A finely made archival record cabinet in dark warm navy with three oversized ivory-and-brass-edged asset folders lifted together by a wood-carved drawer handle. Many narrow slots continuing to the sides suggest a nearly complete rare collection. Tactile brass patina and ochre warmth. Not the highest tier red lacquer catalogue.",
+      "sha256": "6eda5711ecb1077b150a3402dd40aad6f6bf4f905838d4c3611f0d56dee34776"
+    },
+    "steel_20.webp": {
+      "source": "exec-d8257a75-bb11-4d7a-9e5a-91303e846e46.png",
+      "prompt": "Original collectible naval game illustration, horizontal 3:2 full-bleed, visibly material archival color engraving and precise hand-painted optical light. Single clearly legible narrative around the central 55% that reads at 135 x 75. No text or lettering, no pipes with readable readings, no symbols from real organizations, no rendered card, no finished border, no identifiable vehicle design. Three dark raw steel dispatch cases sliding on a wet industrial dock rail under a foundry hoist. Subtle copper welding sparks at right and mist with graphite-blue cast, form of cases very legible and marked only by blank plates. Gather steel reinforcement stock, heavy believable steel scratches.",
+      "sha256": "ab7dd3318cdf3d3e3a407e4929d8f1140da4426cf00aebe755d25476a5249eb2"
+    }
+  }
+}

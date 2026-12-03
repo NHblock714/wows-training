@@ -19,6 +19,7 @@ from wows_training.timebase import packet_to_battle_time
 from wows_training.replay_battle_state import ReplayBattleState
 from wows_training.replay_grid import GRID_ROWS
 from wows_training.map_terrain import terrain_available
+from .instruction_label import InstructionLabel
 from .combat_layers import CombatLegend, draw_ship_symbol, health_fraction, quality_allowed, ship_kind, spotting_indicator
 from .minimap_assets import MinimapAssets,default_assets,RELATION_COLORS,AMMO_COLORS
 from . import academy_palette as tone
@@ -966,11 +967,12 @@ class ReplayPanel(QWidget):
         self.layer_checks['estimates'].setToolTip('虚线：按已记录起终点估算')
         self.layer_checks['terrain'].setToolTip('与原生底图配准的 WoWSP 地形模型。相对高程由青蓝色过渡至浅金色。')
         layer_layout.addLayout(layer_grid)
-        self.layer_notice = QLabel()
+        self.layer_notice = InstructionLabel(terms=('更新本局', '战斗图层未解析', '尚未校准'))
         self.layer_notice.setObjectName('replayLayerNotice')
         self.layer_notice.setWordWrap(True)
         layer_layout.addWidget(self.layer_notice)
-        note = QLabel('单视角：友方绿、敌方红、录制者金。\n双边合并：队伍 0 绿、队伍 1 红。\n灰色空心为历史观测位置。\n血条只显示已知值；空白不表示满血。\nAP 白 / HE 黄 / CS(SAP) 红；弹种未知为灰。')
+        note = InstructionLabel('单视角：友方绿、敌方红、录制者金。\n双边合并：队伍 0 绿、队伍 1 红。\n灰色空心为历史观测位置。\n血条只显示已知值；空白不表示满血。\nAP 白 / HE 黄 / CS(SAP) 红；弹种未知为灰。',
+                                terms=('单视角', '双边合并', '历史观测位置', '已知值', '弹种未知'))
         note.setWordWrap(True)
         layer_layout.addWidget(note)
         layer_layout.addStretch()

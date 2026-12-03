@@ -21,6 +21,17 @@ def _release(**changes):
 
 
 class UpdateTests(unittest.TestCase):
+    def test_040_supersedes_the_four_previously_published_034_releases(self):
+        def latest(version):
+            installer=ReleaseInstaller(version,_INSTALLER.size,_INSTALLER.sha256)
+            release=_release(tag_name='v'+version,assets=[dict(name=installer.name,size=installer.size,state='uploaded',
+                             digest='sha256:'+installer.sha256,browser_download_url=installer.url)])
+            return lambda *_:BytesIO(json.dumps(release).encode())
+        for old in ('0.34.0','0.34.1','0.34.2','0.34.3'):
+            self.assertIsNone(find_update('0.40.0',open_url=latest(old)))
+            self.assertEqual(find_update(old,open_url=latest('0.40.0')).version,'0.40.0')
+        self.assertEqual(find_update('0.40.0',open_url=latest('0.40.1')).version,'0.40.1')
+
     def test_update_requires_a_newer_stable_release_and_matching_asset(self):
         def open_url(url, **kwargs):
             self.assertEqual(url, LATEST_URL)

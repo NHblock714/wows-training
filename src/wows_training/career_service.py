@@ -9,13 +9,14 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sqlite3
 import sys
 import time
 from urllib.request import Request,build_opener
 
-from .career_catalog import enrich_ship_catalog
 from .career_rating import metrics,project_ships,summarize_ships,number,mechanical_means
 from .credential_store import SecretStore, SecretStoreError
+from .duel_card_rating import project_duel_cards
 from .numbers_leaderboard_feed import account_rankings, feed_url, fetch_numbers_feed
 from .public_stats import PublicStatsClient,REGIONS,ACCOUNT_MODES,MODES,_account_created_at,_positive_id,_NoRedirect
 from .workbench_store import WorkbenchStore
@@ -136,7 +137,7 @@ class CareerService:
         self.legacy_references['legacy_only']=True
         self.reference_transport=reference_transport or _fetch_expected
         self.numbers_transport=numbers_transport or fetch_numbers_feed
-        self.catalog=enrich_ship_catalog(bundle.ship_catalog()) if bundle is not None else {}
+        self.catalog=bundle.ship_catalog() if bundle is not None else {}
         self._reference_id=None;self._encyclopedia_id=None
         self._reload_reference()
 
@@ -204,10 +205,10 @@ class CareerService:
         self.save_settings(self.settings()['enabled'],found[0])
         return {'status':'imported','credential_present':True}
 
-    def _client(self,cancel=None):
+    def _client(self,cancel=None,*,timeout=8):
         enabled = self._query_enabled()
         key = self._application_id() if enabled else None
-        return PublicStatsClient(key,enabled=enabled,max_results=1000,transport=self.transport,cancel=cancel)
+        return PublicStatsClient(key,enabled=enabled,timeout=timeout,max_results=1000,transport=self.transport,cancel=cancel)
 
     def search(self,region,nickname,cancel=None):return self._client(cancel).search(region,nickname)
     def search_clans(self,region,query,cancel=None):return self._client(cancel).search_clans(region,query)
@@ -279,6 +280,20 @@ class CareerService:
         rows=[r for r in rows if r['payload'].get('schema_version')==1]
         return sorted(rows,key=lambda r:(r['payload'].get('source_type')=='official_query',r['payload'].get('source_updated_at') or 0 if r['payload'].get('source_type')=='legacy_cache' else 0,r['created_at'],r['id']),reverse=True)
 
+    def _last_numbers_rankings(self, region, account_id):
+        """Reuse one observed board across a transient fetch failure for a public account."""
+        for record in self._records(region, account_id):
+            payload = record['payload']
+            status = payload.get('account_status')
+            if status in ('private', 'not_found'):
+                break
+            board = payload.get('numbers_rankings')
+            if (status == 'ok' and payload.get('numbers_rankings_status') in ('ok', 'cached')
+                    and isinstance(board, dict) and board.get('source') == 'wows-numbers'
+                    and board.get('region') == region and board.get('account_id') == account_id):
+                return board
+        return None
+
     def _save(self,payload):
         fingerprint=payload.get('import_fingerprint')
         if fingerprint:
@@ -287,12 +302,69 @@ class CareerService:
         if payload.get('account_status')=='ok':payload=dict(payload,rating_references=self._snapshot_references(payload))
         return self.store.save_run('career_snapshot',(payload.get('nickname') or payload['account_id'])+' · '+payload['region'],payload)
 
+    @staticmethod
+    def _request_clan(client, region, account_id, cancel):
+        result = client.account_clan(region, account_id)
+        _cancel(cancel)
+        return dict(result.get('data') or {}, status=result['status'])
+
+    def _snapshot_clan(self, record):
+        membership = record['payload'].get('account_clan') or {}
+        if membership.get('status') in ('ok', 'cached', 'no_clan'):
+            return membership
+        try:
+            with self.store._connection() as db:
+                cached = db.execute('SELECT membership_json FROM career_snapshot_clans WHERE snapshot_id=?',
+                                    (record['id'],)).fetchone()
+        except (sqlite3.Error, OSError):
+            return membership
+        return json.loads(cached['membership_json']) if cached else membership
+
+    @staticmethod
+    def _clan_profile_fields(membership):
+        status = membership.get('status', 'not_fetched')
+        return {
+            'clan_status': status,
+            'clan_tag': membership.get('tag') if status in ('ok', 'cached') else None,
+            'clan_name': membership.get('name') if status in ('ok', 'cached') else None,
+        }
+
+    def load_clan_for_profile(self, profile, cancel=None):
+        """Enrich a selected cached public profile without refreshing its analysis."""
+        snapshot_id = profile.get('snapshot_id')
+        if not snapshot_id or not self._query_enabled():
+            return profile
+        _cancel(cancel)
+        try:
+            region, account_id = _identity(profile.get('region'), profile.get('account_id'))
+            record = self.store.get_run(snapshot_id)
+        except (KeyError, ValueError):
+            return profile
+        value = record['payload']
+        if (record['kind'] != 'career_snapshot' or value.get('schema_version') != 1
+                or value.get('account_status') != 'ok'
+                or (value.get('region'), value.get('account_id')) != (region, account_id)):
+            return profile
+        membership = self._snapshot_clan(record)
+        if membership.get('status') in ('ok', 'cached', 'no_clan'):
+            return dict(profile, **self._clan_profile_fields(membership))
+        membership = self._request_clan(self._client(cancel), region, account_id, cancel)
+        if membership['status'] in ('ok', 'no_clan'):
+            try:
+                with self.store._connection() as db:
+                    db.execute("""INSERT OR IGNORE INTO career_snapshot_clans(snapshot_id,membership_json)
+                        SELECT id,? FROM runs WHERE id=?""",
+                        (json.dumps(membership, ensure_ascii=False), snapshot_id))
+            except (sqlite3.Error, OSError):
+                pass
+        return dict(profile, **self._clan_profile_fields(membership))
+
     def refresh(self,region,account_id,mode='pvp',cancel=None,progress=None,*,include_achievements=False,
-                include_all_fleets=False,record_failures=True,include_numbers_rankings=False):
+                include_all_fleets=False,record_failures=True,include_numbers_rankings=False,include_clan=False):
         self._reload_reference()
         region,account_id=_identity(region,account_id)
         if mode not in ACCOUNT_MODES:raise ValueError('不支持该战斗模式')
-        _cancel(cancel);client=self._client(cancel)
+        _cancel(cancel);client=self._client(cancel,timeout=20)
         if progress:progress('读取公开账号与模式战绩…')
         account=client.account_modes(region,account_id,MODE_ORDER);_cancel(cancel)
         source_type='official_query';state=account['status'];data=account.get('data') or {};modes={}
@@ -333,6 +405,21 @@ class CareerService:
             'source':account.get('source'),'created_at_utc':utc()}
         if not record_failures and state in ('error', 'not_fetched'):
             return self._empty(region,account_id,mode,status=state,reason=account.get('reason'))
+        if state == 'ok':
+            membership = {}
+            if include_clan:
+                if progress:progress('读取公开公会信息…')
+                membership = self._request_clan(client, region, account_id, cancel)
+            if membership.get('status') in (None, 'error', 'not_fetched'):
+                previous = next(iter(self._records(region, account_id)), None)
+                if previous and previous['payload'].get('account_status') == 'ok':
+                    cached = self._snapshot_clan(previous)
+                    if cached.get('status') in ('ok', 'cached'):
+                        membership = dict(cached, status='cached')
+                    elif not include_clan and cached.get('status') == 'no_clan':
+                        membership = cached
+            if membership:
+                payload['account_clan'] = membership
         if include_achievements and state == 'ok' and mode == 'pvp':
             if progress:progress('读取公开战斗成就…')
             result=client.achievements(region,account_id)
@@ -355,11 +442,10 @@ class CareerService:
                     payload['numbers_rankings'] = ranking
                     payload['numbers_rankings_status'] = 'ok'
                 _cancel(cancel)
-            else:
-                # Refreshes elsewhere can write a newer WG snapshot without requesting the leaderboard.
-                previous = next(iter(self._records(region, account_id)), {}).get('payload', {})
-                if previous.get('account_status') == 'ok' and previous.get('numbers_rankings_status') in ('ok', 'cached'):
-                    payload['numbers_rankings'] = previous['numbers_rankings']
+            if 'numbers_rankings' not in payload:
+                board = self._last_numbers_rankings(region, account_id)
+                if board:
+                    payload['numbers_rankings'] = board
                     payload['numbers_rankings_status'] = 'cached'
         record=self._save(payload)
         return self._project(record,mode)
@@ -434,7 +520,8 @@ class CareerService:
         return {'status':status,'reason':reason,'region':region,'account_id':account_id,'nickname':account_id,'mode':mode,'modes':[],
             'metrics':{},'rating':None,'ships':[],'class_distribution':[],'tier_distribution':[],'ace_ship':None,
             'source':{},'snapshot_id':None,'timestamp':None,'time_kind':None,'is_stale':True,
-            'account_status':status,'account_created_at':None,'ships_status':'not_fetched'}
+            'account_status':status,'account_created_at':None,'ships_status':'not_fetched',
+            'clan_status':'not_fetched','clan_tag':None,'clan_name':None}
 
     def _project(self,record,mode):
         value=record['payload'];result=self._empty(value['region'],value['account_id'],mode,value['account_status'],value.get('reason'))
@@ -447,6 +534,7 @@ class CareerService:
             except (TypeError,ValueError):pass
         if value['account_status']!='ok':return result
         result['account_created_at']=value.get('account_created_at')
+        result.update(self._clan_profile_fields(self._snapshot_clan(record)))
         if mode == 'pvp' and value.get('numbers_rankings_status'):
             result['numbers_rankings_status'] = value['numbers_rankings_status']
             result['numbers_rankings_observed_on'] = (value.get('numbers_rankings') or {}).get('observed_on')
@@ -465,6 +553,7 @@ class CareerService:
         try:result['ships']=project_ships(fleet.get('ships',[]),mode,refs,catalog)
         except ValueError:
             return dict(result,status='partial' if account['status']=='ok' else 'error',ships_status='error',reason='invalid_ship_data')
+        project_duel_cards(result['ships'], mode, value)
         result.update(summarize_ships(result['ships'],mode,refs))
         if account['status']=='ok' and fleet['status']=='error':result.update(status='partial',reason=fleet.get('reason') or 'ship_query_failed')
         if account['status']=='unsupported' and fleet['status'] in ('ok','no_battles'):result.update(status='partial',reason='account_summary_missing')
@@ -502,5 +591,7 @@ class CareerService:
         for row in latest.values():
             mode='pvp' if 'pvp' in row['payload'].get('mode_results',{}) or not row['payload'].get('mode_results') else next(iter(row['payload']['mode_results']))
             profile=self._project(row,mode)
-            result.append({key:profile.get(key) for key in ('region','account_id','nickname','status','modes','snapshot_id','created_at_utc','time_kind','timestamp','source_type')})
+            result.append({key:profile.get(key) for key in (
+                'region','account_id','nickname','status','account_status','ships_status',
+                'modes','snapshot_id','created_at_utc','time_kind','timestamp','source_type')})
         return sorted(result,key=lambda r:(r['nickname'],r['region'],r['account_id']))

@@ -14,10 +14,12 @@ import tempfile
 
 from PySide6.QtCore import QAbstractAnimation, QElapsedTimer, QEvent, QEasingCurve, QObject, QPoint, QPointF, QRectF, Qt, QTimer, QVariantAnimation, Signal, Slot
 from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath, QPen, QPolygonF, QRadialGradient
-from PySide6.QtWidgets import QApplication, QPushButton, QStackedWidget, QStyle, QStyleOptionButton, QTabWidget, QWidget
+from PySide6.QtWidgets import (QApplication, QCommonStyle, QPushButton, QStackedWidget, QStyle,
+                               QStyleOptionButton, QStyleOptionToolButton, QTabBar, QTabWidget, QToolButton, QWidget)
 from shiboken6 import isValid
 
 from . import academy_palette as palette
+from .button_materials import paint_button_label, paint_material_button, uses_material_button
 
 
 SETTINGS_FILE = 'ui_motion.json'
@@ -274,6 +276,9 @@ class _ButtonFeedback(_Overlay):
 
     def paint_button(self):
         button = self.parentWidget()
+        if self.controller.button_materials and not self.card and uses_material_button(button):
+            self._paint_material_button(button)
+            return
         option = QStyleOptionButton()
         button.initStyleOption(option)
         option.state &= ~(QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_Sunken |
@@ -398,6 +403,36 @@ class _ButtonFeedback(_Overlay):
             painter.setPen(QPen(QColor(palette.PINK),1.5,Qt.PenStyle.SolidLine))
             painter.drawPath(path)
         painter.end()
+
+    def _paint_material_button(self, button):
+        tool = isinstance(button, QToolButton)
+        option = QStyleOptionToolButton() if tool else QStyleOptionButton()
+        button.initStyleOption(option)
+        option.state &= ~(QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_Sunken |
+                          QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_KeyboardFocusChange)
+        animated = motion_enabled(button)
+        hover = (self.hover if animated else float(button.underMouse())) if button.isEnabled() else 0.
+        pressure = self.pressure if animated else float(button.isDown())
+        shift = -.65 * hover + 1.2 * pressure
+        box = QRectF(button.rect()).adjusted(1.3, 2., -2.0, -3.1)
+        box.translate(0, shift)
+        material = getattr(self.controller.window, 'client_preferences', {}).get('background_enabled', True)
+        with QPainter(button) as painter:
+            painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
+            path, ink = paint_material_button(painter, button, box, hover, pressure, self.selection,
+                                              self.pointer, material)
+            if animated and button.isEnabled() and self.acknowledgement < 1.:
+                flash = QColor('#FDFFED')
+                flash.setAlpha(round(32 * math.sin(math.pi*self.acknowledgement)))
+                painter.fillPath(path, flash)
+            if self.focused and button.isEnabled():
+                painter.setPen(QPen(QColor('#C76B28'), 1.4))
+                painter.setBrush(Qt.BrushStyle.NoBrush)
+                painter.drawPath(path)
+            painter.translate(0, shift)
+            if not tool:
+                option.rect = button.style().subElementRect(QStyle.SubElement.SE_PushButtonContents, option, button)
+            paint_button_label(painter, button, option, self.controller.button_label_style, ink, tool)
 
     @staticmethod
     def _paint_glass(painter, path, box, hover, active):
@@ -618,6 +653,7 @@ class _PageFeedback(_Overlay):
         self.home_transition = False
         self.animation = QVariantAnimation(self)
         self.animation.setDuration(TAB_MS if self.compact else PAGE_MS)
+        self.animation.setEasingCurve(QEasingCurve.Type.InOutSine)
         self.animation.setStartValue(0.0)
         self.animation.setEndValue(1.0)
         self.animation.valueChanged.connect(self._frame)
@@ -656,7 +692,7 @@ class _PageFeedback(_Overlay):
             # Two leaves of the outgoing heading peel away above the live page.
             for sign in (-1, 1):
                 painter.save()
-                painter.translate(origin.x()+sign*56*t, origin.y()+sign*13*t)
+                painter.translate(origin.x()+sign*22*t, origin.y()+sign*4*t)
                 seam = size.width()*.49
                 top = seam+26
                 if sign<0:
@@ -777,9 +813,11 @@ class MotionController(QObject):
     """Window-scoped feedback and a persistable reduced-motion preference."""
     enabledChanged = Signal(bool)
 
-    def __init__(self, window, settings_root=None):
+    def __init__(self, window, settings_root=None, *, button_materials=False):
         super().__init__(window)
         self.window = window
+        self.button_materials = button_materials
+        self.button_label_style = QCommonStyle() if button_materials else None
         self.settings_path = Path(settings_root) / SETTINGS_FILE if settings_root is not None else None
         self._enabled = self._load_enabled()
         self._buttons = {}
@@ -951,14 +989,24 @@ class MotionController(QObject):
             self._stopping = False
 
     def _within(self, widget):
-        return (isValid(self.window) and isValid(widget)
-                and (widget is self.window or self.window.isAncestorOf(widget)))
+        if not isValid(self.window) or not isValid(widget):
+            return False
+        if widget is self.window or self.window.isAncestorOf(widget):
+            return True
+        if self.button_materials:
+            # QWidget.isAncestorOf stops at a dialog's window boundary.
+            host = widget.window().parentWidget()
+            while host is not None:
+                if host is self.window:
+                    return True
+                host = host.parentWidget()
+        return False
 
     @staticmethod
     def _replay_control(widget):
         current = widget
         while current is not None:
-            if current.property('tacticalSurface') is True:
+            if current.property('tacticalSurface') is True or current.property('duelSurface') is True:
                 return True
             if current.objectName() == 'replayPanel':
                 return current.property('academyChrome') is not True
@@ -974,6 +1022,9 @@ class MotionController(QObject):
             return False
         if not isinstance(watched, QWidget) or not self._within(watched):
             return False
+        if kind == QEvent.Type.Show and isinstance(watched, QTabWidget):
+            for stack in watched.findChildren(QStackedWidget, options=Qt.FindChildOption.FindDirectChildrenOnly):
+                self.register_stack(stack)
         if watched is self.window and (kind in (QEvent.Type.Hide, QEvent.Type.Close)
                 or kind == QEvent.Type.WindowStateChange and self.window.isMinimized()):
             self.finish_all()
@@ -990,7 +1041,9 @@ class MotionController(QObject):
             feedback = self._stacks[watched]
             if kind in (QEvent.Type.Hide, QEvent.Type.Resize):
                 feedback.finish()
-        if not isinstance(watched, QPushButton):
+        if not isinstance(watched, QPushButton) and not (
+                self.button_materials and isinstance(watched, QToolButton) and
+                not isinstance(watched.parentWidget(), QTabBar) and uses_material_button(watched)):
             return False
         if self._replay_control(watched):
             return False

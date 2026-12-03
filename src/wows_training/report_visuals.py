@@ -6,6 +6,7 @@ import hashlib
 import re
 
 from .ai_analysis import AIError, SINGLE_BATTLE_CONTRACTS, _chart_png, digest
+from .battle_trend_evidence import TREND_KIND
 from .replay_intel import number
 from .replay_storyboard import CADENCE, STORYBOARD_KIND, TILES_PER_SHEET
 
@@ -162,11 +163,14 @@ def _caption(clock, domain, sequence):
 
 
 def _attachment(section, chart, index, encoded, raw):
+    caption = _caption(chart.clocks[index], chart.ref["clock_domain"], chart.sequence)
+    if chart.evidence.get("kind") == TREND_KIND:
+        caption = "战局走势 · " + caption + " 起"
     return {"section": section[0], "statement_index": section[1], "evidence_id": chart.identity,
             "clock_domain": chart.ref["clock_domain"], "clock": chart.clocks[index],
             "parent_sha256": chart.ref["sha256"], "sha256": hashlib.sha256(raw).hexdigest(),
             "png_base64": encoded,
-            "caption": _caption(chart.clocks[index], chart.ref["clock_domain"], chart.sequence)}
+            "caption": caption}
 
 
 def _curate(result, request, image_for):

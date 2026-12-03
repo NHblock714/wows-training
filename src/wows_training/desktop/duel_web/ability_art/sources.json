@@ -1,0 +1,100 @@
+{
+  "generator": "ImageGen",
+  "assets": {
+    "strike.webp": {
+      "source": "exec-4c58d166-ad87-4aa5-befb-cad6651e1b54.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. A single incandescent golden shell tracer cutting across a cool midnight-gray sea, a hot impact and sharp sparks against a close-cropped inclined steel armor plate. Distinct strong diagonal.",
+      "sha256": "26d2baf693409871232e2863b6c0ae7da984b5ae0eed9f13c932a32de4065f3f"
+    },
+    "strip.webp": {
+      "source": "exec-b9d9735e-9b7f-4338-a55d-deef84007cfb.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. Close-up a raised brass shield-shaped signal marker being broken apart by a precise side hit, ivory and blue-grey shards, blurred seawater, no symbol in its center.",
+      "sha256": "281a27a3b9fd04edb5612384a0375ed4e2af31f584ccd1e7eb4f6aa9994de490"
+    },
+    "flank.webp": {
+      "source": "exec-4839251e-f694-43b2-8b3f-150e81e36962.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. Overhead still of a navy tactical plotting table, an open protected lane broken on one side and a coral red arrow of grease pencil slipping through to a gold circle, bold enough for a tiny card.",
+      "sha256": "6a74e6dd044e97e4d8323df074f4fd936be2beb2939cdd97a80c97b2ab7a656d"
+    },
+    "mend.webp": {
+      "source": "exec-a4009a15-420d-435d-a77d-e632a7cf6b34.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. Two gloved dockyard hands and a bright electric welding seam closing overlapping gray steel plates, warm copper light against blue, compact central focal scene.",
+      "sha256": "ab971b3beb4dcefd0fbc942f99d02992950df81c0a15a235ac91768cf71f73c4"
+    },
+    "supply.webp": {
+      "source": "exec-adab43de-7ac3-4799-a116-f16baa670ea8.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. A large wooden equipment crate in rope hoist below a derrick hook, two stacked banded crates on freshly wet dock, bright parchment sea and orange tarpaulin, clearly replenishment and not an attack.",
+      "sha256": "074b6b5a954f94408d2d57794b5473abc5b40ab157bf183d39cc4f0ea81cb745"
+    },
+    "salvage.webp": {
+      "source": "exec-c13b9523-bc2d-4e57-bac2-fd19ba264823.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. A pair of graphite naval document folders drawn from a cream card catalogue by one gloved hand, sea-green filing flags, clear diagonal arrangement, absolutely no text or writing on paper. This means drawing a tactical card.",
+      "sha256": "86d538c8268ee589221d4ec33f8784564197a5e019cc52a9e98a4f73a4f38ef7"
+    },
+    "reveal.webp": {
+      "source": "exec-95d34b6f-61c7-40e9-b0ab-35b1de196059.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. Emergency green light cutting through a shipboard dark radio room, round old-fashioned radar glass with a painted luminous sweep and isolated piercing echo, centered.",
+      "sha256": "9d5f200fc662431b4f8993ef2938301f15c7908f45a488479a636c164e82f139"
+    },
+    "veil.webp": {
+      "source": "exec-3e19b8ec-4a83-4fd1-a2c9-7d97503e47e3.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. A luminous pale dense curtain of condensed gray-white sea smoke billowing low across pristine teal water, close sweeping aspect, intensely tactile plume.",
+      "sha256": "9ce5518ef9ba251dcca002db7b86b91d1d8633df3f0d936501cad0d2274550c6"
+    },
+    "screen.webp": {
+      "source": "exec-cf9521bd-1ec7-46d9-9da4-23d55ecb983c.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. A close three-dimensional circular protective air intercept pattern over slate-blue sea, made of three curved pale metallic flight lines turning inward under a silver shield-shaped translucent cloud, no depicted vehicles.",
+      "sha256": "95f774df7a9bd9dd0f8215ae92ef88d66e4f3325bd5570a25b0c3246ad3f90c7"
+    },
+    "ambush.webp": {
+      "source": "exec-4cd94c4b-5164-4227-9ecb-7d02e55234cf.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. Close view of one dull dark submerged mine with short contact horns in green deep water, icy illuminated bubbles and floating kelp streamers, only one clear focal object.",
+      "sha256": "649eaa8d512b35487ebea2186cf7fcc8cce1c68a4a5aa07950271a3f4229b431"
+    },
+    "rally.webp": {
+      "source": "exec-f2ed2c9f-afce-4ac4-8a6c-1151b533a840.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. Red and cream battle flags unfurling from a close bronze signal halyard, high wind and sea spray against dawn sky, important shape arranged wide and centered.",
+      "sha256": "b32037c91704fe13600e84d35118251e73aeaae12a3ae61b898cfa49209a40e1"
+    },
+    "ram.webp": {
+      "source": "exec-4fcb0c5a-35ca-474c-b531-edffe5a89d08.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. Two distinct thick gray anonymous steel plating edges crushing into each other, striking angular metal deformation and bright seawater exploding through the opening, extreme close crop preserves no identifiable hull shape.",
+      "sha256": "005cda35101e751182dde3a0dd94c3c035f5bb74c5acd0721afeb0bccbb10421"
+    },
+    "burn.webp": {
+      "source": "exec-868b0edd-0033-458e-9b0d-fded42e86009.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. Two licking ribbons of fire along a diagonally cropped rain-darkened deck fitting and blue ocean blurred behind it, clear bright orange flame and strong smoke texture.",
+      "sha256": "85cb0868bc17fa8889c644edc5e0e0d169dce3d961ecdfd577febfb255876449"
+    },
+    "revenge.webp": {
+      "source": "exec-a9de5dcc-519d-47a1-b6a3-d6089ebe7f53.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. A floating torn pennant half submerged in a lonely foamy sea, distant pale signal flare over slate storm clouds, overlapping splash rings, strong quiet red hero element.",
+      "sha256": "bc74ecec557ea6afbea5d846e2902a0c264bfdac9f73eb76cbee54fe3f2fc9da"
+    },
+    "last_stand.webp": {
+      "source": "exec-3d3d2a4f-3da5-4e43-830a-d8463fca38dc.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. A lone warm yellow signal torch inside a semicircle of four cold blue light reflections seen across night sea, strong central warm focal point, deliberate sense of being surrounded.",
+      "sha256": "d0403f631fd61264d8e1aa01570bb89bf53869746df40678a427545dce6610c3"
+    },
+    "tutor.webp": {
+      "source": "exec-93a99605-c4a5-45c3-a56c-08bc3264ffc5.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. Open parchment vessel catalogue with six shallow document pockets, a single sepia engineering photograph half pulled free showing an abstract mechanical propeller detail, no words or sketches of ships.",
+      "sha256": "9eab02e7a176b396c8f5f37d8f0be938cd56832cb95c3178aa75cf710085be78"
+    },
+    "bulkhead.webp": {
+      "source": "exec-9f4fd414-a094-4896-9508-90347c99764b.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. An enormous circular bolted steel watertight compartment hatch with its bronze wheel and cross braces, ocean pressure suggested by delicate shallow streaks, vivid rounded metal shape.",
+      "sha256": "41b8a6014e480e69501f1ba2e3df12d0751ea91d41baee7c16c172b053809529"
+    },
+    "airstrike.webp": {
+      "source": "exec-39994551-58bb-4f98-b8dd-993f35c54127.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. High-altitude dramatic downward view of a single unguided bomb-like naval game projectile trailing a pale motion streak above a tall geyser of deep cyan seawater, no realistic launch setup or text.",
+      "sha256": "b29aa9b95677026d87b86ec25e34dc63414c63e8e595e241c4a53e267a354db7"
+    },
+    "truce.webp": {
+      "source": "exec-eaf02470-66b5-46fc-b1cd-5832e3fcff6c.png",
+      "prompt": "Original illustration for a premium naval tactics card mechanic, landscape 3:2 full bleed, period marine archive lithograph fused with refined cinematic color. Strong clear silhouette centrally readable at 135×75, action inside central 55%, beautifully textured ink, no letters, digits, branding, UI, borders, or identifiable ship or aircraft models. Two white cloth signal pennants crossing gently over a quiet warm blue horizon, still sea and quiet morning sun, balanced two-sided composition.",
+      "sha256": "8f251867e46c534a51e8fe143f7f6cc45bbd794f959781906d10f8a60ff092b0"
+    }
+  }
+}

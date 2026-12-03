@@ -1,0 +1,86 @@
+{
+  "generator": "Built-in ImageGen",
+  "assets": {
+    "ledger-white.webp": {
+      "source": "exec-80b81ac9-e4f7-4bcf-8431-240e0fe7ef7c.png",
+      "source_sha256": "bd1fe654510fc15bb006a683353d6b1f5ae2acea0ff8832449cc181036fe841e",
+      "prompt": "A graphic material asset for a small historical naval game numerical strip. Perfectly orthographic flatbed scan, very wide panoramic rectangle 4:1, entire material spans all four image edges. This is a practical 1940s shipyard inventory tally plate, with crisp worn edge lines at the extreme top and bottom only, quiet unprinted paper in 85 percent of horizontal width. Restrained hand-printed lithography, diffuse reading light, fine visible fibers, a few minuscule ink traps. No lettering, no numbers, no icons, no labels, no image of a card or object on a backdrop, no compartments or clear divisions. Be as calm as a real ledger slip. bone-white rag index paper, graphite-grey pencil double ruling, chamfered fold at left corner",
+      "size": [
+        640,
+        144
+      ],
+      "sha256": "d0465b6ceeb1ebf965b43e37083a025bffe11d1690d539a00f9b52e0b669413a"
+    },
+    "ledger-green.webp": {
+      "source": "exec-409cc94f-092d-41c5-98b3-526c83761791.png",
+      "source_sha256": "1351ce3d1ad7560fd424fefe5fafc38c62f042276aa5557de1227f2612381799",
+      "prompt": "A graphic material asset for a small historical naval game numerical strip. Perfectly orthographic flatbed scan, very wide panoramic rectangle 4:1, entire material spans all four image edges. This is a practical 1940s shipyard inventory tally plate, with crisp worn edge lines at the extreme top and bottom only, quiet unprinted paper in 85 percent of horizontal width. Restrained hand-printed lithography, diffuse reading light, fine visible fibers, a few minuscule ink traps. No lettering, no numbers, no icons, no labels, no image of a card or object on a backdrop, no compartments or clear divisions. Be as calm as a real ledger slip. pale desaturated sage green chart linen with two forest-green offset short rule marks near far left",
+      "size": [
+        640,
+        144
+      ],
+      "sha256": "95c638c77b278adb2ee6cfda752f04a78dbc233e61c2cc13c5a2e53bdc967825"
+    },
+    "ledger-blue.webp": {
+      "source": "exec-3937c0c8-3401-4484-b126-650b94d75a75.png",
+      "source_sha256": "21c2aee25680c525f7ab088fe036a76b6ee3300cdc124522b16f6057e6f54179",
+      "prompt": "A graphic material asset for a small historical naval game numerical strip. Perfectly orthographic flatbed scan, very wide panoramic rectangle 4:1, entire material spans all four image edges. This is a practical 1940s shipyard inventory tally plate, with crisp worn edge lines at the extreme top and bottom only, quiet unprinted paper in 85 percent of horizontal width. Restrained hand-printed lithography, diffuse reading light, fine visible fibers, a few minuscule ink traps. No lettering, no numbers, no icons, no labels, no image of a card or object on a backdrop, no compartments or clear divisions. Be as calm as a real ledger slip. dusty light blue cyanotype registration stock with faded indigo single hairline and a tiny squared register at far left",
+      "size": [
+        640,
+        144
+      ],
+      "sha256": "d03a419c5a42436fa0910f623a482947133915c0a74a092581f64f6f92cdc460"
+    },
+    "ledger-purple.webp": {
+      "source": "exec-f5826dd6-a767-419f-a73c-d407c7703669.png",
+      "source_sha256": "5d14f6e62691b486d6a8730232f4891905bab46c03d99cadb4b5d661865b2420",
+      "prompt": "A graphic material asset for a small historical naval game numerical strip. Perfectly orthographic flatbed scan, very wide panoramic rectangle 4:1, entire material spans all four image edges. This is a practical 1940s shipyard inventory tally plate, with crisp worn edge lines at the extreme top and bottom only, quiet unprinted paper in 85 percent of horizontal width. Restrained hand-printed lithography, diffuse reading light, fine visible fibers, a few minuscule ink traps. No lettering, no numbers, no icons, no labels, no image of a card or object on a backdrop, no compartments or clear divisions. Be as calm as a real ledger slip. pale dusty violet-grey dispatch paper with a muted plum edge rule and discreet tandem angular register ticks in far left",
+      "size": [
+        640,
+        144
+      ],
+      "sha256": "c392cb135d8a3ac71c4e3ffe56867b8ec5d028edfb1557405a21943aed0a238d"
+    },
+    "ledger-gold.webp": {
+      "source": "exec-48e4747c-634e-488a-865f-d005ffd5c5b6.png",
+      "source_sha256": "4121691dd6d9f6b0e258e02bbcbdc371440168bfa28ee97a734719aa54e6850a",
+      "prompt": "A graphic material asset for a small historical naval game numerical strip. Perfectly orthographic flatbed scan, very wide panoramic rectangle 4:1, entire material spans all four image edges. This is a practical 1940s shipyard inventory tally plate, with crisp worn edge lines at the extreme top and bottom only, quiet unprinted paper in 85 percent of horizontal width. Restrained hand-printed lithography, diffuse reading light, fine visible fibers, a few minuscule ink traps. No lettering, no numbers, no icons, no labels, no image of a card or object on a backdrop, no compartments or clear divisions. Be as calm as a real ledger slip. pale champagne ochre instrument ledger stock, antique brass edge fillet, a tiny bronze rosette impression only at far left",
+      "size": [
+        640,
+        144
+      ],
+      "sha256": "733b9674872eb07c5628504674a6357f5b62b7d4b2665ac17aa7841cd09ce4b7"
+    },
+    "ledger-red.webp": {
+      "source": "exec-36339005-21e8-4715-9bd3-34cb9a8c2b19.png",
+      "source_sha256": "3ca94b8a38610f34ce5441b22822dcc9b3121a5c9bc740a07250b5ea4131d01c",
+      "prompt": "A graphic material asset for a small historical naval game numerical strip. Perfectly orthographic flatbed scan, very wide panoramic rectangle 4:1, entire material spans all four image edges. This is a practical 1940s shipyard inventory tally plate, with crisp worn edge lines at the extreme top and bottom only, quiet unprinted paper in 85 percent of horizontal width. Restrained hand-printed lithography, diffuse reading light, fine visible fibers, a few minuscule ink traps. No lettering, no numbers, no icons, no labels, no image of a card or object on a backdrop, no compartments or clear divisions. Be as calm as a real ledger slip. pale brick-rose archival dispatch stock, dark oxblood perimeter rule with a tiny double clipped corner, an understated vermilion waxy embossed spot at far left",
+      "size": [
+        640,
+        144
+      ],
+      "sha256": "33f825acd5979a2f56cd2520922cadc8ec8dcdfb21ba93b18b0bec4d869961eb"
+    },
+    "operations-cloth.webp": {
+      "source": "exec-43a07203-5767-4174-9974-8d42ee69c813.png",
+      "source_sha256": "789e3bdeb06dd38aa8bc2718fb7eb1d2e221bc76b5b2b0cb86ac4ec7413f2d51",
+      "prompt": "Original high-end museum photographic texture for the tabletop of a naval card exercise. Perfect overhead orthographic flat rectangular circa-1940 Admiralty plotting table covering 100% of landscape 3:2 canvas: deep desaturated petrol-green cloth, weathered indigo and charcoal in corners, fine canvas grain, a ghost of pale cyan lithographed maritime bathymetric contours and sparse coastal outlines grouped near the lateral edges, almost no markings in the centre. Subtle uneven window light from upper left, paper dust. No perspective, no border, no objects, tools, text, labels, numbers, badges, reticles, grid, digital lines or modern technology. The texture is a quiet backdrop behind real playing cards.",
+      "size": [
+        1400,
+        900
+      ],
+      "sha256": "cf5ceea8e509018342ab6e1f4ce98609bd5d47ed8531949dbf19cb951b883227"
+    }
+  },
+  "native": {
+    "list-arrow.png": {
+      "source": "Qt Fusion QStyle.StandardPixmap.SP_ArrowDown",
+      "treatment": "Preserved the standard alpha and recolored the glyph in dark green ink.",
+      "size": [
+        28,
+        15
+      ],
+      "sha256": "ba5a59c310b743fe640927872cabcf5791c5726592bd2edfe1c32b724e495f6f"
+    }
+  }
+}

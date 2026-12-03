@@ -19,7 +19,7 @@ from .safe_pickle import restricted_loads
 
 OLD = '15.9.0.13357625'
 CURRENT = '15.10.0.13533378'
-PERFORMANCE_SCHEMA_VERSION = 3
+PERFORMANCE_SCHEMA_VERSION = 4
 HASHES = {CURRENT + '.json': 'b7db6e40db9271bc0ba3ce7c300fd89e570413d897fbb08daff9130d29bb610b',
           'interactions-15.10.json': '81d876406bbb2b6950e95d3b3cd5418719a0b33c3765d94d003a3ec4a40bb0ec',
           'settlement-ribbons.json': '6b1dd7befba17f7fe18bc4fa416906cca06b5afb1ff4e4cb9f5ada4bcb82af26',
@@ -71,11 +71,18 @@ def extra_map_record(map_id,version=OLD):
 
 
 def map_labels():
+    from .tactical_map_catalog import load_map_catalog
+
     labels = {}
     for name in ('maps-15.9.json', 'maps-15.10.json'):
         for map_id, row in _profile(name)['maps'].items():
             if row.get('label'):
                 labels[map_id] = row['label']
+    try:
+        catalog = load_map_catalog()
+    except (OSError, ValueError):
+        return labels
+    labels.update({m.map_id: m.label for m in catalog.maps if m.label != m.map_id})
     return labels
 
 
@@ -422,7 +429,7 @@ def _current(data,report):
         p=all_players.get(h['avatar_id'])
         if p is None or p.get('name')!=h['name'] or p.get('shipParamsId')!=h['shipParamsId']:
             raise ValueError('录像头与局内阵容不一致。')
-    roster=[{k:v.get(k) for k in ('name','shipId','shipParamsId','teamId','accountDBID','maxHealth','_player_kind')} |
+    roster=[{k:v.get(k) for k in ('name','shipId','shipParamsId','teamId','accountDBID','maxHealth','clanTag','_player_kind')} |
             {'avatar_id':key} for key,v in all_players.items() if v.get('_player_kind')!=3 and v.get('shipParamsId')]
     self_header=[p for p in initial if p['relation']==0 and p['name']==header.get('playerName')]
     host=next((p for p in roster if len(self_header)==1 and p['avatar_id']==self_header[0]['avatar_id']),None)

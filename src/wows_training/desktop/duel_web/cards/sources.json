@@ -1,0 +1,109 @@
+{
+  "generator": "Built-in ImageGen",
+  "assets": {
+    "pursuit": {
+      "source": "exec-f5560b7d-fd90-4b41-b674-43d8f0f940cf.png",
+      "source_sha256": "cec84c2dcd9484bb771fdd9275cfc623065fa9074631c60ae19cffdf47bbd9bb",
+      "prompt": "Standalone original WWII naval archive color gouache and stone lithography for a collectible naval card game, landscape 3:2, full bleed. Strong silhouettes, coarse period ink, muted olive and petrol palette, selective vibrant spot color, carefully observed perspective, dramatically lit central subject composed for a small card. No card border, UI, text, logos, technical diagram or identifiable ship hull. A deck signalman seen from behind pulls a crimson signal pennant aloft; a shaft of cold light cuts the trailing foam in a navy-blue ocean.",
+      "width": 768,
+      "height": 512,
+      "sha256": "02a577d20de4b827cd29555a6ffb3e017f7abb74ebdc55886231fe9abafef47b"
+    },
+    "repair": {
+      "source": "exec-feecb551-81c4-405a-a05f-10e53dc7b83c.png",
+      "source_sha256": "b339652608a028da41d10acd98d1cc8b6f84a7f572bdd3b5edb06c83e572f639",
+      "prompt": "Standalone original WWII naval archive color gouache and stone lithography for a collectible naval card game, landscape 3:2, full bleed. Strong silhouettes, coarse period ink, muted olive and petrol palette, selective vibrant spot color, carefully observed perspective, dramatically lit central subject composed for a small card. No card border, UI, text, logos, technical diagram or identifiable ship hull. Two engineers in ochre overalls pass a scarred toolbox through a flooded steel bulkhead to repair the pump, warm angled utility light and wet blue steel.",
+      "width": 768,
+      "height": 512,
+      "sha256": "19f4524413fddf95d71e7428c33f3ba0819438e6e6fcc822bc50580d55e22f1e"
+    },
+    "salvo": {
+      "source": "exec-96f7f1e4-4672-49d2-81f1-6d444bb4c430.png",
+      "source_sha256": "6c4d75b1d3971c12e2171e36ac1618f566c726df9fa59e5f3da83688b703baf9",
+      "prompt": "Standalone original WWII naval archive color gouache and stone lithography for a collectible naval card game, landscape 3:2, full bleed. Strong silhouettes, coarse period ink, muted olive and petrol palette, selective vibrant spot color, carefully observed perspective, dramatically lit central subject composed for a small card. No card border, UI, text, logos, technical diagram or identifiable ship hull. In a dim plotting room three bakelite signal lamps ignite in concert beside a watch officer's hand and a scarlet grease pencil laid across the chart.",
+      "width": 768,
+      "height": 512,
+      "sha256": "82687be940ac33e729eaa46c9b10fd2c597b33f6240795d2007cb4edb04ad3c2"
+    },
+    "smoke": {
+      "source": "exec-e50afb63-dc8b-4f9f-af92-e094054403fd.png",
+      "source_sha256": "37b88a534224126fd1955bc3e6a6e8f5ecad26cc3d8c98af55e6329999776c7b",
+      "prompt": "Standalone original WWII naval archive color gouache and stone lithography for a collectible naval card game, landscape 3:2, full bleed. Strong silhouettes, coarse period ink, muted olive and petrol palette, selective vibrant spot color, carefully observed perspective, dramatically lit central subject composed for a small card. No card border, UI, text, logos, technical diagram or identifiable ship hull. On a wind-carved sea a bank of silver smoke curls around the stern wake in an S turn, close viewpoint at the rail; fog carves out a narrow cobalt passage.",
+      "width": 768,
+      "height": 512,
+      "sha256": "6ffcfb20a98616f59abc94c7c6f0b21cedf9b21368024b85cee24a44cfff8c7a"
+    },
+    "flare": {
+      "source": "exec-791e2745-8cfb-4056-8a28-a1c1258d6003.png",
+      "source_sha256": "44d31508a87751874be3f8bbef2aea6ebe998236bf866b0aab02df7529a25964",
+      "prompt": "Standalone original WWII naval archive color gouache and stone lithography for a collectible naval card game, landscape 3:2, full bleed. Strong silhouettes, coarse period ink, muted olive and petrol palette, selective vibrant spot color, carefully observed perspective, dramatically lit central subject composed for a small card. No card border, UI, text, logos, technical diagram or identifiable ship hull. A single red star shell and its hanging silk canopy flare white-hot over an empty dark sea, reflected on the wet bridge windows and a startled lookout's glove.",
+      "width": 768,
+      "height": 512,
+      "sha256": "39b841a7369ad36816d638a3a8ca3be03b54f5227f822a3db447d8e43811e66c"
+    },
+    "watch": {
+      "source": "exec-a4030a1a-6291-44ef-930e-c4b3e788fa2b.png",
+      "source_sha256": "e5ac4810f4ec727a1516944df175116b11cbad1fe58fc7b3eff7fc09d384730c",
+      "prompt": "One single original illustration for a navy paper-dossier card game. Create a standalone landscape 3:2 artwork, full bleed. Period naval archive color lithograph with natural lighting and refined realism, sparse and legible at miniature size, slightly textured print, restrained cinematic realism. Keep the focal object and key motion tightly centered in the central 58% of width and 44% of height for crops. The designer adds paper frames and all lettering later. No type, numbers, logo, UI, game icons, firearms diagrams or readable text. Absolutely no ship or aircraft hulls that would require model authenticity. Original brass binocular range-finding optics on the edge of a harbor chart window, a single reflected emerald light within one lens looking onto a small envelope seen from afar under cool light, jade and cream tones. An editorial narrative scene, not a glyph.",
+      "width": 768,
+      "height": 512,
+      "sha256": "4c132ecf7f96a4963c05af333025ce182fd8a6ae1335377b0cf510d5d3d6ed6d"
+    },
+    "bulwark": {
+      "source": "exec-742e5d9d-5961-4512-bdd3-63bd85b40f92.png",
+      "source_sha256": "85f8d01d3c4ff009218c996a6185eab17b5b71783cec25dc0445ac7ea727484d",
+      "prompt": "One single original illustration for a navy paper-dossier card game. Create a standalone landscape 3:2 artwork, full bleed. Period naval archive color lithograph with natural lighting and refined realism, sparse and legible at miniature size, slightly textured print, restrained cinematic realism. Keep the focal object and key motion tightly centered in the central 58% of width and 44% of height for crops. The designer adds paper frames and all lettering later. No type, numbers, logo, UI, game icons, firearms diagrams or readable text. Absolutely no ship or aircraft hulls that would require model authenticity. Close-up of a staggered angled wall of riveted protective steel plates in front of white water, a bright incoming light fragment striking the nearer plate and dying out, violet blue dusk, heavy mass and warm bronze reflection. No visible ship or people.",
+      "width": 768,
+      "height": 512,
+      "sha256": "26bd763d620b08b6597bea16b88a9914dc92e110ea80bb20af947cb38f1a2c4f"
+    },
+    "mines": {
+      "source": "exec-e968de93-ba70-4cfc-bae9-f84045945fc7.png",
+      "source_sha256": "9916c4e789dd5da452cc05a96839d415e35d74e9b93459659b743aaf58e5e67e",
+      "prompt": "One single original illustration for a navy paper-dossier card game. Create a standalone landscape 3:2 artwork, full bleed. Period naval archive color lithograph with natural lighting and refined realism, sparse and legible at miniature size, slightly textured print, restrained cinematic realism. Keep the focal object and key motion tightly centered in the central 58% of width and 44% of height for crops. The designer adds paper frames and all lettering later. No type, numbers, logo, UI, game icons, firearms diagrams or readable text. Absolutely no ship or aircraft hulls that would require model authenticity. Close photoreal undersea editorial view of an old moored spherical naval mine at a safe historical museum-style distance, suspended on chain beneath a shadow line in clear ultramarine water, bubbles and cyan shafts of light. Historical prop, no scientific cross section or assembly details.",
+      "width": 768,
+      "height": 512,
+      "sha256": "cc6de05be8498f402f800e0318ee9ff8d949079dda90ff14902af66036289196"
+    },
+    "hero": {
+      "source": "exec-e82958df-cba0-46ea-9f73-989ffe30da7b.png",
+      "source_sha256": "eb88d1f6079a8e281117f40e5637d640420b2813051817b44bfd2f0fd59e6a83",
+      "prompt": "One single original illustration for a navy paper-dossier card game. Create a standalone landscape 3:2 artwork, full bleed. Period naval archive color lithograph with natural lighting and refined realism, sparse and legible at miniature size, slightly textured print, restrained cinematic realism. Keep the focal object and key motion tightly centered in the central 58% of width and 44% of height for crops. The designer adds paper frames and all lettering later. No type, numbers, logo, UI, game icons, firearms diagrams or readable text. Absolutely no ship or aircraft hulls that would require model authenticity. A climactic original painting of an empty bridge console with one scarlet fabric commendation ribbon tied around a salt-worn command lever, red cloth whips in wind amid orange sparks and cold cyan spray, one punched light at frame center. Reckless command with a cost. No human, no ship exterior.",
+      "width": 768,
+      "height": 512,
+      "sha256": "3103a78fa33daa9ec400947d79cb00235beae1100f4c2e717ce0d93514d5b6b7"
+    },
+    "watch_bill": {
+      "source": "exec-8d4b1c50-eb50-4607-831f-079c1978a2e4.png",
+      "source_sha256": "cbe0ddc70ea6a0dfe3840a7adb0c2bf74a57d64cd0823e6c740270f487ce5da2",
+      "prompt": "Original historical maritime collectible-card art, full bleed landscape 3:2, hand-painted gouache and mid-century lithographic printing, authentic human detail and material wear, strong center of action for cropping, muted slate and olive with one vivid spot color. No readable words, lettering, borders, UI, insignia, real ship designs or technical instructions. A storekeeper's hand breaks the crimson wax seal on a curled dispatch docket above an open provision crate, carbon paper slipping out, illuminated by a cobalt skylight.",
+      "width": 768,
+      "height": 512,
+      "sha256": "c46bbf718750465e21477e264006da8a2b7cb4203faae3bf9e69a517f3151be6"
+    },
+    "relay_crew": {
+      "source": "exec-69b39fb6-e5b5-430d-9afe-0f09ed44d424.png",
+      "source_sha256": "ce152cfbd6ed44b87be6a479b05b45912d5883c21ba5d1af186e316c2353494f",
+      "prompt": "Original historical maritime collectible-card art, full bleed landscape 3:2, hand-painted gouache and mid-century lithographic printing, authentic human detail and material wear, strong center of action for cropping, muted slate and olive with one vivid spot color. No readable words, lettering, borders, UI, insignia, real ship designs or technical instructions. Two different pairs of oil-stained work gloves exchanging shifts beside a brass-hooped loading hoist, the veteran resting his hand on the younger worker's shoulder, amber workshop lighting and worn chain, no engineering diagrams.",
+      "width": 768,
+      "height": 512,
+      "sha256": "6fec0abac974dfd8774a34b88fe6afbe6b0faf54851dc9ba25d79d8e128c0b2d"
+    },
+    "crossfire": {
+      "source": "exec-6d9b1948-3de5-4e8f-97bb-44155af081f9.png",
+      "source_sha256": "68ec552f630a5964ea203077361a45181d797de0e6893960c4722f4d2de6438e",
+      "prompt": "Original historical maritime collectible-card art, full bleed landscape 3:2, hand-painted gouache and mid-century lithographic printing, authentic human detail and material wear, strong center of action for cropping, muted slate and olive with one vivid spot color. No readable words, lettering, borders, UI, insignia, real ship designs or technical instructions. Two naval observers in a dim optical plotting room line up crossing grease-pencil marks on a translucent round glass bearing plate, intersecting gold and vermilion reflected lines.",
+      "width": 768,
+      "height": 512,
+      "sha256": "63befb20f04849c079a58f34031dcd2a394756f81ae5efef3a7c0842b6f8ae09"
+    },
+    "lifeboat": {
+      "source": "exec-e2d4bbb1-1a11-4b84-8eb1-7dbd19e654b1.png",
+      "source_sha256": "ed9734700354fb129550c5e0ddc6e95ac364580317030e57478543b5a5fe8dec",
+      "prompt": "Original historical maritime collectible-card art, full bleed landscape 3:2, hand-painted gouache and mid-century lithographic printing, authentic human detail and material wear, strong center of action for cropping, muted slate and olive with one vivid spot color. No readable words, lettering, borders, UI, insignia, real ship designs or technical instructions. A rescuer throws a lifebuoy from a rope ladder into a storm-dark sea, powerful orange circle caught in the light, wet ropes and splashing foam.",
+      "width": 768,
+      "height": 512,
+      "sha256": "e0e25106acd2017fa9c9e8e6bae1f891e61788450d5ba19a529e097bdce70a70"
+    }
+  }
+}

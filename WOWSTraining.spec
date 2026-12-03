@@ -25,12 +25,27 @@ datas += [(str(root / 'skills' / name), 'skills/' + name)
 datas += [(str(root / 'naval_assets'), 'naval_assets'), (str(root / 'career_data'), 'career_data')]
 datas += [(str(root / 'presentation_fonts'), 'presentation_fonts'), (str(root / 'native_ui'), 'native_ui')]
 datas += [(str(root / name), name) for name in ("ordinary_profiles", "decision_models")]
+datas += [(str(root / 'src/wows_training/desktop/duel_web'), 'wows_training/desktop/duel_web')]
+datas += [(str(root / 'src/wows_training/duel_hull_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_squadron_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_aa_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_torpedo_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_torpedo_protection.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_smoke_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_sector_layouts.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_shell_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_combat_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_armor_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_weapon_mode_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_repair_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_sensor_metadata.json'), 'wows_training')]
+datas += [(str(root / 'src/wows_training/duel_consumable_startup.json'), 'wows_training')]
 a = Analysis(
     [str(root / 'desktop_launcher.py')],
     pathex=[str(root / 'src')], binaries=[], datas=datas,
     hiddenimports=hidden,
     hookspath=[], hooksconfig={}, runtime_hooks=[],
-    excludes=['tkinter', 'matplotlib', 'scipy', 'PySide6.QtWebEngineCore', 'PySide6.QtWebEngineWidgets'],
+    excludes=['tkinter', 'matplotlib', 'scipy'],
     noarchive=False,
 )
 # Qt uses the Windows ICU ABI. A Poppler ICU found on the build host PATH has

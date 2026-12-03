@@ -28,7 +28,7 @@ QAbstractItemView::item:disabled { color:#73869A; }
 
 def _belongs_to(widget, window):
     while widget is not None and isValid(widget):
-        if widget.property('tacticalSurface') is True:
+        if widget.property('tacticalSurface') is True or widget.property('duelSurface') is True:
             return False
         if widget.objectName() == 'replayPanel' and widget.property('academyChrome') is not True:
             return False

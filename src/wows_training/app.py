@@ -50,7 +50,6 @@ def statistics_worker(args):
     return code
 
 
-
 def default_data_directory() -> Path:
     local = os.environ.get("LOCALAPPDATA")
     parent = Path(local) if local and Path(local).is_absolute() else Path.home() / "AppData" / "Local"

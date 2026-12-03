@@ -52,6 +52,9 @@ class WorkbenchStore:
                     payload_json TEXT NOT NULL, input_fingerprint_json TEXT,
                     created_at TEXT NOT NULL);
                 CREATE INDEX IF NOT EXISTS run_kind ON runs(kind,created_at);
+                CREATE TABLE IF NOT EXISTS career_snapshot_clans(
+                    snapshot_id TEXT PRIMARY KEY REFERENCES runs(id) ON DELETE CASCADE,
+                    membership_json TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS reviews(
                     id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES runs(id),
                     sequence INTEGER NOT NULL, decision TEXT NOT NULL, comment TEXT NOT NULL,

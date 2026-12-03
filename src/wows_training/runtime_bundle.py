@@ -62,12 +62,14 @@ class RuntimeBundle:
                 record["source_paths"][key] = str(self.path(f"resources/maps/{map_id}/{name}"))
 
     def ship_catalog(self):
+        from .career_catalog import enrich_ship_catalog
+
         ships = self.json("ship_catalog.json")["ships"]
         labels = self.json("labels.json").get("ships", {})
         for identifier, ship in ships.items():
             if identifier in labels:
                 ship["display_name"] = labels[identifier]
-        return ships
+        return enrich_ship_catalog(ships)
 
     def presentation_report(self, report):
         """Relocate cached map assets when the application folder moves."""

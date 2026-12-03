@@ -1,0 +1,53 @@
+{
+  "generator": "Built-in ImageGen",
+  "assets": {
+    "dossier-leaf": {
+      "source": "exec-983e33b9-0b62-4e7a-afcd-b26e3a55aa59.png",
+      "source_sha256": "6f4e5efc6992623b068afd39cd1c55848f6b138565c33a9c2cdf189b2214f2df",
+      "prompt": "Archival paper texture for an interactive historical naval document. A 1930s pale manila rag-paper sheet scanned perfectly flat, landscape 3:2 edge to edge, no surroundings, no text, no markings, no objects. Organic asymmetric oxidation: warm amber tide edge at lower right, a ghost of a pressed paperclip burn at the far top left, faint foxing freckles and one shallow diagonal crease along the right third, visible irregular cotton fibres in raking light. Left and central writing area clean softly cream-wheat so very small dark printed text is readable. Tactile and restrained, real paper conservation photography, unlike uniformly colored parchment. Preserve detail up to the edge.",
+      "width": 1440,
+      "height": 960,
+      "sha256": "2f8a760263e71968d8caee84b39c8b3f02a6302cb4a3d9a01ee0d2fa40b36d4a"
+    },
+    "pocket-stock": {
+      "source": "exec-0bf66c40-8a57-4d13-a857-87862e07696a.png",
+      "source_sha256": "9fdbaafe9b8d2e7060930a30dffde3efd2f752b578aa69879643b759515c9a24",
+      "prompt": "Flat orthographic scan, original material for a 1940s navy equipment dossier's used outer envelope. A single field of richly tactile mid-tone russet-brown and olive ochre pressed kraft board. Horizontal close-range studio photograph; warm raw paper edges, coarse long fibres, an old darker fold along the bottom and burnished rubbing along the top third, one subtle curved fingermark of age, understated. Uniform diffuse light, no corners or silhouette, no human, object, lettering, stitched border, pins, graphic icons, labels, vignetting or stamp. Fill entire rectangular image edge to edge with the front surface of the thick paper pocket. 3:2 landscape.",
+      "width": 900,
+      "height": 600,
+      "sha256": "7d5964b020eac026340d2ff667bae5808d2de39588e6029fb66f038f9f890cff"
+    },
+    "ready-table": {
+      "source": "exec-ea015e07-9ebc-4680-9f63-fa7f296a5e13.png",
+      "source_sha256": "4e69a89d7a6d804612718541468d5cd9dc253a9c110a20dfbeeefe57cda465b9",
+      "prompt": "Overhead orthographic photographic scene, broad landscape 3:2, an original WWII-era naval chart-room officer's card sorting surface, luxury analog tabletop game UI backdrop. Dark petroleum-teal worn chart cloth inset into an aged field desk, realistic tactile weave and rubbed burnished edges. A broad shadow of a window frame and faint blurred unlabeled coastal soundings in the centre, subtle light pool upper left. Small cropped brass dividers and a few range plotting implements ONLY in the extreme top-right edge, a thin folded ivory chart tucked into the extreme left bottom edge. Whole central 80% kept calm, unoccupied dark mid-tone for overlaying real interactive cards. No papers/panels dominating the center, no rendered UI, military insignia, written words, letters, numerals, ships or logos. Carefully composed, cinematic yet restrained, high-end museum diorama.",
+      "width": 1480,
+      "height": 987,
+      "sha256": "1af002c8f8bc01ffa7d5dc594bee59c6f91375edd74e5f2dbfe3c92dd2b50f9d"
+    },
+    "dispatch-paper": {
+      "source": "exec-94ecb78f-57b1-4cba-b0b4-83c69b869a65.png",
+      "source_sha256": "4f520a1b6a7c3b0d1db8eaed1803105fabe620db9002b78e93b49894d191b7aa",
+      "prompt": "Landscape 3:2 museum flatbed photograph of a formal 1940s naval after-action report sheet laid on a worn steel-blue dispatch blotter. Warm ivory marbled bond paper fills almost whole image, cotton grain, double pressed rules at extreme left margin, irregular oxidation at corners, diagonal fold on right third, light sun-bleaching centre, faint indigo cyanotype coastline in far right lower corner. Cropped carbon copy paper edges and a small antique dark clip at far upper right only. Physical archival elegance and unevenly worn materials. Entire central 80% absolutely clear for live typography, no written words nor letters, numerals, credit, victory insignia, ship, UI or logo. Overhead, flat and evenly lit.",
+      "width": 1480,
+      "height": 987,
+      "sha256": "c26bf7930ae7e7c0ef19eff0e795ae748b92d3f6e46299440b7a51e645b26e82"
+    },
+    "oxide-key": {
+      "source": "exec-ed8f6373-51be-4050-8e2e-0d3ce7e05f27.png",
+      "source_sha256": "c6344c95abb5ceeb93822bdfc3f93e9b6aac06f71e02b6b962d77c870b3c40ce",
+      "prompt": "Macro material scan of a small antique naval deck selector key made of worn gunmetal and dark nickel, warm brass undertone, cloudy gunmetal patina with tiny russet freckles and exposed polished high spots. Flat orthographic, horizontal 3:2 material sample, entire canvas filled with rubbed metal, mottled satin surface and directional fine scratches, darker on lower edge. No text or graphics or numbers, no hardware arranged on a surface, no key shape, no cutouts. A real utilitarian metal touch surface for tactile rounded buttons in a historical naval game.",
+      "width": 640,
+      "height": 427,
+      "sha256": "3994ac5473c7d1cfc559cc570a6e01e1171c412328840581a4edd0608654b078"
+    },
+    "contact-back": {
+      "source": "exec-a66e575e-0408-489e-b3f9-3eb4373b4264.png",
+      "source_sha256": "fb19b1f58c132aef0fef884d43c46296c29e239fd711343102bc012eb7d22282",
+      "prompt": "One original vertical 2:3 rectangular playing-card BACK illustration, flat front orthographic full bleed. A vintage naval intelligence file for an unidentified contact at sea, muted deep indigo and faded teal-black woven buckram bookcloth with subtle deck-worn paper marbling. Center motif stamped in pale fog-grey ink: a restrained, highly readable circular optical lens, crossed by two horizontal banks of silkscreen sea fog, no visible vessel or silhouette. Twin symmetrical thin brass-ink rules and offset crop marks around outer edge, no elaborate ornament. Graphic 1940s lithograph, quiet and low contrast except center motif, with 180-degree plausible rotational balance. Fine cotton fibre wear. Absolutely no text, lettering, alphanumerics, question marks, logos, real flags, ship, unit/class indicators, medals, ranking ribbon or cost. Fill the entire rectangular canvas as a digital print ready to attach to a card. No props or table, mockup, perspective tilt or drop shadow.",
+      "width": 420,
+      "height": 630,
+      "sha256": "30fe2c3ba39f9ba845c548a3c735aba3554b173ae1becc8ad8fa077bbbe6c9be"
+    }
+  }
+}

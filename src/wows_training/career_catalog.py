@@ -1,8 +1,7 @@
 """Version-verified ship identity metadata for public career statistics."""
 from functools import lru_cache
 
-from .ordinary_replay import CURRENT
-from .ship_traits import _build_profiles, _profiles
+from .ship_traits import LATEST_SHIP_BUILD, _build_profiles, _profiles
 
 
 # GameParams 15.9/15.10 Black Friday variants have distinct IDs. In particular,
@@ -38,9 +37,9 @@ def ship_edition(ship_id):
 @lru_cache(maxsize=1)
 def current_ship_catalog():
     """Identify localized ships without altering combat or rating reference data."""
-    builds = _build_profiles(CURRENT).get("ships", {})
+    builds = _build_profiles(LATEST_SHIP_BUILD).get("ships", {})
     catalog = {}
-    for ship_id, traits in _profiles(CURRENT).items():
+    for ship_id, traits in _profiles(LATEST_SHIP_BUILD).items():
         kind = traits.get("species")
         tier = traits.get("tier")
         if not kind or type(tier) is not int or not 1 <= tier <= 11:
@@ -48,7 +47,7 @@ def current_ship_catalog():
         catalog[ship_id] = {
             "display_name": builds.get(ship_id, {}).get("display_name"),
             "tier": tier, "species": kind, "nation": traits.get("nation"),
-            "client_build": CURRENT,
+            "client_build": LATEST_SHIP_BUILD,
         }
     return catalog
 

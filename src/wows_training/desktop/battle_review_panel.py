@@ -3,66 +3,24 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import QPointF,QRectF,QSignalBlocker,Qt,Signal
-from PySide6.QtGui import QColor,QPainter,QPen,QPolygonF,QPixmap
+from PySide6.QtCore import QPoint,QSignalBlocker,Qt,Signal
+from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (QAbstractItemView,QComboBox,QFileDialog,QGridLayout,QHBoxLayout,QHeaderView,QLabel,
     QDialog,QPushButton,QScrollArea,QStackedWidget,QTableWidget,QTableWidgetItem,QTabWidget,QVBoxLayout,QWidget)
 
 from ..battle_review import build_battle_evidence,build_review,clock_text,display,export_review
+from ..battle_overview_data import build_battle_settlement,build_battle_trend
+from ..fleet_settlement import build_fleet_settlement
 from ..ordinary_replay import METRICS,number
 from .fleet_shell import FleetPageHeader
 from .local_model_panel import LocalModelPanel
-from . import academy_palette as tone
+from .battle_settlement import BattleSettlementWidget
+from .battle_timeline import DamageTimeline,TeamTrendWidget
+from .replay_global_settlement import GlobalSettlementWidget
 from .statistics_visuals import MetricCard
 from .ui_components import align_cell,style_table
-from .analysis_surface import PRIMARY_SERIES,SECONDARY_SERIES,paint_analysis_surface
 from ..performance_evidence import selected_settlement
 from ..ribbon_assets import ribbon_icon_path
-
-
-class DamageTimeline(QWidget):
-    seek=Signal(float)
-    def __init__(self,parent=None):
-        super().__init__(parent);self.setMinimumHeight(112);self.setMaximumHeight(175)
-        self.series=([],[]);self.duration=None;self.ceiling=1.
-        self.setAccessibleName('局中伤害观测曲线')
-
-    def set_events(self,events,entity,duration):
-        self.series=([],[]);sums=[0.,0.]
-        for row in events:
-            for index,key in enumerate(('actor','target')):
-                if entity is not None and row[key]==entity:
-                    sums[index]+=row['amount'];self.series[index].append((row['clock'],sums[index]))
-        self.ceiling=max(*sums,1.);self.duration=duration;self.update()
-
-    def plot(self):return QRectF(55,28,max(1,self.width()-78),max(1,self.height()-52))
-
-    def paintEvent(self,event):
-        p=QPainter(self);p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        paint_analysis_surface(p,self.rect())
-        try:
-            rect=self.plot();p.setPen(QColor(tone.MUTED))
-            if not any(self.series) or not self.duration:
-                p.drawText(self.rect(),Qt.AlignmentFlag.AlignCenter,'缺少该舰的局中伤害观测');return
-            p.drawText(12,18,'累计观测伤害');p.setPen(QColor(PRIMARY_SERIES));p.drawText(130,18,'输出');p.setPen(QColor(SECONDARY_SERIES));p.drawText(177,18,'承伤')
-            p.setPen(QPen(QColor(tone.LINE),1));p.drawRect(rect)
-            for i in range(1,4):
-                y=rect.bottom()-rect.height()*i/4;p.drawLine(QPointF(rect.left(),y),QPointF(rect.right(),y))
-            for rows,color in zip(self.series,(PRIMARY_SERIES,SECONDARY_SERIES)):
-                if not rows:continue
-                px=rect.left();py=rect.bottom();points=[QPointF(px,py)]
-                for t,amount in rows:
-                    x=rect.left()+rect.width()*min(1,t/self.duration);y=rect.bottom()-rect.height()*amount/self.ceiling
-                    points.extend([QPointF(x,py),QPointF(x,y)]);py=y
-                points.append(QPointF(rect.right(),py));p.setPen(QPen(QColor(color),2,Qt.PenStyle.DashLine if color==SECONDARY_SERIES else Qt.PenStyle.SolidLine));p.drawPolyline(QPolygonF(points))
-            p.setPen(QColor(tone.MUTED));p.drawText(4,rect.top()+9,f'{self.ceiling/1000:.1f}k');p.drawText(int(rect.left()),self.height()-6,'00:00')
-            p.drawText(int(rect.right())-45,self.height()-6,clock_text(self.duration))
-        finally:p.end()
-
-    def mousePressEvent(self,event):
-        if event.button()==Qt.MouseButton.LeftButton and self.duration and any(self.series) and self.plot().contains(event.position()):
-            self.seek.emit((event.position().x()-self.plot().left())/self.plot().width()*self.duration)
-        super().mousePressEvent(event)
 
 
 def label(text='',name=''):
@@ -107,9 +65,16 @@ class BattleReviewPanel(QWidget):
         recording_layout.addWidget(self.recording_choice,1);recording_layout.addStretch(1)
         outer.addWidget(self.recording_row);self.recording_row.hide()
         self.tabs=QTabWidget();outer.addWidget(self.tabs,1)
-        overview=QWidget();body=QVBoxLayout(overview);body.setContentsMargins(8,8,8,5)
+        overview=QWidget();overview_layout=QVBoxLayout(overview);overview_layout.setContentsMargins(8,8,8,5)
         head=QHBoxLayout();head.addWidget(label('参战舰长'));self.player=QComboBox();self.player.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon);self.player.setMinimumContentsLength(14)
-        head.addWidget(self.player,1);self.account_button=QPushButton('查询玩家');self.account_button.clicked.connect(self.open_account);head.addWidget(self.account_button);body.addLayout(head)
+        head.addWidget(self.player,1);self.account_button=QPushButton('查询玩家');self.account_button.clicked.connect(self.open_account);head.addWidget(self.account_button)
+        self.settlement_button=QPushButton('结算图表');self.settlement_button.clicked.connect(self._show_settlement)
+        head.addWidget(self.settlement_button);overview_layout.addLayout(head)
+        self.overview_scroll=QScrollArea();self.overview_scroll.setWidgetResizable(True)
+        self.overview_scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+        overview_layout.addWidget(self.overview_scroll,1)
+        content=QWidget();body=QVBoxLayout(content);body.setContentsMargins(0,0,5,5)
+        self.overview_scroll.setWidget(content)
         tiles=QHBoxLayout();self.tiles={}
         for key in ('damage','ships_killed','scouting_damage','exp'):
             self.tiles[key]=MetricCard(METRICS[key]);tiles.addWidget(self.tiles[key],1)
@@ -122,16 +87,18 @@ class BattleReviewPanel(QWidget):
         self.ribbon_band.setFixedHeight(55)
         self.ribbon_band.hide()
         body.addWidget(self.ribbon_band)
+        self.team_trend=TeamTrendWidget();self.team_trend.seek.connect(self.seek);body.addWidget(self.team_trend)
         self.chart=DamageTimeline();self.chart.seek.connect(self.seek);body.addWidget(self.chart)
+        self.settlement=BattleSettlementWidget();body.addWidget(self.settlement)
         self.event_table=table(['录像时间','事件','记录']);self.event_table.horizontalHeader().setSectionResizeMode(2,QHeaderView.ResizeMode.Stretch)
+        self.event_table.setMinimumHeight(185)
         for col,width in ((0,95),(1,90)):
             self.event_table.horizontalHeader().setSectionResizeMode(col,QHeaderView.ResizeMode.Fixed);self.event_table.setColumnWidth(col,width)
         self.event_table.cellDoubleClicked.connect(self.jump_event);body.addWidget(self.event_table,1)
         self.event_hint=label('','subtitle');body.addWidget(self.event_hint);self.tabs.addTab(overview,'战斗概览')
-        roster_page=QWidget();roster_layout=QVBoxLayout(roster_page);self.roster_table=table(['阵营','玩家','舰船','输出伤害','击沉','结算经验'])
-        for col,width in ((0,67),(3,94),(4,65),(5,92)):
-            self.roster_table.horizontalHeader().setSectionResizeMode(col,QHeaderView.ResizeMode.Fixed);self.roster_table.setColumnWidth(col,width)
-        roster_layout.addWidget(self.roster_table);self.roster_table.cellDoubleClicked.connect(self.pick_roster);self.tabs.addTab(roster_page,'双方阵容')
+        self.fleet_settlement = GlobalSettlementWidget()
+        self.fleet_settlement.player_activated.connect(self.pick_roster)
+        self.tabs.addTab(self.fleet_settlement, '双方结算')
         self.model_panel=LocalModelPanel(host);self.model_panel.seekRequested.connect(self.seek);self.model_panel.idle.connect(self.idle);self.tabs.addTab(self.model_panel,'本地模型')
         from .single_battle_ai_panel import SingleBattleAIPanel
         self.ai_report = SingleBattleAIPanel(host, self._random_battle_evidence, self)
@@ -190,34 +157,38 @@ class BattleReviewPanel(QWidget):
     def set_report(self,report):
         self.report=report if isinstance(report,dict) and report.get('sha256') else None
         self.data=build_review(self.report,self.host.catalog) if self.report else None
+        self.team_trend.set_data(build_battle_trend(self.report,self.data) if self.data else None)
+        self.fleet_settlement.set_data(build_fleet_settlement(self.report, self.data) if self.data else None)
         path=self.host.current_replay_path() if self.report and hasattr(self.host,'current_replay_path') else None
         self.model_panel.set_source(self.report or {},path)
         random_replay = self._can_open_random_ai()
         self.tabs.setTabVisible(self._ai_report_tab, random_replay)
         self.ai_report.set_source((self.report['sha256'], self.host.current_recording_id) if random_replay else None)
         self.tabs.setVisible(bool(self.data));self.scope.setVisible(bool(self.data));self.report_button.setEnabled(bool(self.data));self.export_button.setEnabled(bool(self.data))
-        self.player.blockSignals(True);self.player.clear();self.roster_order=[]
+        self.player.blockSignals(True);self.player.clear()
         if self.data:
             d=self.data;self.summary.setText(f"{d['mode']} · {d['map']} · {d['outcome']}")
             self.scope.setText(f"{d['recorder']}　 {d['date']}　 {d['version']}　 {d['quality']}" + ('　赛后结算未知' if not d['full_result'] else ''))
-            self.roster_order=sorted(range(len(d['participants'])),key=lambda i:(d['participants'][i]['side']!='我方',d['participants'][i]['name'].casefold()))
-            roster=[];selected=0
-            for idx in self.roster_order:
+            order=sorted(range(len(d['participants'])),key=lambda i:(d['participants'][i]['side']!='我方',d['participants'][i]['name'].casefold()))
+            selected=0
+            for idx in order:
                 p=d['participants'][idx];self.player.addItem(f"{p['name']} · {p['ship']}",idx)
                 if p['name']==d['recorder']:selected=self.player.count()-1
-                roster.append([p['side'],p['name'],p['ship'],p['result']['damage'],p['result']['ships_killed'],p['result']['exp']])
-            self.player.setCurrentIndex(selected);fill(self.roster_table,roster)
-        else:self.summary.setText('未打开录像');self.scope.clear();self.roster_table.setRowCount(0)
+            self.player.setCurrentIndex(selected)
+        else:self.summary.setText('未打开录像');self.scope.clear()
         self.player.blockSignals(False);self.render_player()
 
     def render_player(self,*_):
         key=self.player.currentData();d=self.data
         if d is None or key is None:
-            self.events=[];self.chart.set_events([],None,None);self.event_table.setRowCount(0);self.ribbon_band.hide();return
+            self.events=[];self.chart.set_events([],None,None);self.event_table.setRowCount(0);self.ribbon_band.hide()
+            self.settlement.set_data(None);self.settlement_button.setEnabled(False);return
         p=d['participants'][key];entity=p['entity_id'];self.account_button.setEnabled(not p['bot'] and p['name']!='未知')
         for k,tile in self.tiles.items():tile.set_value(display(p['result'][k]))
         self._render_ribbons(entity)
-        self.chart.set_events(d['damage_events'],entity,d['clock_max']);self.events=list(d['events'])
+        self.chart.set_events(d['damage_events'],entity,d['clock_max'],d['clock_domain']);self.events=list(d['events'])
+        self.settlement.set_data(build_battle_settlement(self.report,d,entity,self.host.catalog))
+        self.settlement_button.setEnabled(True)
         hits=[hit for hit in d['damage_events'] if entity is not None and hit['target']==entity]
         if hits:
             largest=max(hits,key=lambda row:row['amount']);self.events.append({'clock':largest['clock'],'kind':'承伤','text':f"{p['name']} · 最大单次观测 {display(largest['amount'])}"})
@@ -227,6 +198,10 @@ class BattleReviewPanel(QWidget):
             self.event_hint.setText('此版分析缺少结算字段')
         self.event_hint.setVisible(bool(self.event_hint.text()))
         self.event_table.setHorizontalHeaderItem(0,QTableWidgetItem('比赛时间' if d['clock_domain']=='battle_elapsed_seconds' else '录像时间'))
+
+    def _show_settlement(self):
+        top = self.settlement.mapTo(self.overview_scroll.widget(), QPoint()).y()
+        self.overview_scroll.verticalScrollBar().setValue(top)
 
     def _render_ribbons(self, entity):
         card = selected_settlement(self.report, self.data, entity) or {}
@@ -260,8 +235,11 @@ class BattleReviewPanel(QWidget):
         row.addStretch()
         self.ribbon_band.setWidget(flow)
 
-    def pick_roster(self,row,_column):
-        if 0<=row<len(self.roster_order):self.player.setCurrentIndex(row);self.tabs.setCurrentIndex(0)
+    def pick_roster(self, participant_index):
+        index = self.player.findData(participant_index)
+        if index >= 0:
+            self.player.setCurrentIndex(index)
+            self.tabs.setCurrentIndex(0)
 
     def open_account(self):
         i=self.player.currentData()

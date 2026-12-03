@@ -1,9 +1,10 @@
 """Coastal artwork with uniform contrast behind the desktop navigation."""
-from PySide6.QtCore import QRectF, Qt
-from PySide6.QtGui import QColor, QLinearGradient, QPainter
+from PySide6.QtCore import QLineF, QRectF, Qt
+from PySide6.QtGui import QBrush, QColor, QLinearGradient, QPainter, QPen, QTransform
 from PySide6.QtWidgets import QFrame
 
 from .naval_assets import default_naval_assets
+from .ui_materials import ui_material
 
 
 class HarborSidebar(QFrame):
@@ -13,6 +14,12 @@ class HarborSidebar(QFrame):
         self.setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent)
         self.setProperty('backgroundEffect', True)
         self._background_enabled = True
+        cloth = ui_material('ink-cloth')
+        nickel = ui_material('brushed-nickel')
+        self._cloth = QBrush(cloth) if not cloth.isNull() else QBrush()
+        self._cloth.setTransform(QTransform.fromScale(.56, .56))
+        self._nickel = QBrush(nickel) if not nickel.isNull() else QBrush()
+        self._nickel.setTransform(QTransform.fromScale(.4, .4))
         try:
             self._art = default_naval_assets().background('harbor-sidebar')
         except (OSError, ValueError):
@@ -38,28 +45,40 @@ class HarborSidebar(QFrame):
             return
         painter = QPainter(self)
         try:
-            if self._background_enabled and self._art is not None:
-                painter.fillRect(area, QColor('#203A56'))
+            painter.fillRect(area, QColor('#223244'))
+            if self._background_enabled:
                 painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
                 painter.save()
-                painter.setOpacity(.50)
-                painter.drawImage(area, self._art, self._source_rect(area))
+                if self._art is not None:
+                    painter.setOpacity(.62)
+                    painter.drawImage(area, self._art, self._source_rect(area))
+                painter.setOpacity(.24)
+                painter.fillRect(area, self._cloth)
                 painter.restore()
-            else:
-                painter.fillRect(area, QColor('#58718B'))
-            self._paint_frame(painter, area)
+                self._paint_frame(painter, area)
         finally:
             painter.end()
 
-    @staticmethod
-    def _paint_frame(painter, area):
+    def _paint_frame(self, painter, area):
         height = area.height()
         right = area.right()
+        shade = QLinearGradient(0, 0, right*.5, height)
+        for stop, color in ((0, '#66243042'), (.30, '#172c3b52'), (.62, '#35202c41'), (1, '#a319293b')):
+            shade.setColorAt(stop, QColor(color))
+        painter.fillRect(area, shade)
+        # Bound edge of the navigation cover with a single stitched seam.
+        painter.fillRect(QRectF(right-7, 0, 7, height), QColor('#202e3c'))
+        painter.save()
+        painter.setOpacity(.54)
+        painter.fillRect(QRectF(right-4, 0, 3, height), self._nickel)
+        painter.restore()
+        stitch = QPen(QColor(226, 213, 180, 88), 1)
+        stitch.setDashPattern([3., 5.])
+        painter.setPen(stitch)
+        painter.drawLine(QLineF(right-8.5, 3, right-8.5, height-3))
         seam = QLinearGradient(0, 0, 0, height)
-        seam.setColorAt(0, QColor(132, 223, 253, 230))
-        seam.setColorAt(.57, QColor(103, 217, 250, 82))
-        seam.setColorAt(.88, QColor(124, 225, 247, 205))
-        seam.setColorAt(1, QColor(238, 112, 176, 182))
-        painter.fillRect(QRectF(right-1, 0, 1, height), seam)
-        painter.fillRect(QRectF(0, height-58, 3, 37), QColor(101, 219, 248, 170))
-        painter.fillRect(QRectF(0, height-18, 3, 6), QColor(249, 122, 185, 177))
+        seam.setColorAt(0, QColor('#ebd2a2'))
+        seam.setColorAt(.24, QColor('#7c786c'))
+        seam.setColorAt(.60, QColor('#adaea1'))
+        seam.setColorAt(1, QColor('#d0ab6e'))
+        painter.fillRect(QRectF(right-5, 0, 1, height), seam)

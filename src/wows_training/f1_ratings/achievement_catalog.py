@@ -1,4 +1,4 @@
-"""Player-facing text and rarity from the approved 66-row achievement sheet."""
+"""Player-facing achievement catalogue and progression rules."""
 
 # Stable ID: (category, name, rarity, requirement, flavor text).
 ACHIEVEMENT_COPY = {
@@ -116,7 +116,7 @@ ACHIEVEMENT_COPY = {
     "yodo_100": ("mastery", "金锣肉粒多", "罕见",
         "淀的随机战累计场次 ≥ 100 场",
         "We are yodo BROS！"),
-    "destroyer_elite": ("fleet", "llk", "传奇",
+    "destroyer_elite": ("fleet", "人类英雄单位", "神话",
         "随机战总场次 ≥ 8,000 场、总胜率 ≥ 70%，且驱逐舰场次占比 ≥ 35%",
         "ID:fish6669696"),
     "die_hard_50": ("battle", "肘过一下", "史诗",
@@ -132,8 +132,14 @@ ACHIEVEMENT_COPY = {
         "克里斯托弗的随机战场次 > 克里斯托弗·哥伦布的随机战场次",
         "国会批给我1800w建船，我："),
     "high_tier_submarines_all": ("collection", "租用战舰“阜姆”已到期", "史诗",
-        "历史正式实装的全部 8 级及以上潜艇，每艘随机战累计场次均 ≥ 10 场",
+        "全部正式实装的全部 8 级及以上潜艇，每艘随机战累计场次均 ≥ 10 场",
         "[卖掉了]"),
+    "high_tier_carriers_all_40": ("collection", "Tier_X_CV_Aquila", "史诗",
+        "至少 15 艘不同的正式实装 8 级及以上航母，每艘随机战累计场次均 ≥ 40 场",
+        "没的说兄弟们这个是真没马"),
+    "superships_all_80": ("collection", "关中王", "史诗",
+        "全部正式实装的超级战舰，每艘随机战累计场次均 ≥ 80 场",
+        "我有两艘宝船：一艘是沉舰者，一艘是合众国"),
     "essex_scouting": ("mastery", "洛茜", "传奇",
         "埃塞克斯的随机战场次 ≥ 40 场、单野占比 ≥ 50%，且场均造成伤害 ≤ 120,000 点、场均侦察伤害 ≥ 200,000 点",
         "妈妈给我拉个烟"),
@@ -188,9 +194,21 @@ ACHIEVEMENT_COPY = {
     "hildebrand_38": ("mastery", "新型海战思维", "普通",
         "希尔布兰德的随机战累计场次 ≥ 38 场",
         "无语，典型的传统达利特海战思维"),
-    "account_age": ("career", "老资历", "传奇",
+    "account_age_2": ("career", "沉默的大多数", "普通",
+        "账号注册满 2 年",
+        "你好，我玩XXXX的"),
+    "account_age_4": ("career", "窝P", "罕见",
+        "账号注册满 4 年",
+        "现↑在↓后↑悔↓，已经太晚辣"),
+    "account_age_6": ("career", "海上幽灵", "稀有",
+        "账号注册满 6 年",
+        "我依旧是世一区"),
+    "account_age_8": ("career", "牢船长", "史诗",
+        "账号注册满 8 年",
+        "哈哈哈男人什么罐头我说"),
+    "account_age_10": ("career", "活化石", "传奇",
         "账号注册满 10 年",
-        "老资历我敬你"),
+        "夜之城没有活着的传奇"),
     "thunderer_kurfurst": ("fleet", "苦命鸳鸯", "稀有",
         "雷神与大选帝侯各自在随机战累计出战 ≥ 325 场",
         "再无话说，速速动手"),
@@ -201,3 +219,47 @@ ACHIEVEMENT_COPY = {
         "累计获得「轻伤不下火线！」成就 ≥ 200 次",
         "谁来与我同去！"),
 }
+
+ACCOUNT_AGE_YEARS = (2, 4, 6, 8, 10)
+_PROGRESSION = {
+    "premium_special": ("premium_1", "premium_10", "premium_10_pct", "premium_25_pct",
+                        "premium_50_pct", "premium_75_pct", "premium_90_pct", "premium_all"),
+    "steel": ("steel_1", "steel_5", "steel_10", "steel_15", "steel_20"),
+    "account_age": tuple(f"account_age_{years}" for years in ACCOUNT_AGE_YEARS),
+}
+_RARITY_RANK = {rarity: rank for rank, rarity in enumerate(("普通", "罕见", "稀有", "史诗", "传奇", "神话"))}
+_PROGRESSION_RANKS = {
+    identifier: (family, (_RARITY_RANK[ACHIEVEMENT_COPY[identifier][2]], stage))
+    for family, levels in _PROGRESSION.items() for stage, identifier in enumerate(levels)
+}
+
+
+def canonical_achievement_id(identifier):
+    return "account_age_10" if identifier == "account_age" else identifier
+
+
+def highest_earned_achievement_rows(rows):
+    """Return earned records, keeping one winner from each explicit progression."""
+    chosen = {}
+    for index, row in enumerate(rows):
+        if row.get("status") != "earned":
+            continue
+        raw_id = row.get("id")
+        identifier = canonical_achievement_id(raw_id)
+        progression = _PROGRESSION_RANKS.get(identifier)
+        if progression:
+            family, priority = progression
+            key = ("series", family)
+        else:
+            key = ("id", identifier) if identifier else ("row", index)
+            priority = (0, 0)
+        # Find the current record before using stale copy from an older snapshot.
+        preference = (*priority, identifier == raw_id)
+        if key in chosen and chosen[key][0] >= preference:
+            continue
+        if identifier != raw_id:
+            group, name, rarity, requirement, description = ACHIEVEMENT_COPY[identifier]
+            row = dict(row, id=identifier, group=group, name=name, rarity=rarity,
+                       requirement=requirement, description=description)
+        chosen[key] = (preference, row)
+    return [row for _, row in chosen.values()]

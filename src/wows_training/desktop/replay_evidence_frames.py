@@ -12,8 +12,9 @@ from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPen, QPolygonF
 
 from ..replay_context_evidence import _ReplayObservations
 from ..replay_intel import ReplayIntel, number
-from ..replay_storyboard import MAX_SHEET_PNG_BYTES, STORYBOARD_KIND, build_replay_storyboard_rows
+from ..replay_storyboard import MAX_SHEET_PNG_BYTES, MAX_SHEETS, STORYBOARD_KIND, build_replay_storyboard_rows
 from ..replay_battle_state import ReplayBattleState
+from ..battle_trend_evidence import TREND_KIND, battle_trend_fact
 from ..replay_grid import GRID_ROWS, location_label
 from ..ship_traits import ship_display_name
 from .combat_layers import draw_ship_symbol, health_fraction, ship_kind
@@ -498,21 +499,58 @@ def _sequence_images(report, selected, canvas, observed, players, tracks, ship_c
     return frames
 
 
+def _trend_image(report, selected):
+    from ..battle_review import build_review
+    from .battle_trend_evidence_chart import trend_evidence_chart
+
+    sha = report.get('sha256')
+    version = str(report.get('replay_version') or '').replace(',', '.')
+    arena = report.get('arena_id')
+    battle = f'arena:{version}:{arena}' if arena else f'replay:{sha}'
+    domain = 'battle_elapsed_seconds' if report.get('multiview') else 'packet_clock'
+    for row in selected:
+        if (row.get('kind') != TREND_KIND or not row.get('id') or row.get('source_sha') != sha
+                or row.get('clock_domain') != domain or row.get('battle_id') != battle):
+            continue
+        entities = row.get('entity_ids') or []
+        if len(entities) > 1:
+            continue
+        focus = entities[0] if entities else None
+        details = row.get('details')
+        if not isinstance(details, dict) or not isinstance(details.get('samples'), list):
+            continue
+        include_estimates = any(isinstance(sample, dict) and 'estimated_hp' in sample for sample in details['samples'])
+        actual = battle_trend_fact(report, build_review(report), focus,
+                                   legacy='opening_hp' not in details, include_estimates=include_estimates)
+        if not actual or any(actual.get(key) != row.get(key) for key in ('clock_start', 'clock_end', 'details')):
+            continue
+        image = trend_evidence_chart(actual['details'], domain)
+        png = _png(image) if image is not None else None
+        if png:
+            return [{'evidence_id': row['id'], 'source_sha': sha, 'battle_id': battle,
+                     'clock_domain': domain, 'clock': actual['clock_start'], 'png_base64': png}]
+    return []
+
+
 def build_replay_evidence_frames(report, selected_rows, *, ship_catalog=None):
-    """Render selected storyboard pages or up to three historical spot illustrations."""
+    """Render selected storyboards or spot illustrations and the selected trend."""
     if not isinstance(report, dict) or report.get('framing_error') or report.get('status') == 'failed':
         return []
     selected = list(selected_rows)
+    trend = _trend_image(report, selected) if any(row.get('kind') == TREND_KIND for row in selected) else []
     sequences = [row for row in selected if row.get('kind') == STORYBOARD_KIND]
     candidates = list(_eligible(report, selected))
     if not candidates and not sequences:
-        return []
+        return trend
     source = _map_source(report, ship_catalog)
     if source is None:
-        return []
+        return trend
     canvas, observed, players, tracks = source
     if sequences:
-        return _sequence_images(report, sequences, canvas, observed, players, tracks, ship_catalog)
+        sheets = _sequence_images(report, sequences, canvas, observed, players, tracks, ship_catalog)
+        if len(sheets) + len(trend) > MAX_SHEETS:
+            sheets[-2:-1] = []  # Reserve one image for the trend and preserve the final storyboard.
+        return sheets + trend
     pool = []
     for row, clock in candidates:
         points = _map_positions(canvas, observed, tracks, clock)
@@ -533,7 +571,7 @@ def build_replay_evidence_frames(report, selected_rows, *, ship_catalog=None):
     # widely separated clocks. Never invent extra moments to meet the image limit.
     taken = []
     priority = list(_TITLES)
-    while pool and len(taken) < 3:
+    while pool and len(taken) + len(trend) < 3:
         kinds = {row['kind'] for row, _, _ in taken}
         def rank(candidate):
             row, clock, _ = candidate
@@ -549,7 +587,7 @@ def build_replay_evidence_frames(report, selected_rows, *, ship_catalog=None):
         if png:
             frames.append({'evidence_id': row['id'], 'source_sha': row['source_sha'], 'battle_id': row['battle_id'],
                            'clock_domain': row['clock_domain'], 'clock': clock, 'png_base64': png})
-    return frames
+    return frames + trend
 
 
 def library_evidence_frames(analysis, selected_rows, *, library, recordings, bundle, ship_catalog):
@@ -563,7 +601,7 @@ def library_evidence_frames(analysis, selected_rows, *, library, recordings, bun
     groups = {}
     for row in selected_rows:
         sha = row.get('source_sha')
-        eligible = row.get('kind') in _TITLES or single_view and row.get('kind') == STORYBOARD_KIND
+        eligible = row.get('kind') in _TITLES or row.get('kind') == TREND_KIND or single_view and row.get('kind') == STORYBOARD_KIND
         if (eligible and number(row.get('clock_start')) and isinstance(sha, str)
                 and re.fullmatch('[0-9a-f]{64}', sha)):
             key = (row.get('battle_id'), sha, row.get('clock_domain'))

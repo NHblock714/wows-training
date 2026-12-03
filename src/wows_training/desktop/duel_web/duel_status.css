@@ -1,0 +1,141 @@
+/* Effects are clipped to the photographic window, beneath all printed information. */
+:is(.board-card,.hand-card) .ship-fx,:is(.board-card,.hand-card) .ship-fx > span {
+  pointer-events:none; position:absolute; inset:0; overflow:hidden; border-radius:inherit;
+}
+:is(.board-card,.hand-card) .ship-fx {z-index:1}
+:is(.board-card,.hand-card) .ship-fx > .hull-fx-box {
+  inset:4% 1% 3%;container-type:size;display:flex;align-items:center;justify-content:center;overflow:visible;
+}
+.hull-fx-anchor {display:block;position:relative;line-height:0}
+.hull-fx-anchor > img {display:block;visibility:hidden;width:auto;height:auto;max-width:100cqw;max-height:100cqh}
+.hull-fx-anchor > span {position:absolute;inset:0;pointer-events:none}
+.ship-fx i {display:block; position:absolute; pointer-events:none}
+.ship-fx-fog i {
+  width:100%; height:64%; bottom:1%; left:-15%;
+  background:url(sea-smoke.webp) center bottom/100% 100% no-repeat;
+  opacity:.82; animation:sea-fog-drift 6.5s ease-in-out infinite alternate;
+}
+.ship-fx-fog i:nth-child(2){bottom:15%;left:15%;opacity:.65;animation-delay:-3s;animation-direction:alternate-reverse}
+.ship-fx-fog i:nth-child(3){bottom:7%;left:-2%;width:110%;opacity:.42;animation-delay:-1s}
+.ship-fx-fog i:nth-child(2){background-image:url(native_fx/smoke.webp);background-size:800% 100%;background-position:42.85% center}
+[data-state~=fuel_smoke] .ship-fx-fog i {filter:sepia(.4) brightness(.8);animation-duration:3.1s}
+.board-card[data-state~=short_smoke] .ship-fx .ship-fx-fog {inset:28% 4% 0}
+[data-state~=creeping_smoke] .ship-fx-fog i {height:49%;width:130%;animation-duration:9s}
+@keyframes sea-fog-drift {from{transform:translate(-5%,4%) scale(.98)}to{transform:translate(9%,-4%) scale(1.1)}}
+.ship-fx-radar i:first-child,.ship-fx-patrol i:first-child {
+  width:65%; aspect-ratio:1; left:18%; top:8%; border-radius:50%;
+  border:1px solid #86dac1; background:conic-gradient(transparent 72%,#81efba66 97%,#b8ffca 99%,transparent);
+  animation:scope-turn 3.8s linear infinite;
+}
+.ship-fx-radar i:nth-child(2){inset:32% 35%;border:1px dashed #225a49;border-radius:50%}
+.ship-fx-radar i:nth-child(3),.ship-fx-sonar i:nth-child(3){inset:8% 5% auto auto;width:17px;height:17px;
+  border:none;box-shadow:none;animation:none;background:transparent url(native_fx/radar.webp) center/contain no-repeat}
+.ship-fx .ship-fx-sonar i:nth-child(3){background-image:url(native_fx/hydro.webp);border:none;box-shadow:none;animation:none}
+@keyframes scope-turn{to{transform:rotate(360deg)}}
+.ship-fx-sonar i,.ship-fx-depth i {
+  inset:35% 21% 16%; border:2px solid #78d8eb; border-radius:50%; box-shadow:inset 0 1px #225d77;
+  animation:sea-sound 3s ease-out infinite;
+}
+.ship-fx-sonar i:nth-child(2),.ship-fx-depth i:nth-child(2){animation-delay:-1s}
+.ship-fx-sonar i:nth-child(3),.ship-fx-depth i:nth-child(3){animation-delay:-2s}
+@keyframes sea-sound {0%{opacity:.92;transform:scale(.28)}100%{opacity:0;transform:scale(1.7)}}
+.ship-fx-depth {background:linear-gradient(0deg,#12465e99,transparent)}
+.ship-fx-depth i {top:66%;bottom:7%;border-color:#a8d5ce}
+.ship-fx-wake i {
+  left:-29%;bottom:-11%;width:93%;height:40%;opacity:.96;
+  background:transparent url(native_fx/wake.webp) 0% bottom / 800% 100% no-repeat;
+  filter:brightness(1.9) drop-shadow(0 1px 1px #225762ae);
+  animation:hull-sprites 1.9s steps(7,end) infinite alternate;
+}
+.ship-fx-wake::before {
+  content:"";position:absolute;inset:83% 0 -1% -21%;
+  background:radial-gradient(ellipse at 58% 52%,#527a80a6 0 28%,transparent 69%);
+}
+.ship-fx-wake i:nth-child(2){bottom:-3%;left:44%;width:61%;height:23%;opacity:.82;animation-delay:-.9s}
+.ship-fx-wake i:nth-child(3){bottom:-9%;left:63%;width:62%;height:52%;background-image:url(native_fx/splash.webp);animation-delay:-.5s}
+.ship-fx-patrol i:first-child {border:1px dashed #ffe9a8;background:none;animation-duration:6s}
+.ship-fx-patrol i:first-child::after {content:'';position:absolute;top:4%;left:16%;width:8px;height:8px;
+  background:#f3e4af;clip-path:polygon(50% 0,65% 38%,100% 68%,63% 57%,58% 100%,42% 100%,37% 57%,0 68%,35% 38%)}
+.ship-fx-repair i,.ship-fx-fire i,.ship-fx-command i {left:16%;bottom:10%;width:11px;height:11px;
+  background:#7cf3a3;clip-path:polygon(32% 0,68% 0,68% 32%,100% 32%,100% 68%,68% 68%,68% 100%,32% 100%,32% 68%,0 68%,0 32%,32% 32%);
+  animation:deck-rise 2.1s ease-out infinite}
+.ship-fx :is(.ship-fx-repair,.ship-fx-fire,.ship-fx-command) i:nth-child(2){left:76%;animation-delay:-.85s}
+.ship-fx :is(.ship-fx-repair,.ship-fx-fire,.ship-fx-command) i:nth-child(3){left:54%;animation-delay:-1.4s}
+.ship-fx-fire {
+  background:radial-gradient(ellipse at 36% 96%,#f8ac403b,transparent 62%),
+    linear-gradient(to top,#491f0f78,transparent 17%);
+}
+.ship-fx .ship-fx-fire::before {
+  content:"";position:absolute;left:4%;bottom:6%;width:78%;height:61%;opacity:.34;
+  background:url(native_fx/smoke.webp) 42.85% center / 800% 100% no-repeat;
+  filter:brightness(.48) sepia(.18);animation:scorch-smoke 3.2s ease-in-out infinite alternate;
+}
+.ship-fx .ship-fx-fire i {
+  clip-path:none;left:4%;bottom:1%;width:48%;height:65%;
+  background:transparent url(native_fx/deck-fire.webp) 0% bottom / 800% 100% no-repeat;
+  animation:hull-sprites .95s steps(7,end) infinite alternate;
+}
+.ship-fx .ship-fx-fire i:nth-child(2){left:32%;bottom:2%;width:34%;height:46%;animation-delay:-.43s}
+.ship-fx .ship-fx-fire i:nth-child(3){left:55%;bottom:4%;width:30%;height:34%;animation-delay:-.76s}
+.ship-fx .ship-fx-flood::before {
+  content:"";position:absolute;inset:77% -3% -3%;border-radius:44%;
+  background:linear-gradient(174deg,transparent 6%,#a5c7cc95 14%,#3b6a75a1 24%,#284852c4 88%);
+  mask-image:radial-gradient(ellipse,#000 37%,#0009 67%,transparent 75%);
+  animation:water-ingress 2.8s ease-in-out infinite alternate;
+}
+.ship-fx .ship-fx-flood i {
+  bottom:-8%;left:0;width:84%;height:42%;background:url(native_fx/wake.webp) 0% bottom/800% 100% no-repeat;
+  animation:hull-sprites 1.7s steps(7,end) infinite alternate;
+}
+.ship-fx .ship-fx-flood i:nth-child(2) {left:53%;bottom:-1%;width:30%;height:43%;background-image:url(native_fx/splash.webp);animation-delay:-.55s}
+.ship-fx .ship-fx-flood i:nth-child(3) {left:41%;bottom:-8%;width:65%;height:33%;animation-delay:-1s}
+@keyframes hull-sprites {from{background-position:0% bottom}to{background-position:100% bottom}}
+@keyframes scorch-smoke {from{transform:translate(0,2%) scale(.9)}to{transform:translate(10%,-8%) scale(1.08)}}
+@keyframes water-ingress {from{transform:translateY(4%) rotate(-2deg)}to{transform:translateY(-9%) rotate(2deg)}}
+.ship-fx-command i {background:#f4d58c;clip-path:polygon(50% 10%,100% 65%,92% 90%,50% 49%,8% 90%,0 65%)}
+@keyframes deck-rise{0%{opacity:.1;transform:translateY(4px)}25%{opacity:1}100%{opacity:.1;transform:translateY(-36px)}}
+.ship-fx .ship-fx-repair i {clip-path:none;background:transparent url(native_fx/repair.webp) center/contain no-repeat;width:18px;height:18px}
+.ship-fx .ship-fx-sonar i:not(:last-child){background:url(native_fx/sonar-pulse.webp) center/100% 100% no-repeat}
+.ship-fx-loader {background:repeating-linear-gradient(120deg,transparent 0 8px,#b6924480 8px 11px) left bottom / 100% 6px no-repeat}
+#world.quiet .ship-fx i {animation:none}
+@media(prefers-reduced-motion:reduce){.ship-fx i{animation:none!important}}
+/* The cloud remains visible over an empty berth and leaves the slot's hit area free. */
+.slot .slot-smoke {
+  position:absolute;z-index:4;left:3px;bottom:38%;display:flex;align-items:center;gap:3px;
+  padding:2px 5px;max-width:calc(100% - 6px);pointer-events:none;
+  border:1px solid #a3b6ae;border-radius:2px;background:#304943ed;color:#f3f0de;
+  font:650 10px/1.3 var(--duel-body);white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.slot.empty .slot-smoke {bottom:18%}
+.slot .berth-smoke-cloud {
+  position:absolute;inset:30% 1% 13%;pointer-events:none;
+  background:url(sea-smoke.webp) center bottom/100% 100% no-repeat;
+  opacity:.78;animation:sea-fog-drift 6.5s ease-in-out infinite alternate;
+}
+#world.quiet .berth-smoke-cloud {animation:none}
+@media(prefers-reduced-motion:reduce){.slot .berth-smoke-cloud{animation:none}}
+.slot-smoke i {
+  flex:none;width:14px;height:9px;border-radius:50%;
+  background:url(sea-smoke.webp) center bottom/140% 150% no-repeat #81978d;
+}
+.map-plate .map-smoke {
+  position:absolute;z-index:1;transform:translate(-50%,-50%);box-sizing:border-box;pointer-events:none;
+  border:1px dashed #d9e6d7;background:radial-gradient(ellipse,#cddecec9,#8aa99b7a 55%,#c6d8c36e 90%);border-radius:50%;
+}
+.map-smoke::after {content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;transform:translate(-50%,-50%);border-radius:50%;background:#e4ecda}
+.map-plate.large .map-smoke {z-index:2}
+.map-plate.large .map-smoke::after {
+  content:"烟";left:100%;top:0;width:auto;height:auto;padding:0 2px;transform:translate(1px,-95%);
+  border:1px solid #a1b3a6;border-radius:2px;background:#2d473ee6;color:#edf1e3;font:650 9px/1.3 var(--duel-body);
+}
+.map-smoke:not([data-smoke-kind="smoke"]) {width:4px;height:4px;border-style:solid}
+.map-plate.large .map-smoke[data-smoke-kind="fuel_smoke"]::after {content:"燃"}
+.map-plate.large .map-smoke[data-smoke-kind="creeping_smoke"]::after {content:"徐"}
+.smoke-chart-summary {display:block;color:#355146;font:650 11px/1.4 var(--duel-body);text-align:center}
+.chart-smoke-list h3 {margin:6px 0 3px;color:#304a3e;font-size:14px}
+.chart-smoke-list ul {padding:0;margin:0;list-style:none}
+.chart-smoke-list li {display:flex;gap:3px 6px;align-items:baseline;flex-wrap:wrap;padding:3px 0;border-top:1px dotted #918d76;color:#3e5345;font-size:12px}
+.chart-smoke-list li span {margin-left:auto;font-variant-numeric:tabular-nums}
+#world .smoke-cover {margin:6px 0;padding:5px 7px;border-inline-start:2px solid #a7b48e;background:#e0e5cf;color:#30493e;font:650 12px/1.45 var(--duel-body)}
+#world .smoke-cover small {display:block;color:#41574c;font-size:11px}
+[data-smoke-detail]:empty {display:none}

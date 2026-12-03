@@ -1,0 +1,206 @@
+{
+  "build": "13699633",
+  "indices": {
+    "gui.idx": "c33efcd812085b24b67f3b49ef6cd3a7aac3574f82227ff0775e626b106f1d72",
+    "particles.idx": "7c272d89fd66010d8eac042f369e5a8107b04c9582a5c6387b1270a8028b59d4"
+  },
+  "assets": {
+    "radar.webp": {
+      "index": "gui.idx",
+      "package": "gui_0001.pkg",
+      "path": "gui/consumables/consumable_PCY020_RLSSearchPremium.png",
+      "crc32": "15174f25",
+      "sha256": "09880a84b6948e917b32f9d45ef79b1d04d5907b9ca7a08f98089d0e73798596",
+      "source_size": [
+        60,
+        60
+      ],
+      "output_size": [
+        60,
+        60
+      ],
+      "output_sha256": "cc4058c5c0abbde68be6e9b06b86ea964c6b58132cd58818e513c0246f0231a4"
+    },
+    "hydro.webp": {
+      "index": "gui.idx",
+      "package": "gui_0001.pkg",
+      "path": "gui/consumables/consumable_PCY016_SonarSearchPremium.png",
+      "crc32": "606ec036",
+      "sha256": "45abef2df6c47212db59c004dda143c81b42db584109c26392c4b7303c96d538",
+      "source_size": [
+        60,
+        60
+      ],
+      "output_size": [
+        60,
+        60
+      ],
+      "output_sha256": "b33fa3b1d257b69d5a677d643d0b20f80910ec76be465cc234e78e6058a19830"
+    },
+    "torpedo.webp": {
+      "index": "gui.idx",
+      "package": "gui_0001.pkg",
+      "path": "gui/ammo/torpedo.png",
+      "crc32": "b86e31de",
+      "sha256": "79175227cac9cd6ecce2bb909517e754731e16ca608af27ae33f5de513a58b2c",
+      "source_size": [
+        60,
+        60
+      ],
+      "output_size": [
+        60,
+        60
+      ],
+      "output_sha256": "4229ec13baece23f926f64e8a8a6542944a6e465794167cf068e4d8c2f4551a2"
+    },
+    "sonar-pulse.webp": {
+      "index": "gui.idx",
+      "package": "gui_0001.pkg",
+      "path": "gui/battle_hud/markers/hydrophone_zone/icon_hydrophone_round.png",
+      "crc32": "0d51dfa4",
+      "sha256": "55137f1a99cde25d24aa123a5d6994c434a6226ca3c4900f062cbe82ffa549b0",
+      "source_size": [
+        53,
+        53
+      ],
+      "output_size": [
+        53,
+        53
+      ],
+      "output_sha256": "4f45399a4244abc014f982073307c3762e51f9c92a8603c8fb7152f8c5576a60"
+    },
+    "deck-fire.webp": {
+      "index": "particles.idx",
+      "package": "particles_0001.pkg",
+      "path": "particles/animated/ScreenFire_8x8.dds",
+      "crc32": "ff82abf8",
+      "sha256": "9d5e3df09a8d8e519e7cfd969d285de09b1c534f60830346ee84cb99874d35dd",
+      "source_size": [
+        512,
+        512
+      ],
+      "input_grid": 8,
+      "frame_indices": [
+        4,
+        10,
+        16,
+        22,
+        28,
+        34,
+        41,
+        48
+      ],
+      "output_size": [
+        512,
+        64
+      ],
+      "output_sha256": "4286cc5fb27360c6bd26ae1ddfbd6fe1d2fe43d3d2583ff05c8c3a03ea809356"
+    },
+    "smoke.webp": {
+      "index": "particles.idx",
+      "package": "particles_0001.pkg",
+      "path": "particles/animated/Smoke_1_white_8x8.dds",
+      "crc32": "bfbfccdd",
+      "sha256": "9dcd1e8e2cafb3cf7f0318222d2e734c3670eb6def55bb66f5dd5d5717477f77",
+      "source_size": [
+        512,
+        512
+      ],
+      "input_grid": 8,
+      "frame_indices": [
+        2,
+        8,
+        13,
+        19,
+        25,
+        32,
+        40,
+        48
+      ],
+      "output_size": [
+        512,
+        64
+      ],
+      "output_sha256": "a1aeb2b34eac23dfacc7cb32e3bce7fc09c6013dc8fdbe518416ed6cc0a5735d"
+    },
+    "wake.webp": {
+      "index": "particles.idx",
+      "package": "particles_0001.pkg",
+      "path": "particles/animated/top_wave_foam_color_6x6.dds",
+      "crc32": "fbe29e16",
+      "sha256": "052faf0e84124243e7240d1166df0faedaa1e488fdcb9554e9f587dbe518fe55",
+      "source_size": [
+        512,
+        512
+      ],
+      "input_grid": 6,
+      "frame_indices": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31
+      ],
+      "output_size": [
+        512,
+        64
+      ],
+      "output_sha256": "75276d43e91eb6ddae0c38a8d858a1fe48351fd1078a16663161682f48044f06"
+    },
+    "splash.webp": {
+      "index": "particles.idx",
+      "package": "particles_0001.pkg",
+      "path": "particles/animated/Water_splashes_7x7.dds",
+      "crc32": "26480eb3",
+      "sha256": "9b2152f09b9f30ab8863abac81fee7bc6a2e39e7d42416d828756b5bfc3b24aa",
+      "source_size": [
+        512,
+        512
+      ],
+      "input_grid": 7,
+      "frame_indices": [
+        1,
+        5,
+        9,
+        14,
+        19,
+        25,
+        32,
+        39
+      ],
+      "output_size": [
+        512,
+        64
+      ],
+      "output_sha256": "9a2096e42e41f999e8f44e04418e6073ed7bbcf728e31118328113d6208e99ff"
+    },
+    "repair.webp": {
+      "index": "particles.idx",
+      "package": "particles_0001.pkg",
+      "path": "particles/animated/Cross2.dds",
+      "crc32": "8003d1c6",
+      "sha256": "6d0a26258d10ee116721ddef73c06b83303f83842ab19ac0cdc4966516db3b92",
+      "source_size": [
+        128,
+        128
+      ],
+      "input_grid": 1,
+      "frame_indices": [
+        0
+      ],
+      "tint_rgb": [
+        148,
+        255,
+        192
+      ],
+      "output_size": [
+        64,
+        64
+      ],
+      "output_sha256": "c3c1f4992a85c6b55b26903ec9169b5bd0f94d5e7af7d80d139f2d11fb95536b"
+    }
+  }
+}

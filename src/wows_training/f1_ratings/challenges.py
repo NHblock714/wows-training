@@ -8,7 +8,7 @@ from ..achievement_ship_rosters import historical_ship_roster
 from ..career_catalog import current_ship_catalog, ship_edition
 from ..career_rating import ratio, ship_display_name
 from ..public_stats import normalize_battle_achievements
-from .achievement_catalog import ACHIEVEMENT_COPY
+from .achievement_catalog import ACCOUNT_AGE_YEARS, ACHIEVEMENT_COPY, highest_earned_achievement_rows
 
 
 @dataclass(frozen=True)
@@ -264,7 +264,7 @@ def _ship_advantage(left, right):
     return measure
 
 
-def _roster(kind, *, percent=False, every=False):
+def _roster(kind, *, percent=False, every=False, minimum_battles=1):
     def measure(evidence):
         roster = historical_ship_roster(kind, evidence.region)
         members = roster.ship_ids
@@ -276,7 +276,8 @@ def _roster(kind, *, percent=False, every=False):
                 return min(battles.values()), True
             return (0, True) if evidence.fleet_complete else (None, False)
         complete = evidence.fleet_complete and roster.complete
-        value = len(battles) / len(members) * 100 if percent else len(battles)
+        qualifying = sum(count >= minimum_battles for count in battles.values())
+        value = qualifying / len(members) * 100 if percent else qualifying
         return (value, complete) if complete or value else (None, False)
     return measure
 
@@ -400,6 +401,8 @@ CHALLENGES = (
     _challenge("alabama_vl", 1, "场", _named_ship("3741267952")),
     _challenge("christopher_colombo", 1, "场", _ship_advantage(_named_ship("4253956080"), _named_ship("4179572464"))),
     _challenge("high_tier_submarines_all", 10, "场", _roster("submarine", every=True)),
+    _challenge("high_tier_carriers_all_40", 15, "艘", _roster("aircraft_carrier", minimum_battles=40)),
+    _challenge("superships_all_80", 80, "场", _roster("supership", every=True)),
     _challenge("essex_scouting", 200_000, "点",
                _requires(_named_ship(_ESSEX, "avg_scouting"),
                          _at_least(_named_ship(_ESSEX), 40),
@@ -416,7 +419,7 @@ CHALLENGES = (
     _challenge("premium_all", 100, "%", _roster("premium_special", percent=True)),
     *(_challenge(f"steel_{target}", target, "艘", _roster("steel")) for target in (1, 5, 10, 15, 20)),
     _challenge("hildebrand_38", 38, "场", _named_ship("3550394160")),
-    _challenge("account_age", 10, "年", _account_age),
+    *(_challenge(f"account_age_{years}", years, "年", _account_age) for years in ACCOUNT_AGE_YEARS),
     _challenge("thunderer_kurfurst", 325, "场",
                _requires(_named_ship(_KURFURST), _at_least(_named_ship("3760142288"), 325))),
     _challenge("unsinkable_10", 10, "次", _award("UNSINKABLE")),
@@ -484,4 +487,5 @@ def evaluate_challenges(account, fleet, achievements=None, *, encyclopedia=None,
 
 def get_completed_challenges(gallery):
     """Keep the completed challenge tuples used by the F1 scoring integration."""
-    return [(row["name"], row["requirement"], row["description"]) for row in gallery if row["status"] == "earned"]
+    return [(row["name"], row["requirement"], row["description"])
+            for row in highest_earned_achievement_rows(gallery)]

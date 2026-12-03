@@ -1,0 +1,256 @@
+/* A document rides in its own pocket; the footer remains reachable while the sheet scrolls. */
+#world .flag-insignia .flag-avatar {display:block;width:100%;height:100%;object-fit:contain}
+#world .dialog.detail-dialog {
+  isolation:isolate; padding:clamp(7px,1.45vw,20px) clamp(7px,1.45vw,20px) 7px;
+  border:1px solid #795733; border-radius:4px 11px 6px 5px;
+  background:#907653 url(folio_art/pocket-stock.webp) center / cover;
+  box-shadow:inset 1px 1px 1px #f7e5b594,inset -2px -3px 2px #583f2c9c,0 12px 35px #0d1f2273;
+}
+#world .detail-dialog > .detail-large {
+  color:#2f3831; position:relative; padding:clamp(12px,2vw,30px); margin:0 2px;
+  background:#ebd8ac url(folio_art/dossier-leaf.webp) center / 100% 100%;
+  border:1px solid #a68f67; border-radius:2px 5px 2px 2px;
+  box-shadow:1px 1px #cdb98b,2px 3px #725b3b,3px 5px 9px #402c247a;
+  transform-origin:48% 100%; scrollbar-color:#a79674 #e1cda2;
+}
+#world .detail-dialog > footer {
+  position:relative; isolation:isolate; margin:0; padding:9px 7px 2px;
+}
+#world .detail-dialog > footer::before {
+  content:"";pointer-events:none;position:absolute;z-index:-1;inset:-6px -7px -3px;
+  clip-path:polygon(0 6%,22% 6%,27% 17%,68% 17%,73% 4%,100% 4%,100% 100%,0 100%);
+  border-top:2px solid #c19e6e;
+  background:linear-gradient(0deg,#503b2b13 60%,#6a4c2b50),url(folio_art/pocket-stock.webp) 31% 72% / 700px;
+}
+#world .file-card .photo-sheet {cursor:zoom-in}
+#world #battle .unspotted-card,.contact-turn {
+  box-sizing:border-box;width:100%;height:100%;border-radius:3px 7px 3px 3px;
+  border:1px solid #a19977;background:#2b4140 url(folio_art/contact-back.webp) center/100% 100% no-repeat;
+  box-shadow:inset 0 0 0 2px #283e4273,0 2px 3px #111d1fa6;
+}
+#world #battle .unspotted-card {position:relative;display:block;cursor:help;padding:0}
+#world #battle .unspotted-card span {
+  position:absolute;inset:auto 12% 8%;padding:3px 1px;text-align:center;color:#e8dfc3;background:#203938e8;
+  border-block:1px solid #acaa8b77;letter-spacing:.13em;font:700 12px/1.3 var(--duel-body);
+}
+#world #battle .unspotted-card.targetable {outline:2px solid #efcf82;cursor:crosshair}
+#unlocatedFleet:not([hidden]) {
+  position:absolute;right:18px;top:10px;width:178px;height:91px;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;gap:12px;color:#f0e7c9;
+  background:linear-gradient(90deg,transparent,#192e27da 40%,#213329e8);
+  border-block:1px solid #b5a57c64;border-radius:3px 8px 5px 3px;
+}
+#world.compact #unlocatedFleet {right:6px;width:166px}
+.unlocated-stack {position:relative;flex:0 0 52px;height:76px}
+.unlocated-back {position:absolute;inset:0;border:1px solid #a69d79;border-radius:3px 5px 3px 3px;
+  background:#2b4140 url(folio_art/contact-back.webp) center/100% 100% no-repeat;
+  box-shadow:1px 2px 3px #111d1fa6;transform:rotate(-3deg)}
+.unlocated-back:nth-last-child(2) {transform:translateX(-3px) rotate(-9deg)}
+.unlocated-back:nth-last-child(3) {transform:translateX(-6px) rotate(-15deg)}
+.unlocated-caption {display:grid;gap:5px;font:600 12px/1.2 var(--duel-body);color:#d0d4bb}
+.unlocated-caption strong {color:#f4e5c1;font-size:15px}
+.unlocated-caption b {color:#ffe6a4;font:800 16px/1 var(--duel-data)}
+.contact-turn {position:absolute;z-index:6;inset:0;pointer-events:none;backface-visibility:hidden}
+.contact-turn.blank-print {background:#5d645a url(folio_art/pocket-stock.webp) center/cover;filter:brightness(.78)}
+#world #playerHUD .flag-command.command-short {
+  background:#782f29; color:#fff4dd; border-color:#f69378;
+  outline:2px solid #ec957d; outline-offset:-1px; animation:command-refused .43s ease-out;
+}
+#world #playerHUD .command-short :is(dt,dd,small){color:#fff4dd}
+#world .equip-button[data-short-command] {opacity:.7}
+#world .fleet-disruption {color:#713528;font-weight:700}
+#world .flag-guard.disrupted {color:#ffe2b5;background:#673525}
+@keyframes command-refused {
+  0%,100% {transform:none}
+  16%,50% {transform:translateX(-3px)}
+  32%,68% {transform:translateX(3px)}
+  84% {transform:translateX(-1px)}
+}
+#world.quiet #playerHUD .command-short {animation:none}
+@media(prefers-reduced-motion:reduce){#world #playerHUD .command-short{animation:none}}
+
+/* Metal destination keys above the ship orders held in the commander's folio. */
+#world .command-rail:has(.dispatch-tabs) {
+  top:17px;width:220px;max-height:536px;overscroll-behavior:contain;
+  scrollbar-color:#b1a785 #223b31;
+}
+#world.compact .command-rail:has(.dispatch-tabs) {width:178px}
+#rightRail .action-box:has(.dispatch-tabs) {padding:10px 8px 8px;min-width:0}
+#rightRail .dispatch-tabs {
+  grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:4px;
+  padding:2px 1px 4px;
+}
+#rightRail .dispatch-tabs button {
+  display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:32px;
+  padding:4px 2px;color:#e8e2c9;text-shadow:0 1px #10291f;
+  background:linear-gradient(#364b4080,#1b2d27a3),url(folio_art/oxide-key.webp) center/cover #354939;
+  border:1px solid #888875;border-radius:3px;box-shadow:inset 0 1px #e5e5bf36,0 2px 0 #142820;
+}
+#rightRail .dispatch-tabs b {font:800 17px/1 var(--duel-data)}
+#rightRail .dispatch-tabs small {font:600 11px/1.2 var(--duel-body)}
+#rightRail .dispatch-tabs small span {display:block;font-size:10px}
+#rightRail .dispatch-tabs button[aria-pressed=true] {
+  background:#d6bb7c url(folio_art/tab-open.webp) center/100% 100%;
+  color:#28392d;text-shadow:none;border-color:#f0db9e;
+  box-shadow:inset 0 -3px #896c37,0 1px 0 #1c3128;
+}
+#rightRail .dispatch-tabs button:hover {
+  border-color:#eddaab;box-shadow:inset 0 0 0 1px #d5c6966b,0 2px 0 #142820;
+}
+#rightRail .dispatch-tabs button:active {
+  transform:translateY(1px);box-shadow:inset 0 2px 4px #19281e94;
+}
+#rightRail .dispatch-roster {display:grid;gap:5px}
+#rightRail .dispatch-heading {
+  display:flex;align-items:baseline;justify-content:space-between;gap:3px;margin-top:3px;padding:5px 1px 0;
+  border-top:1px solid #aeae8e71;color:#fff0cb;font-size:13px;
+}
+#rightRail .dispatch-heading span,#rightRail .dispatch-assigned {color:#d4d9c4;font-size:11px;line-height:1.35}
+#rightRail .dispatch-assigned {display:grid;gap:2px;padding-left:5px;border-left:2px solid #adbda0}
+#rightRail .dispatch-ship {
+  display:grid;grid-template-columns:46px minmax(0,1fr) 14px;column-gap:6px;
+  align-items:center;width:100%;min-width:0;margin:0;padding:5px 6px 4px;
+  text-align:left;color:#1d332f;cursor:pointer;line-height:1.2;
+  border:1px solid #b4a07b;border-radius:3px;box-shadow:inset 0 1px #fff6dc,0 2px 0 #132c23;
+  background:linear-gradient(105deg,#f7ebd820,#fbf4df9c 75%),url(folio_art/vessel-slip.webp) center/100% 100% #dfceac;
+}
+#rightRail .dispatch-hull {
+  display:grid;place-items:center;height:31px;min-width:0;padding:2px 1px;
+  border:1px solid #8f9e93;border-radius:1px;color:#3f544d;font:700 12px var(--duel-data);
+  background:linear-gradient(#e7eddf70,#cad8cb8c),url(folio_art/ledger-blue.webp) center/cover #b8c4bc;
+}
+#rightRail .dispatch-hull img {display:block;width:100%;height:25px;object-fit:contain;filter:contrast(1.12)}
+#rightRail .dispatch-identity b {display:block;font:750 15px/1.22 var(--duel-body);overflow-wrap:anywhere}
+#rightRail .dispatch-identity small {display:flex;flex-wrap:wrap;gap:0 4px;margin-top:1px;color:#445344;font:550 11px/1.25 var(--duel-body)}
+#rightRail .dispatch-identity small span {white-space:nowrap}
+#rightRail .dispatch-arrow {
+  display:grid;place-items:center;width:14px;height:24px;color:#f5e0a7;
+  border-radius:1px 3px 3px 1px;border:1px solid #80784f;
+  background:linear-gradient(#304b3b8c,#293e30b0),url(folio_art/oxide-key.webp) center/cover;
+}
+#rightRail .dispatch-arrow::after {
+  content:"";width:5px;height:5px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:translateX(-1px) rotate(45deg);
+}
+#rightRail .dispatch-measures {
+  grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:2px 6px;flex-wrap:wrap;
+  margin-top:4px;padding-top:3px;border-top:1px solid #8b8c735e;color:#3e5047;font:600 11px/1.3 var(--duel-body);
+}
+#rightRail .dispatch-measures > span {white-space:nowrap}
+#rightRail .dispatch-measures b {color:#233c32;font:800 13px/1 var(--duel-data)}
+#rightRail .dispatch-ship:hover {
+  background-image:linear-gradient(105deg,#fff5d94d,#fff6d4ad 80%),url(folio_art/vessel-slip.webp);
+  border-color:#f4d382;box-shadow:inset 0 0 0 1px #c19a50,0 2px 0 #132c23;
+}
+#rightRail .dispatch-ship:hover .dispatch-arrow {color:#fff2c9;background-color:#475f45}
+#rightRail .dispatch-ship:active {transform:translateY(1px);box-shadow:inset 0 2px 4px #6b5b3966}
+#rightRail :is(.dispatch-ship,.dispatch-tabs button):focus-visible {outline:2px solid #ffdc84;outline-offset:1px}
+#world.compact #rightRail .dispatch-ship {grid-template-columns:36px minmax(0,1fr) 13px;column-gap:4px;padding-inline:5px}
+
+.battle-sector-band {display:contents}
+#world .battle-sector-band:has(#sectorBar:not([hidden])) {
+  position:absolute;z-index:4;left:316px;top:267px;width:688px;height:33px;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+#world.compact .battle-sector-band:has(#sectorBar:not([hidden])) {left:148px;width:654px}
+#world .battle-sector-band:has(#sectorBar:not([hidden])) .turn-signal {
+  position:static;flex:none;width:auto;padding:0;margin:0;gap:3px;letter-spacing:0;line-height:1.15;
+}
+#world .battle-sector-band:has(#sectorBar:not([hidden])) .turn-signal::before,
+#world .battle-sector-band:has(#sectorBar:not([hidden])) .turn-signal::after {display:none}
+#world .battle-sector-band:has(#sectorBar:not([hidden])) .turn-signal :is(b,strong) {font-size:12px}
+#world .battle-sector-band:has(#sectorBar:not([hidden])) .turn-signal:has(.turn-clock) {
+  display:grid;justify-items:center;gap:0;height:32px;align-content:center;
+}
+#world .battle-sector-band:has(#sectorBar:not([hidden])) .turn-signal:has(.turn-clock) > span {
+  min-height:0;padding:0 5px;line-height:1.15;
+}
+.sector-bar {
+  display:flex;align-items:stretch;gap:3px;
+  max-width:650px;height:32px;padding:2px 4px;border:1px solid #a79c7a;border-radius:3px;
+  background:#273c32 url(folio_art/operations-cloth.webp) center/270px;box-shadow:0 1px 3px #18281ea8;
+}
+.sector-bar[hidden] {display:none}
+.sector-map-index {width:28px;border:1px solid #899584;background-size:320%;background-color:#18313a}
+.sector-legend {display:grid;align-content:center;white-space:nowrap;padding:0 4px;color:#eedfbd;font:700 12px/1.1 var(--duel-body)}
+.sector-legend small {font-size:9px;color:#d6d8be}
+#sectorBar button {
+  min-width:53px;display:flex;justify-content:center;align-items:center;gap:5px;margin:0;padding:1px 6px;
+  color:#eee4c9;background:linear-gradient(#3a514380,#172f26ac),url(folio_art/oxide-key.webp) center/cover;
+  border:1px solid #888e78;border-radius:2px;cursor:pointer;white-space:nowrap;
+}
+#sectorBar button b {font:750 12px/1.15 var(--duel-body)}
+#sectorBar button small {font:600 10px/1.1 var(--duel-body)}
+#sectorBar button[data-sector-target] {border-bottom:2px solid #e3bb71}
+#sectorBar button[aria-pressed=true] {color:#263b31;background:#dec797 url(folio_art/tab-open.webp) center/100% 100%;border-color:#e3c789}
+#sectorBar button:hover {border-color:#f0d597}
+#sectorBar button:active {box-shadow:inset 0 2px 4px #253329a3}
+#sectorBar button:focus-visible {outline:2px solid #ffdf8b;outline-offset:1px}
+.sector-contact {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#c4d3c6;white-space:nowrap;font:550 11px var(--duel-body)}
+.traffic-manifest {box-sizing:border-box;height:100%;overflow:auto;padding:6px;display:flex;flex-direction:column;gap:4px;
+  color:#efe5ca;border:1px solid #8a937e;border-radius:3px 8px 3px 4px;background:#24372f url(folio_art/oxide-key.webp) center/cover}
+.traffic-manifest>strong {font:700 12px var(--duel-body)}
+#battle .traffic-contact {position:relative;flex:none;box-sizing:border-box;width:100%;height:auto;min-height:36px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:1px 4px;
+  padding:4px 7px;border:1px solid #86907b;border-radius:3px;color:#24372f;background:#dccca4 url(folio_art/dossier-leaf.webp) center/cover}
+.traffic-contact span {grid-column:1/-1;font:600 10px var(--duel-body)}
+.traffic-contact b {overflow-wrap:anywhere;font:700 13px var(--duel-body)}
+.traffic-contact small {align-self:center;white-space:nowrap}
+#battle .traffic-contact.targetable {outline:2px solid #edc063;outline-offset:-2px}
+.sector-outgoing,.sector-outgoing * {pointer-events:none!important}
+.sector-outgoing {z-index:4}
+#commandContents {display:contents}
+.sector-receipt {padding:7px 9px 8px;border:1px solid #947b54;border-radius:2px 5px 2px 2px;
+  color:#2e4036;background:#ddcda5 url(folio_art/dispatch-paper.webp) center/cover;
+  box-shadow:0 2px 3px #12251d66;font:650 12px/1.3 var(--duel-body)}
+.sector-receipt[hidden] {display:none}
+.sector-receipt header,.receipt-line {display:flex;align-items:baseline;justify-content:space-between;gap:3px 6px}
+.sector-receipt header {padding-bottom:3px;border-bottom:1px solid #9e9073;color:#534939}
+.sector-receipt header b {font-size:10px;letter-spacing:.12em}
+.sector-receipt header small {font:650 10px var(--duel-data)}
+.receipt-line {flex-wrap:wrap;margin-top:4px}
+.receipt-line strong {overflow-wrap:anywhere;font-size:13px}
+.receipt-line em {padding:1px 4px;border:1px solid currentColor;border-radius:2px;color:#77462b;font:750 10px/1.15 var(--duel-body)}
+.receipt-line em[data-landed=true] {color:#25584b}
+.receipt-line small {flex-basis:100%;font-size:11px}
+#rightRail [data-dispatch-point=home] b {font:750 12px/1.1 var(--duel-body)}
+.sector-flight {display:block;margin:5px 0;color:#e9d8aa;font-size:11px;line-height:1.4}
+.fleet-sector-name {grid-column:1/-1;margin:7px 0 1px;padding-bottom:2px;border-bottom:1px solid #9f997e;color:#30493b;font-size:13px}
+#rightRail .torpedo-sector-reach {width:100%;margin:5px 0 0;border-collapse:collapse;color:#30473a;font:600 11px/1.4 var(--duel-body);font-variant-numeric:tabular-nums}
+#rightRail .torpedo-sector-reach th,#rightRail .torpedo-sector-reach td {padding:1px 2px;border-top:1px dotted #969b81;text-align:right;white-space:nowrap}
+#rightRail .torpedo-sector-reach th:first-child {text-align:left}
+#rightRail .torpedo-sector-reach thead th {font-size:10px;color:#53604b}
+#world #battle .board-card .c-bar .attack.raised,
+#world #battle .board-card .c-bar .attack.lowered {
+  display:inline-flex;align-items:center;align-self:center;line-height:1;
+  padding:2px 4px;border-radius:2px;box-shadow:none;text-shadow:none;
+}
+#world #battle .board-card .c-bar .attack.raised {color:#073522;background:#b2dfb1;border-bottom:1px solid #6d9c75}
+#world #battle .board-card .c-bar .attack.lowered {color:#4c201a;background:#ecc1a6;border-bottom:1px solid #ae7c68}
+.board-card[data-state~="radar_lock"]:not([data-state~="radar_emitting"]) .ship-fx-radar i:first-child {
+  inset:21% auto auto 33%;width:34%;border:1.5px dashed #245c4a;
+  background:radial-gradient(circle at center,#d7fdd400 0 27%,#95eebf 28% 32%,transparent 33%);
+  animation:scope-turn 12s linear infinite;
+}
+
+/* The observer keeps the same chart on screen while changing the seated perspective. */
+#watchSelector:not([hidden]) {display:flex;align-items:center;gap:3px;min-width:0;padding:3px 5px;
+  border:1px solid #998866;border-radius:4px 9px 4px 4px;background:#33483b url(folio_art/oxide-key.webp) center/cover}
+#watchSelector>span {padding:0 5px;color:#f0dfb5;font:700 12px/1.3 var(--duel-body);white-space:nowrap}
+#watchSelector button {min-width:0;display:flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid transparent;
+  border-radius:3px;color:#f4e9d0;background:#293b32;font:600 12px/1.35 var(--duel-body);cursor:pointer}
+#watchSelector button i {min-width:0;max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal}
+#watchSelector button[aria-pressed=true] {color:#293a31;border-color:#ae986c;
+  background:#e9d5a7 url(folio_art/dossier-leaf.webp) center/cover;box-shadow:inset 0 -2px #ae8647}
+#watchSelector button:focus-visible {outline:2px solid #ffe8b1;outline-offset:1px}
+#world.spectating .hand-card {cursor:zoom-in}
+@media(max-width:900px) {
+  #world.spectating #mastLabel,#world.spectating .mast-divider {display:none}
+}
+@media(max-width:720px) {
+  #watchSelector button i {display:none}
+  #world.spectating .mast {gap:7px;padding-inline:8px}
+  #world.spectating .mast-tools {gap:4px}
+}
+@media(max-width:475px) {
+  #world.spectating .brand>span,#watchSelector>span {display:none}
+  #world .mast-tools:has(#roomDesk:not([hidden])) button {padding:4px 6px}
+  #world.in-battle:has(#roomDesk:not([hidden])) #mastLabel {display:none}
+}

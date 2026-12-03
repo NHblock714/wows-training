@@ -2,8 +2,8 @@
 
 from math import ceil
 
-from PySide6.QtCore import QAbstractAnimation, QEasingCurve, QPointF, QSize, Qt, QVariantAnimation
-from PySide6.QtGui import QColor, QFontMetrics, QFontMetricsF, QPainter, QPainterPath, QPen
+from PySide6.QtCore import QAbstractAnimation, QEasingCurve, QPointF, QRectF, QSize, Qt, QVariantAnimation
+from PySide6.QtGui import QColor, QFontMetrics, QFontMetricsF, QLinearGradient, QPainter, QPainterPath, QPen, QPolygonF
 from PySide6.QtWidgets import QApplication, QGraphicsDropShadowEffect, QStyle, QStyledItemDelegate, QStyleOptionViewItem
 
 from ..career_rating import number
@@ -179,3 +179,122 @@ class RatingMetricCard(MetricCard):
     def hideEvent(self, event):
         self._settle_counter()
         super().hideEvent(event)
+
+
+def _power_card_silhouette(box):
+    left, top, right, bottom = box.left(), box.top(), box.right(), box.bottom()
+    facet = min(22., box.width() * .16, box.height() * .28)
+    path = QPainterPath()
+    path.addPolygon(QPolygonF([
+        QPointF(left + facet * .6, top), QPointF(right - 12, top), QPointF(right, top + 12),
+        QPointF(right, bottom - facet), QPointF(right - facet, bottom), QPointF(left + 5, bottom),
+        QPointF(left, bottom - 5), QPointF(left, top + facet * .6),
+    ]))
+    path.closeSubpath()
+    return path
+
+
+def _paint_power_instrument(painter, box, clear_left, progress):
+    right = box.right() - 12
+    if right - clear_left < 47:
+        return
+
+    height = min(60., box.height() - 12)
+    field = QRectF(clear_left, box.center().y() - height / 2, right - clear_left, height)
+    painter.save()
+    painter.setClipRect(field, Qt.ClipOperation.IntersectClip)
+    center = QPointF(field.right() - min(30., field.width() * .45), field.center().y())
+    radius = min(23., field.width() * .35, height * .40)
+    bounds = QRectF(center.x() - radius, center.y() - radius, radius * 2, radius * 2)
+    tint = QColor(74, 127, 177, 94 + round(70 * progress))
+    painter.setPen(QPen(tint, .85))
+    painter.setBrush(Qt.BrushStyle.NoBrush)
+    painter.drawArc(bounds, 24 * 16, 128 * 16)
+    painter.drawArc(bounds, 195 * 16, 133 * 16)
+    painter.setPen(QPen(QColor(117, 127, 192, 72 + round(45 * progress)), 1.))
+    painter.drawEllipse(bounds.adjusted(5, 5, -5, -5))
+    painter.drawLine(QPointF(center.x() - radius - 5, center.y()), QPointF(center.x() + radius + 5, center.y()))
+    diamond = QPolygonF([center + QPointF(0, -10), center + QPointF(10, 0),
+                         center + QPointF(0, 10), center + QPointF(-10, 0)])
+    painter.setPen(QPen(QColor(59, 122, 177, 135 + round(80 * progress)), 1.1))
+    painter.setBrush(QColor(203, 230, 249, 170))
+    painter.drawPolygon(diamond)
+    painter.setBrush(QColor(101, 155, 203, 155 + round(70 * progress)))
+    painter.drawEllipse(center, 2.2, 2.2)
+    rail_right = bounds.left() - 8
+    if rail_right > field.left():
+        painter.setPen(QPen(tint, .8))
+        for offset, length in ((-7, .72), (0, 1.), (7, .54)):
+            start = rail_right - (rail_right - field.left()) * length
+            painter.drawLine(QPointF(start, center.y() + offset), QPointF(rail_right, center.y() + offset))
+    if progress:
+        x = field.left() + field.width() * progress
+        sweep = QLinearGradient(x - 18, 0, x + 18, 0)
+        sweep.setColorAt(0, QColor(231, 250, 255, 0))
+        sweep.setColorAt(.5, QColor(255, 255, 255, round(160 * progress)))
+        sweep.setColorAt(1, QColor(231, 250, 255, 0))
+        painter.fillRect(field, sweep)
+    painter.restore()
+
+
+def paint_battle_power_card(painter, bounds, *, text_right, progress=0., material=True):
+    """Paint the shared instrument with its artwork beyond the visible text."""
+    if bounds.width() < 32 or bounds.height() < 28:
+        return
+    painter.save()
+    try:
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        box = QRectF(bounds).adjusted(2, 2 - progress * 1.2, -6, -6 - progress * 1.2)
+        face = _power_card_silhouette(box)
+        painter.fillPath(_power_card_silhouette(box.translated(3, 4)), QColor(42, 86, 138, 34))
+        painter.fillPath(_power_card_silhouette(box.translated(1.6, 2.4)), QColor(160, 179, 217))
+        fill = QLinearGradient(box.topLeft(), box.bottomRight())
+        fill.setColorAt(0, QColor('#F8FCFF'))
+        fill.setColorAt(.55, QColor('#E8F5FF'))
+        fill.setColorAt(1, QColor('#E9E8FA'))
+        painter.fillPath(face, fill)
+        painter.setPen(QPen(QColor(94, 149, 196, 208 + round(35 * progress)), 1 + progress * .6))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawPath(face)
+        painter.setClipPath(face, Qt.ClipOperation.IntersectClip)
+        painter.fillRect(QRectF(box.left(), box.top(), 4, box.height()), QColor('#438BC7'))
+        painter.fillRect(QRectF(box.left() + 17, box.top() + 2, 39, 2), QColor('#1973C5'))
+        painter.fillRect(QRectF(box.left() + 59, box.top() + 2, 11, 2), QColor('#B899D6'))
+        painter.setPen(QPen(QColor(130, 197, 225, 130 + round(70 * progress)), .9))
+        painter.drawLine(QPointF(box.left() + 9, box.bottom() - 4),
+                         QPointF(box.right() - 23, box.bottom() - 4))
+        if material:
+            clear_left = max(bounds.left() + bounds.width() * .56, text_right + 15)
+            _paint_power_instrument(painter, box, clear_left, progress)
+    finally:
+        painter.restore()
+
+
+class BattlePowerCard(RatingMetricCard):
+    """Wide frosted instrument for the primary battle-power readout."""
+
+    def __init__(self, label):
+        super().__init__(label, power=True)
+        self.setObjectName('battlePowerCard')
+        self.setMinimumHeight(88)
+        self.layout().setContentsMargins(20, 9, 24, 12)
+        self.layout().setSpacing(2)
+        self.label.setContentsMargins(0, 0, 0, 0)
+        self.label.setStyleSheet('color:#234E79;font-weight:600;')
+
+    def _text_right(self):
+        margins = self.layout().contentsMargins()
+        value_metrics = QFontMetricsF(self.value.font())
+        shown = self.value.text()
+        target = f'{self._amount:,}' if self._amount is not None else shown
+        ink_width = max(value_metrics.horizontalAdvance(shown), value_metrics.horizontalAdvance(target),
+                        QFontMetricsF(self.label.font()).horizontalAdvance(self.label.text()))
+        return margins.left() + ink_width
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        try:
+            paint_battle_power_card(painter, self.rect(), text_right=self._text_right(),
+                                    progress=self.hover_progress, material=self._background_enabled)
+        finally:
+            painter.end()

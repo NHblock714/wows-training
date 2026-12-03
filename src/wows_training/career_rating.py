@@ -3,6 +3,7 @@ from collections import defaultdict
 import math
 
 from .career_catalog import ship_edition
+from .f1_ratings.personal_rating import compute_ship_battle_power
 
 ALGORITHM='f1-career-pr-1'
 
@@ -60,9 +61,9 @@ def battle_power(pr):
 
 
 def ship_power(pr,battles):
-    if not number(pr) or not number(battles) or battles<=0:return None
-    if pr<=0:return 0
-    return int(30000/(1+math.exp(-(pr-1700)/300))*min(1.,math.sqrt(battles/100)))
+    if not number(pr):
+        return None
+    return compute_ship_battle_power(pr, battles, missing=None)
 
 
 def mechanical_accuracy(artillery):

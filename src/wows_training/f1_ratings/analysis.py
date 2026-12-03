@@ -6,6 +6,7 @@ from .personal_rating import compute_pr, compute_battle_power
 
 
 SCORE_POINTS = [10, 40, 70, 100, 130]
+SUBMARINE_XP_MULTIPLIER = 0.60
 
 
 METRIC_KEYS = {
@@ -278,6 +279,12 @@ def compute_tier_difficulty(ships_df, benchmarks):
     return weighted / total if total > 0 else 1.0
 
 
+def average_xp_for_scoring(ships_df, total_xp, battles):
+    """Apply the current XP scoring policy using each ship's actual XP contribution."""
+    submarine_xp = ships_df.loc[ships_df["type"] == "Submarine", "xp"].sum()
+    return (total_xp - (1.0 - SUBMARINE_XP_MULTIPLIER) * submarine_xp) / battles
+
+
 def compute_tier_weighted_score(metric, ships_df, benchmarks):
     """**避免「平均的平均」陷阱**: 每等级独立打分, 再按场次×难度加权聚合。
 
@@ -330,6 +337,8 @@ def compute_tier_weighted_score(metric, ships_df, benchmarks):
         actual = getattr(agg_stats, metric, None)
         if actual is None:
             continue
+        if metric == "avg_xp":
+            actual = average_xp_for_scoring(group, agg_stats.xp, b_t)
         thresholds = compute_weighted_thresholds(metric, group, benchmarks)
         if thresholds is None:
             continue  # 该等级该指标不适用 (例: 纯航母组的主炮命中)

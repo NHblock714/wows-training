@@ -9,11 +9,13 @@ from .fleet_shell import navigation_icon
 REVIEW_PAGE = 9
 QUERY_PAGE = 10
 HOME_PAGE = 11
+TACTICAL_BOARD_PAGE = 12
+DUEL_PAGE = 13
 _HOME_TERMS = '首页 起始页 开始页 home'
 GROUPS = (
     ('回放分析', (
         (0, '录像库', '导入 文件夹 比赛资料 普通rep 随机 排位 人机 活动 录像 筛选'),
-        (REVIEW_PAGE, '单局分析', '结算 伤害 击沉 评分 决策 关键时刻 模型 AI'),
+        (REVIEW_PAGE, '单局分析', '双方结算 阵容 伤害 击沉 评分 决策 关键时刻 模型 AI'),
         (1, '地图复盘', '时间轴 小地图 炮弹 鱼雷 点亮 航迹'),
     )),
     ('战绩与档案', (
@@ -23,9 +25,13 @@ GROUPS = (
     )),
     ('赛事与赛训', (
         (4, '赛训工作室', '集合 战术 计划 区域 身份 映射'),
+        (TACTICAL_BOARD_PAGE, '战术绘制', '战术板 海图 选图 点位 布局 绘制'),
         (6, '选手与阵容', '选船 汇总 胜率 承伤'),
         (5, '双边录像', '合并 多视角 配对'),
         (3, '报告工作台', 'AI 报告 简报 导出 PDF'),
+    )),
+    ('港口演习', (
+        (DUEL_PAGE, '舰历对决', '卡牌 舰历 舰卡 对战 卡组 牌库 好友房 演习'),
     )),
 )
 
@@ -57,7 +63,7 @@ class FeatureIndex(QWidget):
         entries.setContentsMargins(0, 0, 0, 0)
         entries.setSpacing(5)
         self.headings = []
-        self.expanded = [True, True, False]
+        self.expanded = [True] * len(GROUPS)
         for group, (title, pages) in enumerate(GROUPS):
             heading = QToolButton()
             heading.setObjectName('navGroup')
@@ -123,12 +129,12 @@ class FeatureIndex(QWidget):
 
     def open_first_match(self):
         if self.search.text().strip() and not self.buttons[HOME_PAGE].isHidden():
-            self.requested.emit(HOME_PAGE)
+            self.buttons[HOME_PAGE].click()
             return
         for _, pages in GROUPS:
             for index, _, _ in pages:
                 if not self.buttons[index].isHidden():
-                    self.requested.emit(index)
+                    self.buttons[index].click()
                     return
 
     def select(self, index):

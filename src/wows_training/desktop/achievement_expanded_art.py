@@ -1,11 +1,55 @@
 """Cut-metal achievement mounts, printed stocks and their six naval insignia."""
 from functools import lru_cache
+from pathlib import Path
 from math import cos, radians, sin, tau
 
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QBrush, QColor, QImage, QLinearGradient, QPainter, QPainterPath, QPen, QPolygonF, QRadialGradient
 
 from .achievement_rarity import RarityStyle
+from .ui_materials import ui_material
+from ..f1_ratings.achievement_catalog import ACHIEVEMENT_COPY, canonical_achievement_id
+
+
+@lru_cache(maxsize=80)
+def achievement_print(identifier):
+    """Prepare one small, feathered print shared by the two gallery layouts."""
+    key = canonical_achievement_id(identifier)
+    if key not in ACHIEVEMENT_COPY:
+        return QImage()
+    from ..duel_achievements import LEGACY
+    directory = Path(__file__).with_name('duel_web')
+    path = directory / 'cards' / (LEGACY[key] + '.webp') if key in LEGACY else directory / 'ability_art' / (key + '.webp')
+    source = QImage(str(path))
+    if source.isNull():
+        return source
+    image = source.scaledToWidth(440, Qt.TransformationMode.SmoothTransformation).convertToFormat(
+        QImage.Format.Format_ARGB32_Premultiplied)
+    painter = QPainter(image)
+    painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_DestinationIn)
+    mask = QLinearGradient(0, 0, image.width(), 0)
+    for stop, alpha in ((0, 0), (.22, 48), (.55, 195), (.92, 220), (1, 150)):
+        mask.setColorAt(stop, QColor(255, 255, 255, alpha))
+    painter.fillRect(image.rect(), mask)
+    painter.end()
+    return image
+
+
+def paint_achievement_print(painter, bounds, image, opacity):
+    if image.isNull():
+        return
+    width = min(bounds.width() * .72, bounds.height() * 1.95)
+    if width <= 0 or bounds.height() <= 0:
+        return
+    target = QRectF(bounds.right() - width, bounds.top(), width, bounds.height())
+    scale = max(width / image.width(), target.height() / image.height())
+    crop = QRectF(0, 0, width / scale, target.height() / scale)
+    crop.moveCenter(QRectF(image.rect()).center())
+    painter.save()
+    painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+    painter.setOpacity(opacity)
+    painter.drawImage(target, image, crop)
+    painter.restore()
 
 
 def expanded_art_width(width):
@@ -56,6 +100,36 @@ _PAPER = (
     ("#DDDFEC", "#F2EAF0", "#C6B4C8", "#79536E"),
 )
 
+_AWARD_STOCK = (
+    ('achievement-common', '#F6FAFB'),
+    ('achievement-uncommon', '#F2F9F0'),
+    ('achievement-rare', '#F0F7FC'),
+    ('achievement-epic', '#F8F2FD'),
+    ('achievement-legendary', '#FFF8E5'),
+    ('achievement-mythic', '#FFF0EF'),
+)
+
+
+def _draw_finish(painter, bounds, texture, opacity):
+    scale = max(bounds.width() / texture.width(), bounds.height() / texture.height())
+    width, height = bounds.width() / scale, bounds.height() / scale
+    source = QRectF((texture.width() - width) / 2, (texture.height() - height) / 2, width, height)
+    painter.save()
+    painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+    painter.setOpacity(painter.opacity() * opacity)
+    painter.drawImage(bounds, texture, source)
+    painter.restore()
+
+
+def _paint_mount_finish(painter, outline, bounds, rank, opacity):
+    texture = ui_material(_AWARD_STOCK[rank][0])
+    if texture.isNull():
+        return
+    painter.save()
+    painter.setClipPath(outline, Qt.ClipOperation.IntersectClip)
+    _draw_finish(painter, bounds, texture, opacity)
+    painter.restore()
+
 
 @lru_cache(maxsize=6)
 def _grain(rank):
@@ -95,6 +169,17 @@ def paint_rank_stock(p, bounds, rank):
     base, glint, shadow, outline = _PAPER[rank]
     gradient = _gradient(0, 0, w * .86, h * 1.4, ((0, base), (.43, glint), (.78, base), (1, shadow)))
     p.fillRect(bounds, gradient)
+    name, paper = _AWARD_STOCK[rank]
+    texture = ui_material(name)
+    if not texture.isNull():
+        _draw_finish(p, bounds, texture, .90 if rank >= 4 else .80)
+        reading_veil = QLinearGradient(bounds.topLeft(), bounds.topRight())
+        color = QColor(paper)
+        for offset, opacity in ((0., .97), (.45, .94), (.66, .82), (.82, .36), (1., .09)):
+            color.setAlphaF(opacity)
+            reading_veil.setColorAt(offset, color)
+        p.fillRect(bounds, reading_veil)
+        return
     tint = QColor(outline)
     tint.setAlpha(18)
     if rank in (0, 2, 3, 5):
@@ -409,13 +494,19 @@ def _mount(p,w,h,b,rank,t,phase,decorated):
         center=QPointF(a+b*.51,h*.50)
     elif rank==1:
         enamel = _gradient(a,0,w,h,((0,"#91BBA5"),(.48,"#629C8B"),(.53,"#99BDA4"),(1,"#5E877E")))
-        _fill(p,enamel,(a+b*.10,3),(a+b*.29,14),(w,14),(w,h),(a,h),(a+b*.13,h*.72))
+        bevel = _path((a+b*.10,3),(a+b*.29,14),(w,14),(w,h),(a,h),(a+b*.13,h*.72))
+        p.fillPath(bevel,enamel)
+        if decorated:
+            _paint_mount_finish(p,bevel,QRectF(a,0,b,h),rank,.59)
         _line(p,"#D2E5BC",2,(a+b*.06,h*.93),(a+b*.20,h*.70),(a+b*.17,h*.37),(a+b*.28,18),(w,18))
         center=QPointF(a+b*.55,h*.50)
     elif rank==2:
         _fill(p,"#729BB8",(a+b*.16,1),(w,1),(w,h),(a+b*.08,h),(a+b*.28,h*.50))
         enamel = _gradient(a,0,w,h,((0,"#678CA5"),(.32,"#4B7A97"),(.55,"#80A9C0"),(1,"#4B7893")))
-        _fill(p,enamel,(a+b*.36,0),(w,0),(w,h),(a+b*.30,h),(a+b*.47,h*.5))
+        bevel = _path((a+b*.36,0),(w,0),(w,h),(a+b*.30,h),(a+b*.47,h*.5))
+        p.fillPath(bevel,enamel)
+        if decorated:
+            _paint_mount_finish(p,bevel,QRectF(a,0,b,h),rank,.63)
         _line(p,"#D5E6EF",2,(a+b*.20,5),(a+b*.04,h*.50),(a+b*.17,h-5))
         center=QPointF(a+b*.62,h*.5)
     elif rank==3:
@@ -427,11 +518,17 @@ def _mount(p,w,h,b,rank,t,phase,decorated):
             ("#67577C",((a+b*.30,h*.48),(a+b*.4,h),(a,h))),
         ):
             _fill(p,ink,*points)
+        if decorated:
+            bevel = _path((a,11),(a+b*.52,0),(w,0),(w,h*.67),(a+b*.4,h),(a,h))
+            _paint_mount_finish(p,bevel,QRectF(a,0,b,h),rank,.62)
         center=QPointF(a+b*.57,h*.49)
     elif rank==4:
         # The bevel follows the clipped end of the card, leaving a continuous seam beside the text.
         brass=_gradient(a,0,w,h,((0,"#937446"),(.22,"#E5C382"),(.50,"#F3DA9B"),(.75,"#BF9D64"),(1,"#806342")))
-        _fill(p,brass,(a+b*.17,7),(w,7),(w,h-7),(a+b*.17,h-7),(a+b*.24,h*.69),(a+b*.24,h*.31))
+        bevel=_path((a+b*.17,7),(w,7),(w,h-7),(a+b*.17,h-7),(a+b*.24,h*.69),(a+b*.24,h*.31))
+        p.fillPath(bevel,brass)
+        if decorated:
+            _paint_mount_finish(p,bevel,QRectF(a,0,b,h),rank,.70)
         _line(p,"#FFF0BE",1.2,(a+b*.31,19),(w-b*.28,19),(w-b*.11,h*.25),(w-8,h*.37))
         _line(p,"#986F3C",1.2,(a+b*.31,h-19),(w-b*.28,h-19),(w-b*.11,h*.75),(w-8,h*.63))
         _line(p,"#CEA76A",1.1,(a+b*.12,14),(a+b*.19,h*.32),(a+b*.19,h*.68),(a+b*.12,h-14))
@@ -443,6 +540,8 @@ def _mount(p,w,h,b,rank,t,phase,decorated):
                     (a+b*.25,h*.86),(a+b*.07,h*.90),(a+b*.23,h*.64),(a+b*.15,h*.67),
                     (a+b*.40,h*.36),(a+b*.32,h*.39))
         p.fillPath(fault,_gradient(a,0,w,h,((0,"#352A47"),(.46,"#202B40"),(.8,"#4D3045"),(1,"#783C57"))))
+        if decorated:
+            _paint_mount_finish(p,fault,QRectF(a,0,b,h),rank,.85)
         p.save()
         p.setClipPath(fault,Qt.ClipOperation.IntersectClip)
         for i in range(6):
@@ -465,7 +564,7 @@ def _mount(p,w,h,b,rank,t,phase,decorated):
 
 
 def paint_expanded_achievement(painter: QPainter, rect: QRectF, style: RarityStyle,
-                               progress=0., phase=0., background_enabled=True):
+                               progress=0., phase=0., background_enabled=True, illustration=None):
     rect=QRectF(rect).adjusted(2,2,-3,-4)
     if rect.width()<68 or rect.height()<62:
         return
@@ -484,6 +583,8 @@ def paint_expanded_achievement(painter: QPainter, rect: QRectF, style: RaritySty
     bounds=QRectF(0,0,w,h)
     if background_enabled:
         paint_rank_stock(painter,bounds,rank)
+        if illustration is not None:
+            paint_achievement_print(painter, bounds.adjusted(0, 3, -b * .85, -3), illustration, .66)
     else:
         painter.fillRect(bounds,QColor(_PAPER[rank][1]))
     if rank!=5:

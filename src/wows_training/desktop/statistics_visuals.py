@@ -5,12 +5,15 @@ import re
 
 from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPen
-from PySide6.QtWidgets import QFrame, QLabel, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QLabel, QScrollArea, QSizePolicy, QVBoxLayout, QWidget
 from .naval_assets import default_naval_assets
 from .naval_widgets import _visible_image_rect
 from .chart_motion import ChartReveal
 from . import academy_palette as tone
 from .layered_panel import LayeredPanel, fold_content_inset, panel_path
+from .presentation_fonts import chinese_sans_families
+from .ui_materials import ui_material
+from .analysis_surface import paint_ledger_stock
 
 
 CLASS_ORDER=('Battleship','Cruiser','Destroyer','AirCarrier','Submarine',None)
@@ -96,13 +99,13 @@ class RankedBars(QWidget):
             painter.setPen(QColor(tone.MUTED));painter.drawText(self.rect(),Qt.AlignmentFlag.AlignCenter,'暂无可用记录');return
         width=self.width();normal=QFont(self.font());normal.setPointSizeF(9 if self.compact else 10);bold=QFont(normal);bold.setBold(True)
         small=QFont(normal);small.setPointSizeF(8.5)
+        paint_ledger_stock(painter, event.rect(), getattr(self.window(), 'client_preferences', {}).get('background_enabled', True))
         first=max(0,event.rect().top()//self.row_height-1);last=min(len(self.items),event.rect().bottom()//self.row_height+2)
         for i in range(first,last):
             item=self.items[i]
             y=i*self.row_height+4;active=item.get('key')==self.selected and self.selected is not None
-            painter.setPen(Qt.PenStyle.NoPen);painter.setBrush(QColor(tone.ICE if active else tone.PAPER))
-            painter.drawRect(QRectF(0,y,width,self.row_height-4))
             if active:
+                painter.fillRect(QRectF(0,y,width,self.row_height-4),QColor(tone.ICE))
                 painter.fillRect(QRectF(0,y,3,self.row_height-4),QColor(tone.BLUE))
             if not self.compact:
                 image=_art_for_key(item.get('key'))
@@ -278,9 +281,55 @@ def chart_scroll(chart):
     scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff);scroll.setWidget(chart);return scroll
 
 
+class ChartSectionTitle(QLabel):
+    """A plain-text chart label with a chart-paper margin and a ruled baseline."""
+    def __init__(self, title):
+        super().__init__(title)
+        self.setTextFormat(Qt.TextFormat.PlainText)
+        self.setProperty('backgroundEffect', True)
+        self._material_enabled = True
+        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
+        self.setMinimumHeight(29)
+        self.setContentsMargins(8, 0, 0, 2)
+        families = ', '.join(f'"{family}"' for family in chinese_sans_families())
+        self.setStyleSheet(f'color:#1B4958; background:transparent; font-family:{families}; font-size:16px; font-weight:600;')
+
+    def set_background_enabled(self, enabled):
+        self._material_enabled = bool(enabled)
+        self.update()
+
+    def showEvent(self, event):
+        preferences = getattr(self.window(), 'client_preferences', {})
+        self.set_background_enabled(preferences.get('background_enabled', self._material_enabled))
+        super().showEvent(event)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        box = QRectF(self.rect())
+        baseline = box.bottom() - 1
+        painter.fillRect(box, QColor('#F0F6F5'))
+        painter.fillRect(QRectF(0, baseline, box.width(), 1), QColor('#ADBFBD'))
+        painter.fillRect(QRectF(0, 6, 2, max(0., baseline-12)), QColor('#507D83'))
+        # Keep all texture past the actual ink, including at narrow splitter widths.
+        margin = max(box.width() - 168, self.contentsMargins().left() + self.fontMetrics().horizontalAdvance(self.text()) + 14)
+        if self._material_enabled and box.width() - margin >= 28:
+            paper = ui_material('chart-linen')
+            if not paper.isNull():
+                tail = QRectF(margin, 0, box.width() - margin, baseline)
+                source = QRectF(0, 0, tail.width()*2, tail.height()*2)
+                source.moveTopRight(QPointF(paper.width(), 0))
+                painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+                painter.setOpacity(.5)
+                painter.drawImage(tail, paper, source)
+                painter.setOpacity(1.)
+                painter.fillRect(QRectF(box.width()-24, baseline, 24, 1), QColor('#AC9263'))
+        painter.end()
+        super().paintEvent(event)
+
+
 def section(title,subtitle=''):
     widget=QWidget();layout=QVBoxLayout(widget);layout.setContentsMargins(12,12,12,12);layout.setSpacing(8)
-    heading=QLabel(title);font=heading.font();font.setPointSizeF(12);font.setBold(True);heading.setFont(font);layout.addWidget(heading)
+    layout.addWidget(ChartSectionTitle(title))
     if subtitle:
         description=QLabel(subtitle);description.setObjectName('subtitle');description.setWordWrap(True);layout.addWidget(description)
     return widget,layout

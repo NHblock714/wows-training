@@ -47,7 +47,10 @@ class Queries(unittest.TestCase):
         self.stats = {'battles':5,'wins':3,'damage_dealt':250000,'xp':8000,'frags':5,'survived_battles':2,
                       'damage_scouting':20000,'art_agro':1200000,'torpedo_agro':100000,'main_battery':{'hits':100,'shots':250},
                       'capture_points':25,'dropped_capture_points':10}
-        self.career = CareerService(self.folder.name,transport=self.transport,secrets=FixtureSecrets())
+        self.numbers = Mock(return_value={'schema_version': 1, 'source': 'wows-numbers', 'region': 'asia',
+            'mode': 'pvp', 'order': 'pr_desc', 'observed_on': '2025-11-25', 'ships': {}})
+        self.career = CareerService(self.folder.name,transport=self.transport,secrets=FixtureSecrets(),
+                                    numbers_transport=self.numbers)
         self.service = QueryCenter(self.career)
         self.career.save_settings(True,'demo-queries-test')
         dog_tags = patch('wows_training.desktop.query_center_panel.fetch_dog_tag', return_value=None)
@@ -74,6 +77,11 @@ class Queries(unittest.TestCase):
         if url.endswith('/clans/info/'):
             return {'status':'ok','data':{'111':{'clan_id':111,'name':'Demo Fleet','tag':'DEMO','members':{
                 str(i):{'account_name':'Demo'+str(i),'role':'private'} for i in (101,102,103)}}}}
+        if url.endswith('/clans/accountinfo/'):
+            aid = params['account_id']
+            row = {'account_id': 101, 'clan_id': 111,
+                   'clan': {'clan_id': 111, 'tag': 'DEMO', 'name': 'Demo Fleet'}} if aid == '101' else None
+            return {'status': 'ok', 'data': {aid: row}}
         if url.endswith('/account/achievements/'):
             return {'status':'ok','data':{params['account_id']:{'battle':{'SOLO_WARRIOR':10}}}}
         if url.endswith('/ships/stats/'):
@@ -202,12 +210,14 @@ class Queries(unittest.TestCase):
             wait_for_query()
         self.assertEqual(self.fetch_dog_tag.call_args.args, ('asia', '101'))
         self.assertFalse(panel.player_dog_tag.pixmap().isNull())
+        self.assertEqual(panel.player_heading.text(), '[DEMO] Demo101  ·  亚服')
         self.assertEqual(self.service.cached_dog_tags((('asia', '101'),)), {('asia', '101'): png})
         panel.bookmark()
         self.assertEqual(panel.favorites_page._records[0]['_dog_tag_png'], png)
         with patch('wows_training.desktop.query_center_panel.SnapshotCardDialog') as dialog:
             panel.open_card()
             self.assertEqual(dialog.call_args.kwargs['dog_tag_png'], png)
+            self.assertEqual(dialog.call_args.args[0]['clan_tag'], 'DEMO')
 
         panel.return_to_favorites()
         self.career.save_settings(False)
@@ -216,10 +226,46 @@ class Queries(unittest.TestCase):
         wait_for_query()
         self.fetch_dog_tag.assert_not_called()
         self.assertFalse(panel.player_dog_tag.pixmap().isNull())
+        self.assertEqual(panel.player_heading.text(), '[DEMO] Demo101  ·  亚服')
 
         self.service.clear_history(target)
         self.assertEqual(self.service.cached_dog_tags((('asia', '101'),)), {})
         self.assertEqual(self.service.bookmarks()[0]['id'], '101')
+
+    def test_opening_an_existing_profile_loads_only_missing_clan_information(self):
+        host = QWidget()
+        self.addCleanup(host.close)
+        panel = QueryCenterPanel(host)
+        panel._service = self.service
+        member = player_target('asia', '101', 'Demo101')
+        stored = self.career.refresh('asia', '101')
+        self.career.refresh('asia', '104')
+        self.calls.clear()
+
+        def open_profile(target):
+            panel.open_target(target, query_missing=True)
+            until = time.monotonic() + 8
+            while panel.busy and time.monotonic() < until:
+                QTest.qWait(12)
+            self.assertFalse(panel.busy)
+
+        self.career.save_settings(False)
+        open_profile(member)
+        self.assertEqual(panel.player_heading.text(), 'Demo101  ·  亚服')
+        self.assertEqual(self.calls, [])
+
+        self.career.save_settings(True)
+        open_profile(member)
+        self.assertEqual(panel.player_heading.text(), '[DEMO] Demo101  ·  亚服')
+        self.assertEqual(panel.profile['snapshot_id'], stored['snapshot_id'])
+        self.assertEqual(len(self.calls), 1)
+        self.assertTrue(self.calls[0].endswith('/clans/accountinfo/'))
+
+        self.calls.clear()
+        open_profile(member)
+        self.assertEqual(self.calls, [])
+        open_profile(player_target('asia', '104', 'Demo104'))
+        self.assertEqual(panel.player_heading.text(), 'Demo104  ·  亚服')
 
     def test_favorite_back_and_history_clear_use_the_selected_identity(self):
         host = QWidget()
@@ -395,6 +441,36 @@ class Queries(unittest.TestCase):
         self.assertIsNone(panel._shared_profile)
         self.assertTrue(panel.shared_view.isHidden())
 
+    def test_first_public_query_projects_a_red_card_and_cached_view_keeps_its_date(self):
+        host = QWidget()
+        self.addCleanup(host.close)
+        panel = QueryCenterPanel(host)
+        panel._service = self.service
+        self.stats.update(wins=0, damage_dealt=0, frags=0)
+        self.numbers.return_value['ships'][self.sid] = {
+            'source_url': f'https://asia.wows-numbers.com/ship/{self.sid},Test/',
+            'complete_top10': False, 'rows': [{'account_id':'101', 'rank':10}]}
+        target = player_target('asia', '101', 'Demo101')
+
+        def open_player():
+            panel.open_target(target, query_missing=True)
+            until = time.monotonic()+8
+            while panel.busy and time.monotonic()<until:
+                QTest.qWait(12)
+            self.assertFalse(panel.busy)
+
+        open_player()
+        self.assertEqual(panel.profile['ships'][0]['ship_battle_power'], 0)
+        self.assertEqual(panel.ship_table.rowCount(), 1)
+        self.assertEqual(panel.ship_table.item(0, 1).text(), '红 · 神话')
+        tip = panel.ship_table.item(0, 1).toolTip()
+        for value in ('攻击 +', '耐久 +', '第 10 名', '2025-11-25'):
+            self.assertIn(value, tip)
+        open_player()
+        self.numbers.assert_called_once()
+        panel.sort.setCurrentIndex(panel.sort.findData('card_rarity'))
+        self.assertEqual(panel.ship_table.item(0, 1).text(), '红 · 神话')
+
     def test_refresh_button_fetches_only_the_current_players_regional_leaderboard(self):
         host = QWidget()
         self.addCleanup(host.close)
@@ -434,6 +510,10 @@ class Queries(unittest.TestCase):
         panel.open_target(player_target('asia','101','Demo101'),query_missing=True);wait()
         self.assertEqual(panel.stack.currentIndex(),1)
         self.assertEqual(panel.ship_table.rowCount(),1);self.assertEqual(panel.mode_stats.rowCount(),14)
+        kpis = panel.constellation.layout().itemAt(1).layout()
+        self.assertEqual([kpis.itemAt(index).widget() for index in range(kpis.count())],
+                         [panel.account_metrics[key] for key in ('power','pr','battles','wins')])
+        self.assertIn('神话成就每项 +5%，在上限之外累加',panel.account_metrics['power'].toolTip())
         self.assertEqual(panel.tabs.tabText(panel.tabs.indexOf(panel.achievements)), '成就展厅')
         self.assertTrue(all(row['status'] == 'earned' for row, _ in panel.achievements._cards))
         self.assertNotIn('/', panel.achievements.banner.count.text())

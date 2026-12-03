@@ -1,0 +1,169 @@
+@font-face {
+  font-family: "Fleet Brush";
+  src: url("../../../../presentation_fonts/fonts/MaShanZheng-Regular.ttf") format("truetype"),
+       url("../../../presentation_fonts/fonts/MaShanZheng-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+#world { --duel-brush: "Fleet Brush", var(--duel-title); }
+#home .home-title h1 {
+  display: inline-flex;
+  position: relative;
+  font: 400 clamp(80px, 9.8vw, 166px)/1.16 var(--duel-brush);
+  letter-spacing: -.085em;
+  padding-right: .13em;
+  transform: rotate(-2deg);
+  text-shadow: 0 1px #fff6d8, 1px 3px 0 #6e8f8e49;
+}
+#home .home-title h1 em { color: #126776; transform: translateY(-.04em); }
+#home .eng-title {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  color: #274956;
+  font-size: clamp(14px,1.6vw,25px);
+  letter-spacing: .26em;
+}
+#home .eng-title::after {
+  content: "";
+  width: clamp(42px,7vw,118px);
+  height: 5px;
+  background: linear-gradient(90deg,#708784,#c6964b 62%,transparent 62%),
+              repeating-linear-gradient(125deg,transparent 0 4px,#4f797c 4px 5px);
+}
+#home .launch.main {
+  background: linear-gradient(118deg,#122c3f 8%,#124856 50%,#207c80);
+  box-shadow: inset 0 2px #e4c885, inset 0 -3px #a5854c;
+}
+#home .launch b, #world .manual-plate strong, #world .manual-right h3 {
+  font-family: var(--duel-brush);
+  font-weight: 400;
+}
+#home .launch b { font-size: clamp(22px,2.05vw,32px); }
+#home .album-caption h2 { color: #123946; text-shadow: .5px 1px #fffbed; }
+#home .hero-deck::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  top: 45%;
+  left: 50%;
+  width: 145%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #c9b784b5;
+  background: repeating-conic-gradient(from -1deg,#375969ad 0 1deg,transparent 1deg 6deg);
+  mask-image: radial-gradient(closest-side, transparent 94%, #000 94% 97%, transparent 97% 99%, #000 99%);
+  transform: translate(-50%,-50%) rotate(-9deg);
+  transition: transform .65s ease-out;
+}
+#world:not(.quiet) #home .hero-deck:hover::before { transform: translate(-50%,-50%) rotate(-2deg); }
+/* Each ship face turns in its own plane above both backing sheets. */
+#home .album-back.rear { z-index:0; pointer-events:none; }
+#home .album-back.near { z-index:1; pointer-events:none; }
+#home .album { z-index:2; }
+#home .album-outgoing { z-index:3; transform-origin:12% 52%; pointer-events:none; }
+#home .album-turning .album-back.near { animation: album-deck-shift .68s ease-in-out; }
+@keyframes album-deck-shift {
+  42% { transform: translate(10%, 3%) rotate(10deg); }
+}
+#world.quiet #home .hero-deck::before { transition: none; }
+#world .mast-tools button:focus-visible {
+  outline: 2px solid #b97f28;
+  outline-offset: 2px;
+}
+#world .mast-tools .exit-match {
+  background: #573643;
+  border-color: #ba8592;
+  color: #fff2ed;
+  white-space: nowrap;
+}
+#world .mast-tools .exit-match:hover { background: #764656; }
+#world .mulligan .exit-match { margin-inline-end: auto; color: #753b46; }
+#world .leave-dialog { width: min(430px, 92vw); }
+#world .leave-dialog footer { flex-wrap: wrap; }
+#world .leave-dialog .confirm-exit { background: #793d4c; border-color: #a25b6a; color: #fff7f2; }
+#world .leave-dialog .confirm-exit:hover { background: #914557; }
+@media (max-width: 500px) {
+  #world.in-battle .mast #mastLabel, #world.in-battle .mast .mast-divider { display: none; }
+  #world.in-battle .mast { gap: 8px; }
+}
+#world .sound-panel {
+  background: linear-gradient(110deg,#fcf8e9f0,#f6f1dfdd), var(--paper) center/420px, #f3eddb;
+  border-color: #a19a7d;
+  border-top-color: #285b60;
+}
+#world .sound-panel > b {
+  font: 400 22px/1.2 var(--duel-brush);
+  color: #22484e;
+}
+#world .sound-panel input { accent-color: #26616b; }
+#world .sound-panel .sound-local {
+  border-inline-start: 2px solid #a57f43;
+  padding-inline-start: 7px;
+  color: #355251;
+}
+#world .dialog:is(.gallery-dialog,.manual-dialog,.mulligan,.chart-dialog,.account-dialog) h2 {
+  font: 400 clamp(26px,2.8vw,40px)/1.1 var(--duel-brush);
+  color: #193e45;
+}
+#world .mulligan h2 { border-bottom: 1px solid #b7b29a; padding-bottom: 6px; }
+#world .dialog:is(.manual-dialog,.gallery-dialog,.detail-dialog,.chart-dialog) h2 {
+  width: fit-content;
+  position: relative;
+  padding-bottom: 4px;
+}
+#world .dialog:is(.manual-dialog,.gallery-dialog,.detail-dialog,.chart-dialog) h2::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: min(100%, 5em);
+  height: 2px;
+  background: linear-gradient(90deg,#155763 0 72%,transparent 72% 76%,#a47535 76% 86%,transparent 86%);
+  transform-origin: left center;
+}
+#world:not(.quiet) .dialog.folio-arrived h2::after { animation: ink-line-in .42s ease-out both; }
+@keyframes ink-line-in { from { transform: scaleX(.07); } to { transform: scaleX(1); } }
+.scene-pass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 28;
+}
+.scene-pass i {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: -65%;
+  width: 44%;
+  transform: skewX(-19deg);
+  background: linear-gradient(90deg,transparent,#267b852e 40%,#bed5c28a 96%,#e2bb76 97%,transparent 99%);
+}
+.scene-pass i:nth-child(2) { width: 8%; margin-left: -5%; opacity: .72; }
+.scene-pass i:nth-child(3) { width: 1%; margin-left: -8%; background: #d1a45875; }
+.scene-pass.inbound i { animation: naval-passage 650ms cubic-bezier(.44,.06,.21,.99) both; }
+.scene-pass.outbound i { animation: naval-passage 530ms cubic-bezier(.44,.06,.21,.99) reverse both; }
+@keyframes naval-passage {
+  0% { left: -65%; }
+  100% { left: 126%; }
+}
+#world .turn-signal span { border-block: 1px solid #b0d4d055; padding: 2px 13px; }
+#world .turn-signal strong {
+  font: 400 20px/1 var(--duel-brush);
+  margin-inline-start: 7px;
+  color: #e2f4eb;
+}
+#world .turn-signal.rival strong { color: #ffdbcd; }
+#world .turn-signal.react strong { color: #ffe1a9; }
+#world .turn-signal b { font-family: var(--duel-data); }
+@media (max-height: 600px) {
+  #home .home-title h1 { font-size: clamp(48px,11vh,70px); }
+  #world .dialog:is(.gallery-dialog,.manual-dialog,.mulligan,.chart-dialog,.account-dialog) h2 { font-size: 26px; }
+}
+.quiet .scene-pass { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-pass { display: none; }
+}

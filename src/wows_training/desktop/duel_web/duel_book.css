@@ -1,0 +1,451 @@
+.book-stage {
+  --leaf-stock: url("card_plates/folio-paper.webp");
+  --leaf-ground: #f4ead1;
+  --book-paper: linear-gradient(90deg,#ddc4933a,transparent 4% 96%,#c7ae7b42),var(--leaf-stock) center/cover,var(--leaf-ground);
+  --fold: linear-gradient(90deg, transparent calc(50% - 22px), #3f311332 calc(50% - 7px), #71573460 calc(50% - 1px), #fff6d9bd 50%, #aa85654d calc(50% + 4px), transparent calc(50% + 17px));
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 0;
+  background: var(--book-paper);
+  border: 1px solid #9e8960;
+  border-radius: 1px 8px 6px 2px;
+  box-shadow: 0 2px #dcccaa, 0 3px #947c58, 0 4px #f3dfb5, 0 5px #a99162,
+    0 6px #dac49b, 0 7px #917853, 1px 9px 7px -4px #413729b3;
+}
+.book-stage::after {content:"";position:absolute;inset:0;pointer-events:none;background:var(--fold);z-index:4}
+.book-turn {
+  position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;border-radius:inherit;
+  isolation:isolate;
+}
+.book-strip,.book-print,.book-cast-shadow {position:absolute;inset-block:0}
+.book-strip {left:0;transform-origin:0 0;overflow:hidden;will-change:transform}
+.book-print {
+  inset-inline:0;overflow:hidden;isolation:isolate;pointer-events:none;
+}
+.book-print::before {
+  content:"";position:absolute;top:0;left:var(--print-left);width:var(--print-width);height:var(--print-height);
+  z-index:-1;pointer-events:none;background:var(--book-paper);
+}
+.book-ink {position:absolute;inset:0}
+.book-print.archive-leaving::before {content:none}
+.book-print[hidden] {display:none}
+.book-stationary {width:50%;z-index:0}
+.book-curvature,.book-reflection {position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity}
+.book-curvature {background:linear-gradient(90deg,#382719,#785e37)}
+.book-reflection {background:linear-gradient(90deg,#f2daba,#fff5dc)}
+.book-print.archive-leaving {
+  inset:0;z-index:2;background:transparent;overflow:hidden;pointer-events:none;
+  animation:archive-print-out .15s ease-in both;
+}
+.deck-list > .archive-appearing {animation:archive-print-in .25s ease-out var(--entry-delay,0ms) backwards}
+.deck-list > .archive-appearing:focus-within {animation:none}
+.deck-list .archive-awaiting-photo {opacity:.25}
+.deck-list .archive-photo-ready {animation:archive-photo-in .2s ease-out}
+@keyframes archive-photo-in {from{opacity:.25}to{opacity:1}}
+.archive-turn .book-print:not(.back-print) > .book-ink {animation:archive-turn-out .74s ease-in-out both}
+.archive-turn .back-print > .book-ink {animation:archive-turn-in .74s ease-in-out both}
+@keyframes archive-turn-out {from{opacity:1}to{opacity:.16}}
+@keyframes archive-turn-in {from{opacity:.24}to{opacity:1}}
+@keyframes archive-print-out {from{opacity:1}to{opacity:0}}
+@keyframes archive-print-in {from{opacity:.04}to{opacity:1}}
+#world.quiet :is(.archive-leaving,.book-turn) {display:none}
+#world.quiet .archive-awaiting-photo {opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .deck-list > .archive-appearing,.deck-list .archive-photo-ready {animation:none}
+  .deck-list .archive-awaiting-photo {opacity:1}
+  .archive-leaving {display:none}
+}
+.book-cast-shadow {
+  z-index:2;inset-block:2% 0;pointer-events:none;
+  background:radial-gradient(ellipse at 48% 53%,#503c27aa 1%,#59432c80 34%,#57412b35 58%,transparent 74%);
+}
+.gallery-dialog .book-stage {
+  flex: 1;
+  margin: 5px 8px 10px;
+}
+.gallery-dialog .book-stage .deck-list {
+  width: 100%;
+  height: 100%;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  column-gap: 12px;
+  padding: 9px 11px;
+  scrollbar-gutter: stable both-edges;
+}
+
+.gallery-dialog .file-pagination button, .dialog .book-controls button {
+  min-width: 35px;
+  min-height: 29px;
+  padding: 0 8px;
+  font: 700 24px/1 Georgia,serif;
+}
+.gallery-dialog .book-stage::after { background: linear-gradient(90deg,transparent calc(50% - 12px),#77694b19 calc(50% - 5px),#65533860 calc(50% - 1px),#fffde8a8 50%,transparent calc(50% + 9px)); }
+
+/* Salt-stained linen and worn brass form the outside of the archive folder. */
+#world .dialog.gallery-dialog {
+  --folio-linen: url("card_plates/vintage-folio.webp");
+  isolation: isolate;
+  clip-path: none;
+  border: 1px solid #7c8f7f;
+  border-radius: 5px;
+  padding: 15px 21px 12px;
+  color: #eedfc0;
+  background: linear-gradient(130deg,#1e393bf0,#223d3f8f 52%,#243a38aa),var(--folio-linen) center / cover,#264c4b;
+  box-shadow: inset 0 0 0 3px #99957550, inset 0 0 0 8px #192d287e;
+}
+#world .gallery-dialog::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: -1;
+  border: 1px dashed #c5ad7c65;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.folio-hardware {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+#world .gallery-dialog .folio-top {
+  align-items: center;
+  min-height: 54px;
+  margin-inline: 1px 6px;
+  border-bottom: 1px solid #b498677e;
+}
+#world .dialog.gallery-dialog .folio-top h2 {
+  color: #fff0cb;
+  text-shadow: 0 2px #182c2d,0 0 15px #e2be8135;
+}
+#world .dialog.gallery-dialog .folio-top h2::after {
+  background: linear-gradient(90deg,#bcaa7b 0 56%,transparent 56% 64%,#7da7a1 64% 81%,transparent 81%);
+}
+.gallery-dialog .folio-top .sub { color: #d2ba8b; }
+.gallery-dialog .catalog-count {
+  min-width: 98px;
+  text-align: right;
+  padding: 3px 9px;
+  color: #304f46;
+  border: 1px solid #b4a477;
+  border-radius: 2px 8px 3px 2px;
+  box-shadow: 1px 2px 0 #122e2e8c;
+  background: linear-gradient(95deg,#e8dbb7,#faefd6 57%,#dfcca4);
+}
+.gallery-dialog .catalog-count b { color: #284c40; }
+.gallery-dialog .catalog-count small {
+  display: block;
+  max-width: min(24vw,27ch);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10px;
+}
+.gallery-dialog .file-tabs button {
+  clip-path: polygon(5px 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%,0 5px);
+  border-radius: 0;
+  background: linear-gradient(170deg,#e0cc9f,#b5a780);
+  border-color: #777953;
+  color: #314a43;
+}
+.gallery-dialog .file-tabs button[aria-pressed=true] {
+  background: linear-gradient(135deg,#f7eed4,#ddc9a2);
+  color: #23473e;
+  box-shadow: inset 0 2px #bea476;
+}
+.gallery-dialog .file-tabs button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #8a6339;
+}
+.gallery-dialog .folio-body {
+  background: linear-gradient(0deg,#bda27633,transparent 35%),url("card_plates/folio-paper.webp") center/cover,#f3e8cd;
+  border-color: #aa9870;
+  border-top-color: #bfa675;
+  color: #283d3a;
+}
+.gallery-dialog .lineup-folder {
+  background: linear-gradient(120deg,#dfc8a0e6,#efdfbbdf 30%,#dfc89bae), var(--folio-linen) right center / cover,#e6d1a7;
+  border-left: 1px solid #8e8968;
+  box-shadow: inset 5px 0 6px -4px #682c1385;
+}
+
+#modal > .deck-detail-layer {
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:grid;
+  place-items:center;
+  background:#112e3870;
+}
+@supports (backdrop-filter: blur(2px)) {
+  #modal > .deck-detail-layer { backdrop-filter:blur(var(--archive-detail-blur,2.4px)); }
+}
+#world.quiet #modal > .deck-detail-layer { --archive-detail-blur:0px; }
+@media (prefers-reduced-motion:reduce) {
+  #modal > .deck-detail-layer { --archive-detail-blur:0px; }
+}
+#modal .deck-detail-layer .detail-dialog {
+  max-height:89%;
+  box-shadow:0 18px 65px #081c27b5,0 0 0 1px #7a969759;
+}
+.gallery-dialog .lineup-folder h3 {
+  color: #fbebc8;
+  padding: 5px 9px 4px;
+  border-bottom: 1px solid #a78d64;
+  clip-path: polygon(5px 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%,0 5px);
+  background: linear-gradient(95deg,#31554e,#29463f 75%,#537362);
+}
+.gallery-dialog .lineup-folder .roster-row { border-bottom-color: #9078574c; }
+.gallery-dialog .file-pagination button {
+  color: #4c5138;
+  border-color: #ac9061;
+  background: linear-gradient(115deg,#f2e7c7,#d7bd8a);
+  box-shadow: inset 0 1px #fff3d2,0 1px #9e85554a;
+}
+.gallery-dialog .file-pagination button:disabled { opacity: .44; }
+.gallery-dialog .deck-footnote { color: #eed8ad; }
+.gallery-dialog footer button.secondary { background: #f4e9cf; color: #365446; }
+#world .gallery-dialog #saveFleet { background:#286561; color:#fff2d2; }
+@media (max-width: 920px) {
+  #world .dialog.gallery-dialog { padding: 12px 15px 9px; }
+  .folio-hardware { width: 40px; height: 31px; }
+}
+@media (max-width: 680px) {
+  #world .dialog.gallery-dialog { padding: 10px 12px 8px; }
+  #world .gallery-dialog .folio-top { min-height: 47px; }
+  .gallery-dialog .book-stage { margin-inline: 4px; }
+}
+
+.dialog.manual-dialog {
+  --manual-ink: #253d3c;
+  --manual-ink-quiet: #4d6156;
+  display: flex;
+  flex-direction: column;
+  width: min(1180px,calc(100vw - 36px));
+  height: min(790px,calc(100vh - 36px));
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  padding: 13px 17px 11px;
+  background: linear-gradient(135deg,#142a27d4,#192f2b9c 65%,#0e2825dc),
+    url("card_plates/vintage-folio.webp") center/cover,#263935;
+  border: 1px solid #817256;
+  border-top: 2px solid #ad9971;
+  border-radius: 4px 12px 6px 4px;
+  box-shadow: inset 0 0 0 2px #d4bd862d,0 16px 60px #15252d85;
+}
+.manual-dialog > .folio-top {
+  flex: none;
+  align-items: center;
+  border-bottom-color: #e1c99d48;
+  padding: 0 2px 8px;
+}
+#world .dialog.manual-dialog > .folio-top h2 { color: #fff2d5; text-shadow: 0 1px #142c2a; }
+#world .dialog.manual-dialog > .folio-top h2::after {
+  background: linear-gradient(90deg,#a8c3a5 0 72%,transparent 72% 76%,#d4a45b 76% 86%,transparent 86%);
+}
+.manual-body {
+  display: grid;
+  grid-template-columns: clamp(128px,16vw,176px) minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+  flex: 1;
+  gap: clamp(10px,1.3vw,17px);
+  min-height: 0;
+  margin: 12px 0 14px;
+}
+.manual-index {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  overflow: auto;
+  padding: 3px 4px 3px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #aa9671 #19352f;
+}
+#world .manual-index button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 7px;
+  border: 1px solid #736f50;
+  border-radius: 3px 6px 3px 3px;
+  background: linear-gradient(103deg,#111f1caa,#24433cad),url("paper-stock.webp") center/320px;
+  box-shadow: inset 1px 0 #b29b6270;
+  color: #faedcd;
+  text-align: start;
+  font: 600 13px/1.35 var(--duel-body);
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition: border-color .16s ease,filter .16s ease;
+}
+.manual-index-number {
+  flex: 0 0 2ch;
+  color: #e4c38e;
+  font: 650 12px/1 var(--duel-data);
+  font-variant-numeric: tabular-nums;
+}
+#world .manual-index button:hover { border-color: #bd9f66; filter: brightness(1.16); }
+#world .manual-index button[aria-current="page"] {
+  border-color: #d1ad65;
+  background: linear-gradient(95deg,#ecd7ad5c,#fff3d254),url("card_plates/folio-paper.webp") center/cover #efe0bd;
+  box-shadow: inset 3px 0 #987243;
+  color: #1f3835;
+}
+.manual-index button[aria-current="page"] .manual-index-number { color: #79582b; }
+#world .manual-index button:focus-visible { outline: 2px solid #f8df9e; outline-offset: 1px; }
+.manual-stage {
+  --fold: linear-gradient(90deg,transparent calc(50% - 19px),#69533815 calc(50% - 8px),
+    #73573b56 calc(50% - 1px),#fff3d5b5 50%,#c09e7c45 calc(50% + 2px),transparent calc(50% + 15px));
+  margin: 0;
+}
+.manual-spread {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: minmax(0,1fr);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.manual-left,.manual-right {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(14px,2vw,25px) clamp(13px,2vw,24px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a78d60 #f2e5c6;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  color: var(--manual-ink);
+}
+.manual-left > *, .manual-right > * { flex: none; }
+.manual-spread [data-book-scroll]:focus-visible,
+.manual-stage > .manual-spread:focus-visible { outline: 2px solid #477974; outline-offset: -3px; }
+.manual-plate {
+  position: relative;
+  margin: 0;
+  padding: 6px;
+  background: linear-gradient(150deg,#fff8e5bd,#f0e2c39c),url("paper-stock.webp") center/285px;
+  border: 1px solid #b7a277;
+  border-radius: 1px 5px 2px 2px;
+  box-shadow: 1px 3px 6px #584e342b,inset 0 0 0 2px #fff4d9;
+}
+.manual-plate::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 6px auto auto 6px;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg,#65533b,#d7b781 40%,#f2dfab 48%,transparent 51%);
+  pointer-events: none;
+}
+.manual-image {
+  position: relative;
+  aspect-ratio: 1.85;
+  max-height: 275px;
+  overflow: hidden;
+  border: 1px solid #9da79d;
+  background-color: #aac0c2;
+}
+.manual-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.manual-plate.hull .manual-image {
+  background-image: linear-gradient(#57707321 1px,transparent 1px), linear-gradient(90deg,#57707321 1px,transparent 1px),linear-gradient(151deg,#e2ece5,#a4c7c7 53%,#769ba6);
+  background-size: 22px 22px,22px 22px,100% 100%;
+}
+.manual-plate.hull img { object-fit: contain; }
+.manual-plate.chart .manual-image { aspect-ratio: 1.6; background: #28434a; }
+.manual-plate.chart img { object-fit: contain; }
+.manual-plate figcaption { display: grid; gap: 3px; padding: 9px 8px 6px; color: var(--manual-ink); }
+.manual-plate strong { font: 400 clamp(19px,2vw,25px)/1.25 var(--duel-title); }
+.manual-plate span { font-size: 13px; line-height: 1.5; }
+.manual-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,125px),1fr));
+  gap: 7px;
+  margin: 0;
+}
+.manual-metric {
+  min-width: 0;
+  padding: 9px 9px 8px;
+  border: 1px solid #a7a68a;
+  border-left: 2px solid #527872;
+  border-radius: 2px 5px 2px 2px;
+  background: linear-gradient(140deg,#eaf4df84,#fcf5ddaa);
+  box-shadow: inset 0 1px #fffbebbb;
+  overflow-wrap: anywhere;
+}
+.manual-metric dt { color: #20494b; font: 750 15px/1.34 var(--duel-data); }
+.manual-metric dd { margin: 3px 0 0; color: var(--manual-ink-quiet); font-size: 13px; line-height: 1.4; }
+.manual-heading { padding: 0 0 10px; border-bottom: 1px solid #9d9b7b; }
+.manual-dialog .manual-heading h3 {
+  margin: 0;
+  color: #1c474b;
+  font: 400 clamp(23px,2.6vw,34px)/1.16 var(--duel-title);
+  overflow-wrap: anywhere;
+}
+.manual-dialog .manual-heading p { margin: 7px 0 0; color: var(--manual-ink-quiet); font-size: 14px; line-height: 1.62; }
+.manual-entries { display: grid; gap: 11px; margin: 0; }
+.manual-entry { padding-inline-start: 10px; border-inline-start: 2px solid #789487; }
+.manual-entry dt { color: #1a474c; font-size: 15px; line-height: 1.4; font-weight: 750; }
+.manual-entry dd { margin: 3px 0 0; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.manual-example {
+  padding: 10px 11px;
+  border: 1px solid #b8a471;
+  border-inline-start: 3px solid #9f743b;
+  background: linear-gradient(125deg,#ebd6a670,#fff7df9c);
+  color: #56472d;
+}
+.manual-example b { color: #715029; font-size: 13px; }
+.manual-dialog .manual-example p { margin: 3px 0 0; color: inherit; font-size: 14px; line-height: 1.6; }
+.dialog .manual-footer { flex: none; align-items: center; gap: 7px; margin: 0; }
+.book-controls { display: flex; gap: 7px; align-items: center; margin-right: auto; }
+#world .manual-footer .book-controls button { font: 650 13px/1.35 var(--duel-body); white-space: nowrap; }
+.book-controls b { min-width: 4em; color: #f4dfb6; text-align: center; font: 650 13px/1.4 var(--duel-data); }
+@media (max-width: 820px) {
+  .gallery-dialog .book-stage .deck-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .dialog.manual-dialog { width: calc(100vw - 22px); height: calc(100vh - 24px); padding-inline: 10px; }
+  .manual-body { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); gap: 7px; margin-top: 7px; }
+  .manual-index { flex-direction: row; padding-bottom: 5px; }
+  #world .manual-index button { width: auto; padding-inline: 8px; white-space: nowrap; }
+  .manual-stage { --fold: linear-gradient(90deg,#73573b30,transparent 13px); }
+  .manual-spread {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #a78d60 #f2e5c6;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+  }
+  .manual-left,.manual-right { flex: none; padding: 11px 13px; overflow: visible; scrollbar-gutter: auto; }
+  .manual-left { order: 2; padding-top: 0; }
+  .manual-right { order: 1; }
+  .manual-image { max-height: 225px; }
+}
+@media (max-width: 420px), (max-height: 510px) {
+  .dialog.manual-dialog { padding: 8px 9px; }
+  .manual-dialog > .folio-top { padding-bottom: 6px; }
+  .manual-body { margin-block: 7px 11px; }
+  .manual-dialog .manual-footer, .manual-footer .book-controls { gap: 4px; }
+  #world .manual-footer button, #world .manual-footer .book-controls button {
+    min-width: 0;
+    min-height: 29px;
+    padding-inline: 7px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .manual-footer .book-controls b { min-width: 3.4em; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-turn { display: none; }
+
+  #world .manual-index button { transition: none; }
+}
+#world.quiet .manual-index button { transition: none; }

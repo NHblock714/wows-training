@@ -1,0 +1,37 @@
+#lessonBar[hidden],#lessonStart[hidden],#lessonSituation[hidden],#lessonNextTip[hidden]{display:none}
+#world .combat-readout .belt-study {outline:2px solid #8b6333;outline-offset:-1px;background:#dac48a55}
+.lesson-bar{
+  position:absolute;z-index:5;inset:var(--lesson-mast,58px) 0 auto;box-sizing:border-box;
+  display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;
+  padding:8px clamp(12px,2.8vw,42px);color:#28392f;
+  background:linear-gradient(90deg,#e8cb8d88,#fff5d9bb 38%,#efdbb4b3),url(folio_art/dossier-leaf.webp) 40% 66%/cover;
+  border-bottom:2px solid #8b754c;box-shadow:0 3px 9px #18251e61;
+}
+.lesson-index{align-self:stretch;display:grid;align-items:center;color:#efe2bd;background:#344e43;
+  padding:1px 9px;border-inline-start:3px solid #b1904b;font:700 14px var(--duel-data);white-space:nowrap}
+.lesson-heading{display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap}
+.lesson-heading strong{font:700 18px/1.15 var(--duel-title);color:#193b2e}
+.lesson-heading small{font:600 12px/1.2 var(--duel-data);color:#43564a}
+.lesson-copy > span{display:block;font:500 13px/1.45 var(--duel-body);margin-top:2px}
+.lesson-controls{display:flex;align-items:center;gap:5px}
+#world .lesson-controls button,#world .mast-tools #lessonStart{
+  padding:6px 10px;border:1px solid #826f47;border-radius:3px;color:#fff6dc;
+  background:linear-gradient(#324e43e8,#1d382ee6),url(folio_art/oxide-key.webp) center/145px;
+  font:700 13px var(--duel-body);cursor:pointer
+}
+#world .lesson-controls :is(#lessonRestart,#lessonNextTip){color:#493b26;background:#deceaa;font-weight:500}
+#world .lesson-controls button:disabled{opacity:.6;cursor:default}
+#world.lesson-active #battle{top:calc(var(--lesson-mast) + var(--lesson-height))}
+#world.lesson-active .lesson-focus{outline:3px solid #ffd36c;outline-offset:2px;box-shadow:0 0 0 5px #5e461dd9}
+#world.lesson-active :is(.flag-command,.flag-reserve,.attack,.hp).lesson-focus{cursor:pointer;background:#533c20;color:#fff2c7}
+#world.lesson-active .lesson-controls button:focus-visible{outline:3px solid #563e22;outline-offset:2px}
+@media(max-width:760px){
+ .lesson-bar{gap:7px;padding:6px 9px}.lesson-index{font-size:11px;padding:2px 5px}
+ .lesson-heading strong{font-size:15px}.lesson-heading small{font-size:11px}.lesson-copy > span{font-size:12px}.lesson-controls{gap:3px}
+ #world .lesson-controls button{font-size:11px;padding:5px}
+}
+@media(max-width:650px){
+ .lesson-bar{grid-template-columns:auto minmax(0,1fr);gap:3px 8px}
+ .lesson-controls{grid-column:2;justify-self:start}
+ .lesson-index{grid-row:span 2}
+}

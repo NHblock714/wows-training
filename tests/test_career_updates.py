@@ -104,14 +104,16 @@ class CareerUpdatesTests(unittest.TestCase):
             self.assertEqual(service.refresh_encyclopedia()['status'],'error')
             self.assertEqual(len(service.store.list_runs('career_encyclopedia')),1)
 
-    def test_current_bundle_has_new_15_9_metadata_and_preserved_legacy_reference(self):
+    def test_current_bundle_has_15_11_metadata_and_preserved_legacy_reference(self):
         refs=load_references();legacy=refs['legacy'];native=load_bundle().ship_catalog()
         self.assertEqual(len(legacy['encyclopedia']),967);self.assertEqual(len(legacy['expected']),941)
-        self.assertEqual(len(refs['encyclopedia']),1017);self.assertEqual(len(refs['expected']),978)
-        added=set(refs['encyclopedia'])-set(legacy['encyclopedia']);self.assertEqual(len(added),50)
+        self.assertEqual(len(refs['encyclopedia']),1037);self.assertEqual(len(refs['expected']),993)
+        added=set(refs['encyclopedia'])-set(legacy['encyclopedia']);self.assertEqual(len(added),70)
         rows=project_ships([{'ship_id':sid,'statistics':statistics()} for sid in sorted(added)],'pvp',refs,native)
         self.assertTrue(all(row['name']!=row['ship_id'] and row['species'] and row['tier'] for row in rows))
-        self.assertEqual(refs['metadata']['encyclopedia_reference']['game_version'],'15.9.0')
+        self.assertEqual(refs['metadata']['encyclopedia_reference']['game_version'],'15.11.0')
+        self.assertEqual(native['3518969840']['display_name'],'新泽西')
+        self.assertEqual(native['3298768880']['client_build'],'15.11.0.13699633')
 
 
 if __name__=='__main__':unittest.main()

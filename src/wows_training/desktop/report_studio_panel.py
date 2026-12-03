@@ -22,6 +22,7 @@ from wows_training.analysis_perspective import (
 )
 from wows_training.battle_review import REPORT_EVIDENCE_REVISION
 from wows_training.report_presentation import PALETTES, build_report, export_report, normalize_options, render_report
+from .instruction_label import InstructionLabel
 from .fleet_shell import FleetPageHeader
 from .layered_panel import LayeredPanel
 from .report_preview import ReportEmptyPage
@@ -206,7 +207,8 @@ class ReportStudioPanel(QWidget):
         sources_row.addWidget(self.source_combo, 1)
         sources_row.addWidget(_button("更新", self.refresh_sources))
         self.controls_layout.addLayout(sources_row)
-        self.source_summary = _label("", "subtitle")
+        self.source_summary = InstructionLabel(terms=("匹配证据", "本次", "尚无分析来源"))
+        self.source_summary.setObjectName("subtitle")
         self.controls_layout.addWidget(self.source_summary)
         perspective_row = QHBoxLayout()
         perspective_row.addWidget(_label("分析视角"))
@@ -325,7 +327,8 @@ class ReportStudioPanel(QWidget):
         paper_layout.addWidget(self.preview)
         self.preview_stack.addWidget(self.preview_paper)
         output_layout.addWidget(self.preview_stack, 1)
-        self.report_status = _label("", "subtitle")
+        self.report_status = InstructionLabel(terms=("报告范围", "比赛数未知", "已标识", "重新生成", "已匿名化", "证据"))
+        self.report_status.setObjectName("subtitle")
         output_layout.addWidget(self.report_status)
         self.splitter.addWidget(output)
         self.splitter.setStretchFactor(0, 0)

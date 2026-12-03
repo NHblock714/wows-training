@@ -10,11 +10,12 @@ from PySide6.QtCore import QByteArray, QBuffer, QIODevice, QPointF, QRectF, QSav
 from PySide6.QtGui import QColor, QImage, QPainter, QPainterPath, QPen, QPolygonF
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QGridLayout, QHBoxLayout, QLabel,
     QPushButton, QSizePolicy, QVBoxLayout, QWidget)
+from .instruction_label import InstructionLabel
 from .. import local_decision as model
 from ..decision_review import MAX_GAP_SECONDS, MIN_CONFIDENCE, build_decision_review
 from ..replay_battle_state import ReplayBattleState
 from . import academy_palette as tone
-from .analysis_surface import PRIMARY_SERIES,SECONDARY_SERIES,paint_analysis_surface
+from .analysis_surface import PRIMARY_SERIES,SECONDARY_SERIES,paint_analysis_surface,paint_readout_surface
 from .layered_panel import LayeredPanel
 
 
@@ -151,9 +152,7 @@ class _Timeline(QWidget):
             if width >= 320 and height >= 155:
                 left = x + 10 if x + 210 < plot.right() else x - 208
                 box = QRectF(max(plot.left()+2,left),plot.top()+10,198,68)
-                p.setBrush(QColor(249,253,255,246))
-                p.setPen(QPen(QColor('#7EAEC9'),1))
-                p.drawRoundedRect(box,5,5)
+                paint_readout_surface(p,box)
                 p.setPen(QColor(tone.INK))
                 p.drawText(QPointF(box.left()+10,box.top()+18),_clock(self.selected['t']))
                 p.setPen(QColor(PRIMARY_SERIES))
@@ -247,9 +246,8 @@ class LocalModelPanel(QWidget):
             controls.addWidget(w)
         controls.addStretch()
         layout.addLayout(controls)
-        self.status=QLabel()
+        self.status=InstructionLabel(terms=('原始录像', '连续观测', '水面舰', '手动导出', '已取消', '失败'))
         self.status.setWordWrap(True)
-        self.status.setTextFormat(Qt.TextFormat.PlainText)
         layout.addWidget(self.status)
         self.select=QComboBox()
         self.select.currentIndexChanged.connect(self._selection_changed)

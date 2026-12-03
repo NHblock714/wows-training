@@ -1,0 +1,172 @@
+/* Cotton stock at the cut edges, with the original rarity print underneath. */
+@font-face {
+  font-family:"Fleet Engraved Figures";
+  src:url("../../../../presentation_fonts/fonts/CinzelDecorative-Black.ttf") format("truetype"),
+      url("../../../presentation_fonts/fonts/CinzelDecorative-Black.ttf") format("truetype");
+  font-weight:900;
+  font-display:swap;
+  unicode-range:U+0030-0039;
+}
+#world { --figure-ink:"Fleet Engraved Figures",var(--duel-data); }
+#world .card .cost,#world .card .c-bar b,#world .flag-health strong,#world .detail-stats b,
+#world .file-card .slip-figures b,#world .file-card .file-measures :is(b,i) {
+  font-family:var(--figure-ink);font-weight:900;font-variant-numeric:lining-nums tabular-nums;
+}
+#world .card .cost small,#world .card .code-caption {font-family:var(--duel-body)}
+#world .file-card .file-overline {display:flex;align-items:center;justify-content:space-between;gap:5px;
+  min-width:0;min-height:19px}
+#world .file-card .file-overline > i {min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#world .file-overline .archive-wordmark {display:block;flex:none;height:17px;max-width:43%;width:auto;object-fit:contain}
+#world .file-card .file-special {display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+#world .file-card .archive-caliber {margin:0;padding:0 0 0 5px;border-left:1px solid var(--grade-edge);
+  color:var(--grade-ink);font:650 10px/1.1 var(--duel-data)}
+.detail-ship-rarity {display:inline-flex;align-items:center;gap:5px;font-family:var(--duel-body);font-weight:750;color:var(--grade-ink)}
+.stock-wear {
+  position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:inherit;
+  box-shadow:inset 1px 1px 0 #f8e9bfab,inset -1px -2px 0 #5e452b91,inset 0 0 0 3px #ad835145;
+  background:linear-gradient(138deg,transparent 9px,#9a775c60 10px,#fff3cb91 11px,transparent 13px) top left / 25% 36% no-repeat,
+    linear-gradient(-37deg,transparent 11px,#9d805c7d 12px,#fff1beba 13px,transparent 15px) bottom right / 37% 31% no-repeat;
+}
+.stock-wear::before {
+  content:""; position:absolute; inset:1px;
+  background:url(card_plates/folio-paper.webp) 63% 18% / 280px 320px,#c7a57f;
+  background-blend-mode:multiply; opacity:.85;
+  mask-image:linear-gradient(90deg,#000 1px,#000a 3px,transparent 7px calc(100% - 8px),#000b calc(100% - 3px),#000),
+    linear-gradient(#000 1px,#000a 4px,transparent 8px calc(100% - 6px),#000);
+}
+#world .card[data-kind="ship"] { --dossier-shape:polygon(0 3px,3px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 4px),calc(100% - 4px) 100%,5px 100%,0 calc(100% - 5px)); }
+#world .card[data-kind="ship"] .stock-wear { clip-path:var(--dossier-shape); }
+#world .file-card[data-kind="ship"] .deck-card {
+  clip-path:polygon(0 3px,3px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 3px),calc(100% - 3px) 100%,4px 100%,0 calc(100% - 4px));
+}
+#world .card[data-kind] .cost {
+  color:#242d27; background:linear-gradient(125deg,#fff0ce59,transparent 62%),url(card_plates/ledger-tab.webp) 27% 65%/158px auto,#ceb07e;
+  box-shadow:inset 1px 1px #fff0c799,inset -1px -2px #806139a3; border-bottom:2px solid #87632e;
+}
+#world .card[data-kind="ship"] .c-art { border-block:1px solid #6e726066; }
+#world .card[data-kind="ship"] .c-bar {
+  inset:auto 6px 4px; height:19px; padding:0 4px; border:0;
+  background:linear-gradient(95deg,#163a35db,#263d32cb 65%,#19382fdb),url(card_plates/ledger-tab.webp) 63% 55%/240px auto;
+}
+#world .card[data-kind="ship"] .c-bar b { color:#f3e7c6; text-shadow:none; font-variant-numeric:tabular-nums; }
+#world .card[data-kind="ship"] .c-bar i { color:#d5decc; }
+#world .card[data-kind="ship"] .c-main strong,
+#world .file-card .file-copy strong { color:#213632; font-family:var(--duel-title); font-weight:700; }
+#world .card .c-main strong,#world .inspect h3,#world .detail-large h2,#world .album h2,
+#world .action-box > strong,#world .manual-spread h3,#world .dialog h2 {
+  font-family:var(--duel-title);font-weight:700;letter-spacing:.035em;
+}
+#world .status-badge,#world .equip-button b,#world .ability-fact b {font-family:var(--duel-body);font-weight:750}
+#world .ability-fact span,#world .gear-item .gear-note,#world .manual-page p {font-family:var(--duel-body);font-weight:400}
+#world .file-card .file-measures,#world .detail-stats,#world .inspect .detail-stats {
+  background:linear-gradient(100deg,#faf2d7cb,#f4e9cba6),url(card_plates/ledger-tab.webp) 38% 68%/230px auto;
+  color:#26362e;
+}
+#world .detail-large .specimen { position:relative; overflow:hidden; }
+#world .file-card .photo-sheet { overflow:hidden; isolation:isolate; }
+#world .file-card .gallery-art { transition:transform .22s ease-out; }
+/* A separate piece of paper travels behind the mouth of the pocket. */
+.archive-slip {
+  position:absolute;inset:auto 4% 4px;z-index:3;padding:8px 7px 10px 13px;
+  color:#332d21;text-align:left;border:1px solid #9c79476b;border-radius:2px 5px 1px 3px;
+  box-shadow:0 2px 5px #39281761,inset 3px 0 #e0c597,inset 4px 0 #99734770;
+  background:linear-gradient(106deg,#efe2bf2e 20%,transparent 67%,#905b2929),
+    url(folio_art/dossier-leaf.webp) 42% 62%/cover,#e5ce98;
+  transform-origin:12% 100%;transform:translateY(calc(100% + 10px)) rotate(-3deg);
+  visibility:hidden;pointer-events:none;
+  transition:transform 300ms cubic-bezier(.34,.01,.68,.52),visibility 0s 300ms;
+}
+.archive-slip::before {
+  content:"";position:absolute;inset:5px auto 6px 6px;width:2px;
+  background:repeating-linear-gradient(#795b3599 0 2px,transparent 2px 5px);
+}
+/* The brown lip belongs to the mount, including both printed sides of a turning leaf. */
+.photo-sheet.has-pocket::after {
+  content:"";
+  pointer-events:none;position:absolute;z-index:4;inset:auto 0 -1px;height:9px;
+  background:linear-gradient(#89673f59,#c89f6800 40%,#72533146),
+    url(folio_art/pocket-stock.webp) center 70%/180px auto,#b48d55;
+  border-top:1px solid #8e6c4080;box-shadow:inset 0 1px #f7e0ab82;
+  clip-path:polygon(0 0,27% 0,30% 30%,70% 30%,73% 0,100% 0,100% 100%,0 100%);
+}
+.slip-caption {display:block;font:700 10px/1.2 var(--duel-body);color:#61523c}
+.slip-figures {display:flex;flex-wrap:wrap;column-gap:9px;row-gap:2px}
+.slip-figures > span {display:flex;align-items:baseline;gap:3px}
+#world .slip-figures small {padding:0;font:550 10px/1.3 var(--duel-body);color:#65583c}
+#world .slip-figures b {padding:0;font:900 14px/1.14 var(--figure-ink);color:#352c20;font-variant-numeric:tabular-nums}
+.slip-figures i {font:600 9px/1 var(--duel-body)}
+.slip-rule {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  font:550 11px/1.45 var(--duel-body);margin-top:2px}
+.file-card:focus-within .archive-slip {
+  visibility:visible;transform:translateY(0) rotate(-.7deg);
+  transition:transform 415ms cubic-bezier(.19,.78,.22,1),visibility 0s;
+}
+@media(hover:hover) {
+  .file-card:hover .archive-slip {visibility:visible;transform:translateY(0) rotate(-.7deg);
+    transition:transform 415ms cubic-bezier(.19,.78,.22,1),visibility 0s}
+  #world .file-card:hover .gallery-art {transform:translateY(-2px)}
+}
+
+.gear-kit { margin:9px 0 7px; padding-top:4px; border-top:2px solid #ac9b69; }
+#world .command-rail:has(.gear-kit) { top:14px; width:218px; max-height:536px; overscroll-behavior:contain; }
+#world.compact .command-rail:has(.gear-kit) { width:172px; }
+.gear-kit h4 { display:flex; align-items:baseline; gap:6px; margin:0 0 4px; color:#f1e1b8; font:750 13px/1.35 var(--duel-body); }
+.gear-kit h4 small { font:600 11px var(--duel-data); color:#d6c79b; }
+.gear-item {
+  display:grid; grid-template-columns:minmax(0,1fr) 24px; align-items:stretch; margin:4px 0;
+  border:1px solid #698277; border-inline-start:3px solid #9e936e; border-radius:1px 4px 2px 1px;
+  background:linear-gradient(106deg,#203d43f2,#293d3aeb),url(paper-stock.webp) center / 190px;
+  box-shadow:0 1px 2px #05132142;
+}
+.gear-item[data-ready="true"] { border-inline-start-color:#87cbab; }
+#world .gear-item :is(.equip-button,.equip-passive) {
+  margin:0; border:0; border-radius:0; background:transparent; box-shadow:none;
+  min-width:0; display:flex; align-items:center; gap:6px; padding:6px 4px;
+}
+#world .gear-item .equip-button:disabled { opacity:.78; }
+#world .gear-item .equip-button:enabled:hover { background:#648a753b; }
+#world .gear-item .equip-button:active:enabled { background:#102d34; transform:translateY(1px); }
+#world .gear-item :is(.equip-button,.equip-passive) > :is(span,div) { flex:1; min-width:0; }
+#world .gear-item :is(.equip-button,.equip-passive) b { color:#f5edda; line-height:1.3; overflow-wrap:anywhere; }
+#world .gear-item :is(.equip-button,.equip-passive) small { color:#d0d6bf; font-variant-numeric:tabular-nums; }
+#world .gear-item .gear-info {
+  border:0; border-left:1px solid #d0c79c40; border-radius:0; padding:2px;
+  color:#e9dcc0; background:#d0bd860e; font:italic 700 15px/1 Georgia,serif; cursor:pointer;
+}
+#world .gear-item .gear-info:is(:hover,[aria-expanded="true"]) { color:#1a342f; background:#d6c79e; }
+.gear-item .gear-note {
+  grid-column:1/-1; padding:6px 7px; border-top:1px solid #a89169;
+  color:#293c32; background:url(card_plates/folio-paper.webp) center/360px,#e5d5af;
+  text-align:start; font:600 11px/1.55 var(--duel-body); overflow-wrap:anywhere;
+}
+.gear-note .native-mode-stats { display:block; font-size:10px; margin-top:2px; color:#4d5946; }
+.gear-item .sensor-coverage {
+  grid-column:1/-1;padding:4px 7px 5px;border-top:1px solid #a1b19a68;
+  background:linear-gradient(100deg,#183b34aa,#142f2abf);
+  color:#e6ecd8;text-align:start;font:600 11px/1.4 var(--duel-body);
+}
+.sensor-coverage .radar-heading,.sensor-coverage dl > div {display:flex;justify-content:space-between;align-items:baseline;gap:5px}
+.sensor-coverage .radar-heading {color:#e3cf99}
+.sensor-coverage .radar-heading small {font:700 11px/1.3 var(--duel-data)}
+.sensor-coverage dl,.sensor-coverage dd {margin:0}
+.sensor-coverage dl > div + div {border-top:1px dotted #c6d0a533}
+.sensor-coverage dd {font-variant-numeric:tabular-nums}
+#world #unlocatedFleet:not([hidden]) ~ .command-rail:has(.gear-kit,.dispatch-tabs) {top:106px;max-height:444px}
+#world .gear-item :focus-visible { outline:2px solid #ffde8d; outline-offset:-2px; }
+
+/* Fix the lifted card to the point the player actually picked up. */
+#world .lifted-card, #world .lifted-card.aiming {
+  transform-origin:var(--grip-x) var(--grip-y);
+  transform:translate(calc(-1 * var(--grip-x)),calc(-1 * var(--grip-y))) rotate(var(--tilt,0deg));
+  opacity:1; filter:drop-shadow(2px 6px 5px #0a1e26a3);
+}
+#world .lifted-card.aiming { filter:drop-shadow(1px 3px 3px #0a1e2699); }
+#world .hand-card.affordable, #world .board-card.ready { cursor:grab; }
+#world.handling-card, #world.handling-card #battle * { cursor:grabbing; }
+#world .card.held-source { opacity:.32; }
+#world .hand-card:is(:hover,:focus-visible,.selected) { transform:translateY(-9px) rotate(0deg); }
+#world .hand-card { transition:transform .15s ease-out,box-shadow .14s; }
+#world.quiet .archive-slip, #world.quiet .file-card:hover .gallery-art { transition:none; }
+@media(prefers-reduced-motion:reduce){
+  .archive-slip, #world .file-card .gallery-art { transition:none; }
+}

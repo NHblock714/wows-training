@@ -11,6 +11,7 @@ from . import academy_palette as colors
 from .layered_panel import paint_layered_panel
 from .motion import motion_enabled, subscribe_motion
 from .presentation_fonts import load_presentation_fonts
+from .ui_materials import ui_material
 
 
 def _page_path(rect, fold=20):
@@ -49,6 +50,13 @@ def _paint_folio(painter, center, scale, phase, decorated):
     painter.drawPath(face)
     painter.save()
     painter.setClipPath(face, Qt.ClipOperation.IntersectClip)
+    if decorated:
+        paper = ui_material('folio-paper')
+        if not paper.isNull():
+            painter.save()
+            painter.setOpacity(.29)
+            painter.drawImage(page, paper)
+            painter.restore()
     # Stitched cloth spine and two stamped rules along its edge.
     painter.fillRect(QRectF(-82, -85, 16, 170), QColor('#294966'))
     painter.fillRect(QRectF(-68, -85, 2, 170), QColor('#6F9BB5'))
