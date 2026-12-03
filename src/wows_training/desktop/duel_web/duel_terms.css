@@ -9,10 +9,13 @@
   letter-spacing:inherit;color:var(--term-ink);background:transparent;border:0;border-radius:0;
   box-shadow:none;text-shadow:none;clip-path:none;transform:none;
 }
-#world button.rule-word {cursor:help;text-decoration:underline dotted;text-underline-offset:.16em}
+#world button.rule-word {cursor:help;text-decoration:none}
 #world button.rule-word:is(:hover,:focus-visible){outline:1px solid var(--term-ink);outline-offset:1px}
 #world button.rule-word::before,#world button.rule-word::after{content:none}
-#world .rule-emphasis {font-family:inherit;font-size:inherit;font-weight:800;color:inherit}
+#world :is(.gear-note,.signature-fact,.ability-fact,.printed-rule,.rule-desc,.chart-study,.manual-page,.c-main,.slip-rule) {
+  --rule-emphasis-ink:#70431c;
+}
+#world .rule-emphasis {font-family:inherit;font-size:inherit;font-weight:800;color:var(--rule-emphasis-ink,inherit)}
 #world #lessonText,#world .manual-entries dd {font-weight:400}
 #world #lessonText :is(.rule-word,.rule-emphasis) {font-weight:800}
 #world .battle .action-box #actionReadout :is(.rule-emphasis,.rule-word) {font:inherit;font-weight:800;color:#ffe3a9}
@@ -20,7 +23,7 @@
   display:inline;font:inherit;font-weight:750;letter-spacing:inherit;color:var(--term-ink);
 }
 #world .card .c-main small .rule-emphasis,#world .file-card .slip-rule .rule-emphasis {
-  display:inline;font:inherit;font-weight:800;color:inherit;letter-spacing:inherit;
+  display:inline;font:inherit;font-weight:800;color:var(--rule-emphasis-ink,inherit);letter-spacing:inherit;
 }
 #duelTermNote {
   position:fixed;z-index:10000;max-width:min(17rem,calc(100vw - 20px));box-sizing:border-box;
@@ -32,3 +35,4 @@
 #duelTermNote > span {display:block}
 #duelTermNote::selection,#duelTermNote *::selection {color:inherit;background:transparent}
 #duelTermNote[hidden]{display:none}
+

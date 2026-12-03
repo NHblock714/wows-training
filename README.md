@@ -8,6 +8,7 @@ Windows 上的《World of Warships》战绩查询与录像分析工具。可导�
 | --- | --- |
 | [操作指南](docs/操作指南.md) | 回放、战绩、AI、战术绘制和常用导出 |
 | [开发维护手册](docs/开发维护手册.md) | 当前源码基线、功能架构、存储、构建和验收 |
+| [项目资源清单](docs/项目资源清单.md) | 地图、舰船、模型、界面素材和音效来源，公开源码资源恢复 |
 | [回放与战绩分析接口](docs/回放与战绩分析接口.md) | REP、统计、公开账号、本地模型、外部 LLM 和 Skill |
 | [战术绘制接口](docs/战术绘制接口.md) | 地图底图、图元、动画、文件格式和联机协议 |
 | [舰历对决架构](docs/开发维护手册.md#舰历对决) · [分区与地图规则](docs/舰历对决战区规则.md) · [制作规格](docs/舰历对决制作规格.md) · [界面美术复核](docs/舰历对决界面美术复核.md) | 账号与牌桌数据流、好友房协议、演习港背景和实机截图 |
@@ -18,17 +19,13 @@ Windows 上的《World of Warships》战绩查询与录像分析工具。可导�
 
 从 [GitHub Releases](https://github.com/NHblock714/wows-training/releases/latest) 获取 Windows x64 安装包。首次启动后创建本地资料库，在「客户端设置 → 版本更新」可检查和下载更新。AI 服务由使用者在「AI 连接」配置。
 
-源码构建使用 Windows 和 Python 3.13。先从对应发行页下载 `WOWSTraining-0.40.2-win64-distribution.zip`，再用发行页的 SHA-256 还原运行资料。还原后可直接启动源码，也可使用 PyInstaller 构建。
+在已有完整资源的开发工作区安装依赖后，可双击 `启动桌面工具.bat` 或运行下列命令。
 
 ```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-desktop.txt
-.\.venv\Scripts\python.exe tools/restore_runtime_assets.py <便携包路径> --sha256 <发行页给出的SHA256>
 .\.venv\Scripts\python.exe desktop_launcher.py
-.\.venv\Scripts\python.exe -m PyInstaller --noconfirm WOWSTraining.spec
 ```
 
-还原脚本会核验便携包并恢复映射、舰历牌桌媒体、模型与参考资料。公开源码和运行资料来自同一发行版本。便携包和安装包的构建入口见维护手册。
+从公开 Git 检出启动时，使用 Windows、Python 3.13 和同一发行版本的分发 ZIP，按资源清单校验并恢复运行文件。正式安装、便携版和开发工作区的默认资料目录见维护手册。[源码资源还原](docs/项目资源清单.md#从正式发行还原源码资源) · [构建与验收](docs/开发维护手册.md#5-构建版本与下次改动入口)
 
 ## 鸣谢
 

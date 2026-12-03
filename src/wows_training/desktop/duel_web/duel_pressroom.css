@@ -133,8 +133,8 @@
 #world .battle .left-rail .eyebrow,#world .hand-caption {color:#d7cb9f}
 #world .battle .action-box {background:#304037 url(folio_art/operations-cloth.webp) center/480px;
   border:1px solid #8b886a;box-shadow:inset 0 0 0 2px #23352f;border-radius:4px}
-#world .battle :is(.action-box h3,.action-box strong,.target-prompt) {color:#f0dfad}
-#world .battle .action-box p {color:#e0ddc5}
+#world .battle :is(.action-box h3,.action-box > strong,.target-prompt) {color:#f0dfad}
+#world .battle .action-box > p {color:#e0ddc5}
 #world #battle .battle-button {
   background:linear-gradient(#344f41cf,#24372ee8),url(folio_art/oxide-key.webp) center/190px;
   border:1px solid #a09571;color:#fff0ce;border-radius:4px;box-shadow:inset 0 1px #eee0b64d,0 2px 2px #0b151c55;
